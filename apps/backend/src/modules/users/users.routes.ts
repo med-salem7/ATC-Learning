@@ -85,8 +85,7 @@ export function usersRoutes({ db, auth, cookie, avatars, limiter }: UsersDepende
   router.delete('/me', async (req, res) => {
     const { userId } = authOf(req, 'FULL');
     const input = validate(reauthenticationSchema, req.body);
-    const avatarKey = await avatarKeyOf(userId);
-    await auth.deleteAccount(userId, input);
+    const avatarKey = await auth.deleteAccount(userId, input, req.ip);
     if (avatarKey) await avatars.remove(avatarKey);
     cookie.clear(res);
     res.status(204).end();
@@ -104,7 +103,14 @@ export function usersRoutes({ db, auth, cookie, avatars, limiter }: UsersDepende
           file: ['must be a valid JPEG, PNG or WebP image'],
         });
       }
-      await replaceAvatar(userId, await avatars.save(req.body));
+      const avatarKey = await avatars.save(req.body);
+      try {
+        await replaceAvatar(userId, avatarKey);
+      } catch (error) {
+        // Typically the account was deleted meanwhile: its picture must not stay behind.
+        await avatars.remove(avatarKey);
+        throw error;
+      }
       const user = await db.user.findUniqueOrThrow({
         where: { id: userId },
         select: PUBLIC_FIELDS,

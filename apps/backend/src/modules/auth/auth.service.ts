@@ -21,6 +21,7 @@ type AuthEventType =
   | 'LOGIN_FAILED'
   | 'TOTP_ENABLED'
   | 'SECOND_FACTOR_FAILED'
+  | 'REAUTHENTICATION_FAILED'
   | 'LOGIN_COMPLETED'
   | 'RECOVERY_CODE_USED'
   | 'RECOVERY_CODES_REPLACED'
@@ -93,6 +94,18 @@ export function createAuthService(deps: AuthServiceDependencies) {
     if (count !== 1) throw invalidToken();
   }
 
+  /**
+   * Makes opening a session and changing the password wait for each other. Without it, a login
+   * finishing during a password reset would leave a session that the reset did not end.
+   * Fails if the password is no longer the one the caller checked.
+   */
+  async function lockUser(tx: Tx, userId: string, checkedHash?: string): Promise<void> {
+    const [user] = await tx.$queryRaw<{ password_hash: string }[]>`
+      SELECT password_hash FROM users WHERE id = ${userId}::uuid FOR NO KEY UPDATE`;
+    if (!user) throw sessionEnded();
+    if (checkedHash !== undefined && user.password_hash !== checkedHash) throw invalidCredentials();
+  }
+
   /** Runs one second-factor attempt under the per-session and per-user limits. */
   async function completeLogin<T>(
     auth: AuthContext,
@@ -103,6 +116,7 @@ export function createAuthService(deps: AuthServiceDependencies) {
     const { remaining } = await limiter.consume('second-factor:session', auth.sessionId);
 
     const outcome = await db.$transaction(async (tx) => {
+      await lockUser(tx, auth.userId);
       const result = await checkFactor(tx);
       if (result === undefined) return undefined;
       if (!(await sessions.revoke(tx, auth.sessionId))) throw sessionEnded();
@@ -120,11 +134,18 @@ export function createAuthService(deps: AuthServiceDependencies) {
   }
 
   /** Both factors again, for sensitive changes on an already open session. */
-  async function reauthenticate(userId: string, password: string, code: string) {
+  async function reauthenticate(
+    userId: string,
+    { password, code }: { password: string; code: string },
+    ip: string | undefined,
+  ) {
     await limiter.consume('second-factor:user', userId);
     const user = await db.user.findUniqueOrThrow({ where: { id: userId } });
-    if (!(await hasher.verify(user.passwordHash, password))) throw invalidCredentials();
-    if (!(await totp.consumeCode(db, userId, code))) throw invalidSecondFactor();
+    const passwordMatches = await hasher.verify(user.passwordHash, password);
+    if (!passwordMatches || !(await totp.consumeCode(db, userId, code))) {
+      await record(db, 'REAUTHENTICATION_FAILED', userId, ip);
+      throw passwordMatches ? invalidSecondFactor() : invalidCredentials();
+    }
     await limiter.refund('second-factor:user', userId);
     return user;
   }
@@ -218,7 +239,8 @@ export function createAuthService(deps: AuthServiceDependencies) {
 
       const user = await db.user.findUnique({ where: { email } });
       if (!(await hasher.verify(user?.passwordHash, password)) || !user) {
-        if (user) await record(db, 'LOGIN_FAILED', user.id, ip);
+        // After the response: the extra write must not tell known addresses from unknown ones.
+        if (user) background.run('login-journal', () => record(db, 'LOGIN_FAILED', user.id, ip));
         throw invalidCredentials();
       }
       await limiter.refund('login:email-ip', pair);
@@ -228,6 +250,7 @@ export function createAuthService(deps: AuthServiceDependencies) {
         throw new AppError(403, 'EMAIL_NOT_VERIFIED', 'The email address is not verified.');
       }
       return db.$transaction(async (tx) => {
+        await lockUser(tx, user.id, user.passwordHash);
         if (previous) await sessions.revoke(tx, previous.sessionId);
         return sessions.issue(tx, user.id, user.totpEnabled ? 'PENDING_2FA' : 'PENDING_2FA_SETUP');
       });
@@ -306,10 +329,11 @@ export function createAuthService(deps: AuthServiceDependencies) {
       input: { password: string; code: string; newPassword: string },
       ip: string | undefined,
     ): Promise<IssuedSession> {
-      const user = await reauthenticate(userId, input.password, input.code);
+      const user = await reauthenticate(userId, input, ip);
       await deps.passwordPolicy(input.newPassword, user.email, 'newPassword');
       const passwordHash = await hasher.hash(input.newPassword);
       const session = await db.$transaction(async (tx) => {
+        await lockUser(tx, userId, user.passwordHash);
         await tx.user.update({ where: { id: userId }, data: { passwordHash } });
         await tx.verificationToken.deleteMany({ where: { userId, purpose: 'PASSWORD_RESET' } });
         await sessions.revokeAll(tx, userId);
@@ -327,8 +351,9 @@ export function createAuthService(deps: AuthServiceDependencies) {
       input: { password: string; code: string },
       ip: string | undefined,
     ): Promise<string[]> {
-      const user = await reauthenticate(userId, input.password, input.code);
+      const user = await reauthenticate(userId, input, ip);
       const codes = await db.$transaction(async (tx) => {
+        await lockUser(tx, userId, user.passwordHash);
         await record(tx, 'RECOVERY_CODES_REPLACED', userId, ip);
         return totp.replaceRecoveryCodes(tx, userId);
       });
@@ -338,9 +363,17 @@ export function createAuthService(deps: AuthServiceDependencies) {
       return codes;
     },
 
-    async deleteAccount(userId: string, input: { password: string; code: string }): Promise<void> {
-      await reauthenticate(userId, input.password, input.code);
-      await db.user.delete({ where: { id: userId } });
+    /** Returns the key of the picture the account had at that moment, for deletion. */
+    async deleteAccount(
+      userId: string,
+      input: { password: string; code: string },
+      ip: string | undefined,
+    ): Promise<string | null> {
+      const { passwordHash } = await reauthenticate(userId, input, ip);
+      return db.$transaction(async (tx) => {
+        await lockUser(tx, userId, passwordHash);
+        return (await tx.user.delete({ where: { id: userId } })).avatarKey;
+      });
     },
   };
 }

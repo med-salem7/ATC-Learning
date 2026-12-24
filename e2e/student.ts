@@ -60,7 +60,19 @@ export async function createStudent(request: APIRequestContext): Promise<Student
 }
 
 /** `student`: the page already belongs to a new, fully authenticated student. */
-export const test = base.extend<{ student: Student }>({
+export const test = base.extend<{ student: Student; contentPolicy: void }>({
+  // Every test also proves that the page works without breaking its own security policy.
+  contentPolicy: [
+    async ({ page }, use) => {
+      const violations: string[] = [];
+      page.on('console', (message) => {
+        if (message.text().includes('Content Security Policy')) violations.push(message.text());
+      });
+      await use();
+      expect(violations).toEqual([]);
+    },
+    { auto: true },
+  ],
   student: async ({ page }, use) => use(await createStudent(page.request)),
 });
 

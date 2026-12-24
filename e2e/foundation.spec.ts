@@ -1,4 +1,6 @@
-import { expect, test } from '@playwright/test';
+import headers from '../infra/security-headers.json' with { type: 'json' };
+import { test as plain } from '@playwright/test';
+import { expect, test } from './student.js';
 
 test('the browser reaches the database through the API', async ({ page }) => {
   const problems: string[] = [];
@@ -36,3 +38,35 @@ test('unknown pages lead back home', async ({ page }) => {
   await page.getByRole('link', { name: 'Retour à l’accueil' }).click();
   await expect(page).toHaveURL('/');
 });
+
+// Without the shared check: here the violations are the point.
+plain(
+  'pages are served with the security headers, and injected scripts do not run',
+  async ({ page }) => {
+    const served = (await page.goto('/'))!.headers();
+    for (const [name, value] of Object.entries(headers)) {
+      expect(served[name.toLowerCase()]).toBe(value);
+    }
+    // What an attacker would do with an injection: an inline script, a handler, another site.
+    const ran = await page.evaluate(async () => {
+      const violations: string[] = [];
+      document.addEventListener('securitypolicyviolation', (event) =>
+        violations.push(event.effectiveDirective),
+      );
+      const script = document.createElement('script');
+      script.textContent = 'window.injected = true';
+      document.body.append(script);
+      document.body.insertAdjacentHTML('beforeend', '<img src="data:," onerror="injected = true">');
+      const sent = await fetch('https://attacker.example/').then(
+        () => true,
+        () => false,
+      );
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return { injected: 'injected' in window, sent, violations };
+    });
+    expect(ran).toMatchObject({ injected: false, sent: false });
+    expect(ran.violations).toEqual(
+      expect.arrayContaining(['script-src-elem', 'script-src-attr', 'connect-src']),
+    );
+  },
+);

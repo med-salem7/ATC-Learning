@@ -30,6 +30,16 @@ const encryptionKeys = z.string().transform((value, context) => {
   return keys;
 });
 
+/** Links in emails open accounts. Plain smtp:// silently falls back to an unencrypted connection. */
+function sendsMailEncrypted(value: string): boolean {
+  if (!URL.canParse(value)) return false;
+  const url = new URL(value);
+  return (
+    (url.searchParams.get('tls.rejectUnauthorized') ?? 'true') === 'true' &&
+    (url.protocol === 'smtps:' || url.searchParams.get('requireTLS') === 'true')
+  );
+}
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']),
@@ -54,6 +64,16 @@ const envSchema = z
   .refine((env) => env.NODE_ENV !== 'production' || env.APP_ORIGIN.startsWith('https://'), {
     path: ['APP_ORIGIN'],
     message: 'must use https in production',
+  })
+  // The server itself never speaks https, so a proxy is always in front. Without this, every
+  // student would share the proxy's address and its rate limits.
+  .refine((env) => env.NODE_ENV !== 'production' || env.TRUST_PROXY_HOPS > 0, {
+    path: ['TRUST_PROXY_HOPS'],
+    message: 'must be at least 1 in production',
+  })
+  .refine((env) => env.NODE_ENV !== 'production' || sendsMailEncrypted(env.SMTP_URL), {
+    path: ['SMTP_URL'],
+    message: 'must be smtps://, or smtp:// with ?requireTLS=true, in production',
   })
   .refine((env) => env.TOTP_ENCRYPTION_KEYS.every(({ key }) => !key.equals(env.HMAC_KEY)), {
     path: ['HMAC_KEY'],

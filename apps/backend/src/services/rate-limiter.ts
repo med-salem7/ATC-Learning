@@ -19,6 +19,7 @@ const LIMITS = {
   'login:email': { max: 50, seconds: HOUR },
   'second-factor:session': { max: 5, seconds: 10 * MINUTE },
   'second-factor:user': { max: 20, seconds: HOUR },
+  'quiz-start:user': { max: 120, seconds: HOUR },
   'avatar:user': { max: 20, seconds: HOUR },
   'reset-password:ip': { max: 100, seconds: HOUR },
 } as const;

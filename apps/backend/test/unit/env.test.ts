@@ -10,13 +10,21 @@ const valid = {
   MAIL_FROM: 'ATC <a@atc.example>',
   UPLOAD_DIR: '/var/lib/atc/uploads',
   NODE_ENV: 'production',
+  TRUST_PROXY_HOPS: '1',
   APP_ORIGIN: 'https://atc.example',
   DATABASE_URL: 'postgresql://atc_app:hunter2-secret@db:5432/atc',
 };
 
 describe('loadEnv', () => {
   it('applies defaults and coerces numbers', () => {
-    expect(loadEnv({ ...valid, PORT: '8080' })).toMatchObject({ PORT: 8080, TRUST_PROXY_HOPS: 0 });
+    expect(loadEnv({ ...valid, PORT: '8080' })).toMatchObject({ PORT: 8080, TRUST_PROXY_HOPS: 1 });
+    const development = { ...valid, NODE_ENV: 'development', TRUST_PROXY_HOPS: undefined };
+    expect(loadEnv(development).TRUST_PROXY_HOPS).toBe(0);
+  });
+
+  it('accepts smtp:// in production only when TLS is mandatory', () => {
+    const SMTP_URL = 'smtp://mail.example:587?requireTLS=true';
+    expect(loadEnv({ ...valid, SMTP_URL }).SMTP_URL).toBe(SMTP_URL);
   });
 
   it.each([
@@ -29,6 +37,13 @@ describe('loadEnv', () => {
     ['one key for two purposes', { HMAC_KEY: key(1) }, 'HMAC_KEY'],
     ['missing encryption key', { TOTP_ENCRYPTION_KEYS: undefined }, 'TOTP_ENCRYPTION_KEYS'],
     ['relative upload directory', { UPLOAD_DIR: 'uploads' }, 'UPLOAD_DIR'],
+    ['no proxy in production', { TRUST_PROXY_HOPS: '0' }, 'TRUST_PROXY_HOPS'],
+    ['mail without TLS', { SMTP_URL: 'smtp://mail.example:587' }, 'SMTP_URL'],
+    [
+      'mail with TLS checks off',
+      { SMTP_URL: 'smtps://mail.example?tls.rejectUnauthorized=false' },
+      'SMTP_URL',
+    ],
     ['port out of range', { PORT: '99999' }, 'PORT'],
   ])('rejects %s', (_name, override, variable) => {
     expect(() => loadEnv({ ...valid, ...override })).toThrow(variable);

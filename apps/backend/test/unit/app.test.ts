@@ -32,9 +32,12 @@ function build(output: string[] = []) {
 }
 
 /** Mounts one handler behind the real logging, parsing and error middleware. */
-function buildWith(handler: RequestHandler) {
+function buildWith(handler: RequestHandler, output?: string[]) {
   const app = express();
-  app.use(requestLogger(createLogger('silent')), express.json());
+  app.use(
+    requestLogger(createLogger(output ? 'info' : 'silent', { write: (l) => void output?.push(l) })),
+    express.json(),
+  );
   app.post('/', handler);
   app.use(errorHandler);
   return app;
@@ -104,6 +107,26 @@ describe('errors and validation in handlers', () => {
     const response = await request(app).post('/').expect(500);
     expect(response.body).toMatchObject({ error: { code: 'INTERNAL_ERROR' } });
     expect(response.text).not.toContain('internal detail');
+  });
+
+  it('keeps database messages and addresses of unexpected errors out of the logs', async () => {
+    const output: string[] = [];
+    const errors = [
+      Object.assign(new Error('Invalid create({ data: secret-argument })'), {
+        name: 'PrismaClientKnownRequestError',
+        code: 'P2010',
+        meta: 'secret-meta',
+      }),
+      new Error('refused for eleve@example.tn'),
+    ];
+    for (const error of errors) {
+      await request(buildWith(() => Promise.reject(error), output))
+        .post('/')
+        .expect(500);
+    }
+    expect(output.join('')).toContain('P2010');
+    expect(output.join('')).toContain('Unhandled error');
+    expect(output.join('')).not.toMatch(/secret-|eleve/);
   });
 
   it('lists invalid fields by path', async () => {

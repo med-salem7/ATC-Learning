@@ -24,7 +24,9 @@ async function coloursOf(page: Page): Promise<number> {
   const shot = await page.locator('canvas').screenshot();
   return page.evaluate(
     async (data) => {
-      const image = await createImageBitmap(await (await fetch(data)).blob());
+      const image = new Image();
+      image.src = data;
+      await image.decode();
       const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
       context.drawImage(image, 0, 0);
       const { data: pixels } = context.getImageData(0, 0, image.width, image.height);

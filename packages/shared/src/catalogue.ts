@@ -57,7 +57,12 @@ export const lessonListResponseSchema = z.object({ lessons: z.array(lessonSummar
 export type LessonListResponse = z.infer<typeof lessonListResponseSchema>;
 
 export const lessonSearchQuerySchema = z.strictObject({
-  search: z.string().trim().max(100).default(''),
+  search: z
+    .string()
+    .max(100)
+    // PostgreSQL refuses a null character; no control character is worth searching for.
+    .transform((value) => value.replace(/\p{Cc}/gu, ' ').trim())
+    .default(''),
   limit: z.coerce.number().int().min(1).max(50).default(20),
   /** Slug of the last lesson received. */
   cursor: slugSchema.optional(),

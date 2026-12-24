@@ -1,15 +1,22 @@
-import { pino, stdSerializers, type DestinationStream, type Logger } from 'pino';
+import { pino, type DestinationStream, type Logger } from 'pino';
 
 /**
- * Prisma messages can embed query arguments (emails, hashes), so only the error
- * class and code are logged for them.
+ * Prisma messages can embed query arguments (emails, hashes), so only the error class and code
+ * are logged for them. Other errors keep their message and stack, with addresses masked, and
+ * nothing else: libraries attach recipients, requests or responses as extra properties.
  */
-function serializeError(error: unknown): unknown {
+export function serializeError(error: unknown): unknown {
   if (!(error instanceof Error)) return { type: typeof error };
-  if (error.name.startsWith('PrismaClient')) {
+  if (/^(PrismaClient|DriverAdapter)/.test(error.name)) {
     return { type: error.name, code: 'code' in error ? error.code : undefined };
   }
-  return stdSerializers.err(error);
+  const masked = (text: string | undefined) => text?.replace(/[^\s<>"'`]+@[^\s<>"'`]+/g, '[EMAIL]');
+  return {
+    type: error.name,
+    code: 'code' in error ? error.code : undefined,
+    message: masked(error.message),
+    stack: masked(error.stack),
+  };
 }
 
 export function createLogger(level: string, destination?: DestinationStream): Logger {

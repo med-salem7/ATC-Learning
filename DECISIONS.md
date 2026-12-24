@@ -43,3 +43,7 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 40. The document register holds references, dates and permissions, never files. Its status is computed on each request, so a document grows old without anyone editing it.
 41. The review log is a file checked with the content, not a screen: there is no administrator role yet, and Git already gives authors, dates and history.
 42. Teaching charts are drawn from scratch, with Annex 4 symbols and fictional names. Texts of the four tools sit next to their code, where the compiler requires both languages.
+43. Opening a session and changing a password take the same row lock. Checking the order of events in the code was not enough: a login could finish between two steps of a reset.
+44. The page security headers live in one file, `infra/security-headers.json`. The browser tests run under them and fail on any violation; Phase 7 must serve the same file.
+45. In production the server refuses to start without a proxy hop or with unencrypted email, instead of logging a warning nobody reads.
+46. Private routes are tested from Express's own list, not from a list kept by hand.

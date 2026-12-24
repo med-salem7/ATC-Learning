@@ -122,6 +122,16 @@ describe('profile picture', () => {
     expect(files()).toHaveLength(1);
   });
 
+  it('leaves no file when the account is deleted during the upload', async () => {
+    const image = await picture().png().toBuffer();
+    const input = { password: PASSWORD, code: await user.code() };
+    await Promise.all([
+      user.client.fork().send('delete', '/users/me', input),
+      ...Array.from({ length: 5 }, () => upload(user.client, image)),
+    ]);
+    expect(files()).toHaveLength(0);
+  });
+
   it('is never stored inside the application', () => {
     expect(() => createAvatarStorage(join(process.cwd(), 'public'))).toThrow(/outside/);
   });

@@ -9,6 +9,7 @@ import type {
 import { CONTENT_LOCALE, ENGLISH } from '../../content/seed.js';
 import type { Database } from '../../database/client.js';
 import { Prisma } from '../../generated/prisma/client.js';
+import type { RateLimiter } from '../../services/rate-limiter.js';
 import { AppError } from '../../utils/app-error.js';
 import { titleOf } from '../catalogue/lesson-summaries.js';
 
@@ -119,7 +120,7 @@ const toAttemptResponse = (attempt: AttemptRow): AttemptResponse => ({
 
 export type QuizService = ReturnType<typeof createQuizService>;
 
-export function createQuizService(db: Database) {
+export function createQuizService(db: Database, limiter: RateLimiter) {
   /** Ownership is part of the query, so another student's attempt simply does not exist. */
   async function ownAttempt(client: Tx, id: string, userId: string): Promise<AttemptRow> {
     const attempt = await client.quizAttempt.findUnique({
@@ -184,6 +185,8 @@ export function createQuizService(db: Database) {
       const open = await findOpen();
       if (open) return { created: false, attempt: toAttemptResponse(open) };
 
+      // Attempts are kept as history, so a script could otherwise fill the database.
+      await limiter.consume('quiz-start:user', userId);
       const questions = await db.quizQuestion.findMany({
         where: { quizId: quiz.id, active: true },
         select: { id: true, options: { select: { id: true } } },

@@ -80,7 +80,7 @@ export function createHarness() {
   const control = {
     deliverable: true,
     /** Body of the breach service, or an error to simulate an outage. */
-    breach: (() => '') as (url: string) => string,
+    breach: (() => '') as (url: string) => string | Promise<string>,
   };
   const uploadDir = mkdtempSync(join(tmpdir(), 'atc-avatars-'));
   const app = createApp({
@@ -92,7 +92,7 @@ export function createHarness() {
     hasher: createTestHasher(),
     avatars: createAvatarStorage(uploadDir),
     emailDomainAcceptsMail: () => Promise.resolve(control.deliverable),
-    fetch: (url) => new Promise((resolve) => resolve(new Response(control.breach(url as string)))),
+    fetch: async (url) => new Response(await control.breach(url as string)),
   });
 
   const client = () => new Client(app);

@@ -28,4 +28,16 @@ describe('logger', () => {
       expect(output).not.toContain('a@b.tn');
     }
   });
+
+  it('masks addresses in other errors and drops their extra properties', () => {
+    const error = Object.assign(new Error('Rejected: 550 <eleve@example.tn> unknown'), {
+      code: 'EENVELOPE',
+      rejected: ['eleve@example.tn'],
+      response: 'token-in-response',
+    });
+    const output = capture((l) => l.error({ err: error }, 'Background task failed'));
+    expect(output).toContain('EENVELOPE');
+    expect(output).toContain('550 <[EMAIL]>');
+    expect(output).not.toMatch(/eleve|token-in-response/);
+  });
 });

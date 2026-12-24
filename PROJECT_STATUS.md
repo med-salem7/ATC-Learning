@@ -1,5 +1,5 @@
 # Project status
-- Phase: 5 complete, plus the Tunisian documentation module. Next: Phase 6 (testing and security audit).
+- Phase: 6 complete (testing and security audit). Next: Phase 7 (deployment preparation).
 - Repository: med-salem7/ATC-Learning (private), default branch `main`.
 
 ## Implemented
@@ -13,6 +13,7 @@
 
 - Documentation module (`/documentation-tunisienne`): GEN, ENR, AD, NOTAM, AIRAC, AMDT/SUP/AIC. Lessons and quizzes in French and English with Arabic terms,
   NOTAM reader, AIRAC calendar, two fictional charts, document register with status, review log.
+- Phase 6: audit of the whole application, 12 defects fixed, report in docs/SECURITY_AUDIT.md.
 
 ## Content
 - 24 subjects as specified, 62 topics. 28 lessons and 24 quizzes (148 questions): every subject has at least one of each.
@@ -24,6 +25,11 @@
 - 34 topics have no lesson yet. 20 topics are proposals, because the specification names none for their subjects.
 - **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not read.
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
+
+## Verified in Phase 6
+- Backend tests 202/202, frontend 49/49, Playwright 84/84 (42 tests, on desktop and mobile sizes; run in two parts), all under the production security headers; build, typecheck, lint pass; `npm audit`: 0.
+- The new tests for 11 of the 12 defects fail on the previous code. The twelfth, a timing difference, was not measured.
+- The audit was not independent. No load test, no penetration test.
 
 ## Verified with the documentation module
 - Backend tests 187/187, frontend 49/49, Playwright 82/82 (41 tests, on desktop and mobile sizes; last runs in two parts); build, typecheck, lint pass; `npm audit`: 0.
@@ -46,9 +52,9 @@
 - 3D was tested with Chromium's software renderer only: speed on real phones and graphics cards is unknown.
 - `@react-three/fiber` prints a deprecation notice about `THREE.Clock`. Harmless with three 0.188.
 - `pg` prints a deprecation warning caused by Prisma's own adapter. Harmless with pg 8; check it before moving to pg 9.
-- A crash between saving a picture and updating the user leaves an unused file in `UPLOAD_DIR`.
+- A crash of the server between saving a picture and updating the user leaves an unused file in `UPLOAD_DIR`.
 
 ## Not implemented (later phases)
-English and Arabic interface, English versions of the 28 other lessons, upload of authorised documents, HTTPS enforcement and frontend security headers.
+English and Arabic interface, English versions of the 28 other lessons, upload of authorised documents, http to https redirection and the production server that sends `infra/security-headers.json`.
 
 After a context reset read this file, TASKS.md, DECISIONS.md and docs/ (docs/GOVERNANCE.md applies to every phase), then check the actual code.

@@ -53,7 +53,7 @@ export function createApp(deps: AppDependencies): Express {
   const cookie = createSessionCookie(appOrigin);
   const limiter = createRateLimiter(db, keyedHash);
   const catalogue = createCatalogueService(db);
-  const quizzes = createQuizService(db);
+  const quizzes = createQuizService(db, limiter);
   const auth = createAuthService({
     appOrigin,
     db,
