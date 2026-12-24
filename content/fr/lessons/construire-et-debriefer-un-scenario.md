@@ -19,7 +19,7 @@ Un scénario complexe n'est pas seulement un scénario chargé. Il mêle des pro
 Les exercices de cette leçon sont **fictifs**. Ils servent à raisonner, pas à apprendre une procédure locale.
 
 ## [EXPLANATION] Classer : temps et gravité
-| | Grave | Moins grave |
+| Urgence | Grave | Moins grave |
 | --- | --- | --- |
 | Urgent | Agir **maintenant** | Agir vite, ou déléguer |
 | Peu urgent | **Planifier** et surveiller | Reporter |

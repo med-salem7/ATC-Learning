@@ -42,7 +42,7 @@ Dans une liaison en simplex, qui émet n'entend pas. En modulation d'amplitude, 
 Le débit maximal d'un canal dépend de sa bande passante et du bruit : C = B log₂(1 + S/N).
 
 ## [EXPLANATION] Voix et liaison de données
-| | Voix | Liaison de données |
+| Critère | Voix | Liaison de données |
 | --- | --- | --- |
 | Rapidité | Immédiate | Délai variable |
 | Trace écrite | Non, sauf enregistrement | Oui |

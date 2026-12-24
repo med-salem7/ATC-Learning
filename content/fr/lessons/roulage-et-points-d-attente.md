@@ -39,10 +39,10 @@ Avant de l'accorder, le contrôleur vérifie où se trouve l'avion. Elle contien
 
 Si la limite se trouve au-delà d'une piste, l'autorisation comprend une instruction **explicite** : traverser, ou attendre avant cette piste. Le silence n'autorise pas à traverser.
 
-## [EXPLANATION verify] Le point d'attente avant piste
+## [EXPLANATION verify 3d=video-holding] Le point d'attente avant piste
 En principe, un aéronef n'attend pas plus près d'une piste en service que le point d'attente (§ 7.6.3.1.3.1). Le pilote le reconnaît à trois éléments :
 - la **marque** au sol : deux lignes continues du côté où l'on attend, deux lignes discontinues du côté de la piste ;
-- le **panneau rouge** à inscription blanche, accompagné du panneau d'emplacement noir à lettre jaune ;
+- le **panneau rouge** à inscription blanche, accompagné ici du panneau d'emplacement noir à lettre jaune ;
 - la **barre d'arrêt** rouge, si elle existe. Allumée, elle ne se franchit jamais.
 
 ## [EXPLANATION verify] Coordonner avec la piste

@@ -32,7 +32,7 @@ Une adresse **IP** désigne une machine sur le réseau. Un **routeur** lit l'adr
 Le **DNS** traduit un nom en adresse.
 
 ## [EXPLANATION] TCP ou UDP ?
-| | TCP | UDP |
+| Critère | TCP | UDP |
 | --- | --- | --- |
 | Livraison | Vérifiée, renvoyée si perdue | Non vérifiée |
 | Ordre | Garanti | Non garanti |

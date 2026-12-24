@@ -9,12 +9,15 @@ const LESSONS = {
   approach: 'feux-d-approche-papi-et-panneaux',
 };
 
+/** Clips still being rendered: no lesson shows them yet. */
+const PENDING = ['circuit', 'vertical', 'wake', 'approach'];
+
 for (const [name, slug] of Object.entries(LESSONS)) {
-  // Pending: the clips are still being rendered and no lesson shows them yet.
-  test.fixme(`the ${name} video waits for the student, plays and follows its steps`, async ({
+  test(`the ${name} video waits for the student, plays and follows its steps`, async ({
     page,
     student,
   }) => {
+    test.fixme(PENDING.includes(name), 'clip not rendered yet');
     expect(student.email).toBeTruthy();
     const requested: string[] = [];
     page.on('request', (request) => requested.push(request.url()));

@@ -45,7 +45,7 @@ Le cycle recommence avec un nouvel objectif.
 Les « cinq pourquoi » aident à remonter à une cause. On s'arrête quand on atteint un élément sur lequel l'organisation peut agir, pas au premier nom de personne.
 
 ## [EXPLANATION] Qualité et sécurité
-| | Qualité | Sécurité (SMS) |
+| Aspect | Qualité | Sécurité (SMS) |
 | --- | --- | --- |
 | Question | Le service est-il conforme ? | Le risque est-il acceptable ? |
 | Point de départ | Exigences | Dangers |

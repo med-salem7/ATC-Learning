@@ -11,7 +11,7 @@
 - [x] Phase 7: production stack, backup and restore, deployment guide, final report
 - [x] After Phase 7: draft lessons for the last 34 topics
 ## Pending
-- [ ] Videos: render the five Blender clips, show them in their lessons, enable `e2e/videos.spec.ts`
+- [ ] Videos: render the other four Blender clips (the holding point one is in its lesson), then empty `PENDING` in `e2e/videos.spec.ts`
 - [ ] Content: quiz questions for the 34 lessons added after Phase 7
 - [ ] Content: expert review of every lesson and quiz; compare with Doc 4444 Amendment 14 and Annex 2 Amendment 49
 - [ ] Content: read PANS-MET (Doc 10157) for the METAR and TAF lessons, Doc 8400 for the NOTAM codes

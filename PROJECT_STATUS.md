@@ -28,9 +28,9 @@
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
 
 ## Verified after Phase 7
-- Backend tests 202/202, frontend 50/50; build, typecheck, lint and content check pass. The browser tests have not been run again with the new lessons.
+- Backend tests 202/202, frontend 50/50; build, typecheck, lint and content check pass. Browser tests: 86 of 86 pass, 8 wait for the videos still being rendered. The first run failed on empty table headings in four new lessons; they were corrected and those tests run again.
 - The worked examples of the new lessons were recalculated by script.
-- The video player is in the code, but no lesson shows it: the clips are being rendered.
+- One of five videos is in its lesson (holding point); its browser test passes. The others are being rendered.
 
 ## Verified in Phase 7
 - The production stack ran with Docker on `localhost`: installation from nothing, student journey, backup, restore, redeployment, restart after a crash. Details and limits: docs/FINAL_REPORT.md.
