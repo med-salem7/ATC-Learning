@@ -23,7 +23,7 @@ resources:
 ## [INTRODUCTION] Introduction
 Un petit avion peut être retourné par l'air qu'un gros porteur a traversé deux minutes plus tôt. Le danger est invisible. Il se gère par l'espacement et l'information.
 
-## [EXPLANATION] D'où vient le sillage ?
+## [EXPLANATION 3d=video-wake] D'où vient le sillage ?
 La pression est plus élevée sous l'aile que dessus. L'air contourne les extrémités et forme deux tourbillons contrarotatifs, qui descendent derrière l'avion et dérivent avec le vent.
 
 Ils sont liés à la portance : ils apparaissent à la rotation et cessent après le toucher. Ils sont les plus forts pour un avion **lourd, lent et en configuration lisse**. Un vent faible peut les laisser stagner près de la piste.

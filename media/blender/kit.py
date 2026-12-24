@@ -182,9 +182,13 @@ def light_plane(name, stripe=BLUE, scale=1.0):
     return base
 
 
+# Brighter, the film response turns red and green lights almost white: a wrong PAPI reading.
+COLOURED_GLOW = 1.6
+
+
 def lamp(parent, location, tint, radius=0.06, power=12):
     made = loft("lamp", [(radius * math.cos(a), 0, max(radius * math.sin(a), 1e-4), max(radius * math.sin(a), 1e-4)) for a in (0.01, 0.6, 1.2, 1.9, 2.5, 3.13)],
-                material(f"lamp{tint}{power}", tint, glow=power), parent, 10)
+                material(f"lamp{tint}{power}", tint, glow=power if tint.startswith("#fff") else COLOURED_GLOW), parent, 10)
     made.location = location
     made.visible_shadow = False
     return made

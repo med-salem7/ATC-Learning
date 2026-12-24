@@ -10,7 +10,7 @@ const LESSONS = {
 };
 
 /** Clips still being rendered: no lesson shows them yet. */
-const PENDING = ['circuit', 'vertical', 'wake', 'approach'];
+const PENDING = ['approach'];
 
 for (const [name, slug] of Object.entries(LESSONS)) {
   test(`the ${name} video waits for the student, plays and follows its steps`, async ({

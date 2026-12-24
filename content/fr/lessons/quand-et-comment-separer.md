@@ -39,10 +39,10 @@ Une séparation verticale **ou** horizontale est assurée :
 
 Ailleurs, le service rendu est une information de trafic, selon la classe.
 
-## [EXPLANATION verify] La séparation verticale (§ 5.3.2)
+## [EXPLANATION verify 3d=video-vertical] La séparation verticale (§ 5.3.2)
 Le minimum nominal est de 300 m (1 000 ft) au-dessous du FL 290. Au FL 290 et au-dessus, il est de 600 m (2 000 ft), sauf dans un espace désigné où 1 000 ft s'appliquent sous conditions.
 
-Exemple : un avion rouge fait route vers le nord-ouest : il rejoint le FL 100, niveau pair. Un avion bleu va vers l'est au FL 110, niveau impair.
+Dans la vidéo, l'avion rouge fait route vers le nord-ouest : il rejoint le FL 100, niveau pair. L'avion bleu va vers l'est au FL 110, niveau impair.
 
 ## [EXPLANATION verify] La séparation horizontale
 | Type | Principe |

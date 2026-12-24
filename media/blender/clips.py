@@ -42,7 +42,7 @@ def holding():
     taxi = path([(-40, TAXI_Y, 0), (x, TAXI_Y, 0, 5), (x, 0, 0, 4.5), (-60, 0, 0)])
     hold = next(d for d, p in taxi if p.y > HOLD_Y - 4.2 and p.x < x + 0.5)
     arrival = path([(-230, 0, 9.4), (-52, 0, 0, 22), (EXITS["C"], 0, 0, 7), (EXITS["C"], TAXI_Y, 0, 5), (34, TAXI_Y, 0)])
-    red = [lamp(None, (x - 1.5 + i * 0.6, HOLD_Y - 0.25, 0.14), "#ff2a1c", 0.15, 9) for i in range(6)]
+    red = [lamp(None, (x - 1.5 + i * 0.6, HOLD_Y - 0.25, 0.14), "#ff0a00", 0.15, 9) for i in range(6)]
     dark = [box("off", (x - 1.5 + i * 0.6, HOLD_Y - 0.25, 0.06), (0.16, 0.16, 0.1), material("off lamp", "#3b1512", 0.4)) for i in range(6)]
     # Location sign (yellow on black) and mandatory instruction sign (white on red).
     for dx, width, tint, letters, ink in ((2.9, 1.2, "#101114", "A", "#ffd21f"), (4.45, 1.9, "#b3140d", "09", "#ffffff")):
@@ -192,8 +192,8 @@ def approach():
         for side in (-1, 1):
             lamp(None, (start + i * 5, side * 3.45, 0.2), white if i < 25 else "#ffc25a", 0.12, 12)
     for i in range(13):
-        lamp(None, (start - 0.6, -3.3 + i * 0.55, 0.2), "#28e07a", 0.14, 14)
-        lamp(None, (90.6, -3.3 + i * 0.55, 0.2), "#ff2a1c", 0.12, 10)
+        lamp(None, (start - 0.6, -3.3 + i * 0.55, 0.2), "#00d050", 0.14, 14)
+        lamp(None, (90.6, -3.3 + i * 0.55, 0.2), "#ff0a00", 0.12, 10)
     for i in range(30):
         lamp(None, (-86 + i * 5, TAXI_Y + 1.9, 0.15), "#3a6bff", 0.09, 9)
     # PAPI on the left of the runway. Units from the farthest to the nearest to the runway edge.
@@ -202,7 +202,7 @@ def approach():
     for i in range(4):
         y = 5.2 + (3 - i) * 1.25
         box("papi", (papi_x, y, 0.22), (0.5, 0.75, 0.35), material("papi box", "#d8dde3", 0.6))
-        units.append([lamp(None, (papi_x - 0.35, y, 0.42), tint, 0.36, 22) for tint in ("#fff6e8", "#ff1c10")])
+        units.append([lamp(None, (papi_x - 0.35, y, 0.42), tint, 0.36, 22) for tint in ("#fff6e8", "#ff0500")])
     # Farthest unit: white from the lowest angle. Nearest unit: white only when well above the slope.
     limits = [slope - math.radians(0.5), slope - math.radians(0.17), slope + math.radians(0.17), slope + math.radians(0.5)]
 

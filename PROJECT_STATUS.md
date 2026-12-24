@@ -30,7 +30,7 @@
 ## Verified after Phase 7
 - Backend tests 202/202, frontend 50/50; build, typecheck, lint and content check pass. Browser tests: 86 of 86 pass, 8 wait for the videos still being rendered. The first run failed on empty table headings in four new lessons; they were corrected and those tests run again.
 - The worked examples of the new lessons were recalculated by script.
-- One of five videos is in its lesson (holding point); its browser test passes. The others are being rendered.
+- Four of five videos are in their lessons and pass their browser tests. The approach clip is being rendered again: its red PAPI lights looked almost white.
 
 ## Verified in Phase 7
 - The production stack ran with Docker on `localhost`: installation from nothing, student journey, backup, restore, redeployment, restart after a crash. Details and limits: docs/FINAL_REPORT.md.

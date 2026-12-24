@@ -23,14 +23,14 @@ resources:
 ## [INTRODUCTION] Introduction
 Le circuit donne à chacun une trajectoire prévisible. Quand un pilote annonce « vent arrière », tout le monde sait où regarder.
 
-## [EXPLANATION] Les étapes
+## [EXPLANATION 3d=video-circuit] Les étapes
 1. **Montée initiale** dans l'axe, après le décollage.
 2. **Vent traversier** : premier virage, perpendiculaire à la piste.
 3. **Vent arrière** : parallèle à la piste, en sens inverse de l'atterrissage.
 4. **Étape de base** : virage vers la piste, en descente.
 5. **Finale** : dans l'axe, jusqu'au seuil.
 
-Dans un circuit **à gauche**, tous les virages se font à gauche. Le sens réel et la hauteur sont publiés pour chaque aérodrome.
+La vidéo montre un circuit **à gauche** pour la piste 09 : tous les virages se font à gauche. Le sens réel et la hauteur sont publiés pour chaque aérodrome.
 
 ## [EXPLANATION] Organiser la séquence
 | Moyen | Effet |
