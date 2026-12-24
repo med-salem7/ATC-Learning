@@ -1,0 +1,58 @@
+subject: information-aeronautique
+title: Quiz — Information aéronautique
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: cycle-airac
+    text: 'Les dates AIRAC sont espacées de :'
+    verify: true
+    correct:
+      - 28 jours
+    wrong:
+      - 30 jours
+      - 14 jours
+      - 56 jours
+    explanation: Annexe 15, § 6.2.1.
+  - key: supplement
+    text: 'Des travaux de cinq mois, avec schémas, sont publiés de préférence par :'
+    correct:
+      - un supplément d'AIP
+    wrong:
+      - un amendement d'AIP
+      - un METAR
+    explanation: Le supplément contient des changements temporaires, notamment de longue durée.
+  - key: notamr
+    text: 'Un NOTAMR :'
+    correct:
+      - remplace un NOTAM précédent
+    wrong:
+      - annule un NOTAM sans le remplacer
+      - signale de la neige
+      - est toujours permanent
+    explanation: 'N : nouveau ; R : remplacement ; C : annulation.'
+  - key: parties-aip
+    text: Quelles sont les parties de l'AIP ?
+    correct:
+      - GEN
+      - ENR
+      - AD
+    wrong:
+      - MET
+    explanation: Généralités, en route, aérodromes.
+  - key: carte-sid
+    text: 'Une carte SID décrit :'
+    correct:
+      - un départ normalisé aux instruments
+    wrong:
+      - une arrivée normalisée
+      - le stationnement des avions
+      - les obstacles d'aérodrome
+    explanation: L'arrivée normalisée est décrite par une carte STAR.
+  - key: heures-utc
+    text: "Les heures d'un NOTAM sont exprimées en :"
+    correct:
+      - UTC
+    wrong:
+      - heure locale
+      - heure du siège de l'OACI
+    explanation: L'heure UTC évite toute ambiguïté entre pays et entre saisons.

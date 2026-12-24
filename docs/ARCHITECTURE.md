@@ -5,7 +5,7 @@ Modular monolith in an npm-workspaces monorepo. One origin: the reverse proxy se
 - `apps/frontend`: React SPA. `features/*` own their pages, queries and components; `three/*` is lazy-loaded.
 - `apps/backend`: Express. Each module = routes → service → Prisma. Ownership rules live in services only.
 - `packages/shared`: Zod schemas and inferred types. No secrets, no server logic.
-- `content/fr/`: lessons and quizzes as reviewed Markdown/YAML, validated in CI and loaded by an idempotent, transactional seed.
+- `content/fr/`: lessons and quizzes as reviewed Markdown/YAML, validated by `npm run content:check` and loaded by an idempotent, transactional seed.
 - `e2e/`: Playwright.
 
 There is no admin role: content changes go through version control, which gives review and history.

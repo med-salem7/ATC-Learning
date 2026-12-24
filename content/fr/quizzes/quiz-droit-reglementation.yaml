@@ -1,0 +1,77 @@
+subject: droit-reglementation-aeronautique
+title: Quiz — Droit et réglementation
+feedback: AFTER_SUBMIT
+draw: 5
+questions:
+  - key: article-1
+    text: "L'article premier de la Convention de Chicago porte sur :"
+    correct:
+      - la souveraineté des États sur leur espace aérien
+    wrong:
+      - la notification des différences
+      - les enquêtes sur les accidents
+      - les licences du personnel
+    explanation:
+      Chaque État a la souveraineté complète et exclusive sur l'espace aérien au-dessus de son
+      territoire.
+  - key: article-38
+    text: "Un État dont les règles s'écartent d'une norme de l'OACI doit :"
+    verify: true
+    correct:
+      - notifier la différence
+    wrong:
+      - quitter l'Organisation
+      - suspendre ses vols internationaux
+      - ne rien faire
+    explanation: L'article 38 prévoit la notification des différences à l'OACI.
+  - key: annexe-regles-air
+    text: Quelle Annexe porte sur les règles de l'air ?
+    correct:
+      - L'Annexe 2
+    wrong:
+      - L'Annexe 11
+      - L'Annexe 14
+      - L'Annexe 13
+    explanation:
+      L'Annexe 11 porte sur les services de la circulation aérienne, la 13 sur les enquêtes,
+      la 14 sur les aérodromes.
+  - key: face-a-face
+    text: "Deux aéronefs se rapprochent de front, à peu près au même niveau. Selon l'Annexe 2 :"
+    verify: true
+    correct:
+      - chacun modifie son cap vers la droite
+    wrong:
+      - chacun modifie son cap vers la gauche
+      - seul le plus lent s'écarte
+      - le plus haut descend
+    explanation: 'Annexe 2, § 3.2.2.2 : chacun des deux modifie son cap vers la droite.'
+  - key: convergence
+    text: "Deux avions convergent, à peu près au même niveau. En règle générale, s'écarte celui qui :"
+    verify: true
+    correct:
+      - voit l'autre à sa droite
+    wrong:
+      - voit l'autre à sa gauche
+      - est le plus rapide
+      - est le plus petit
+    explanation:
+      Annexe 2, § 3.2.2.3. Des exceptions existent selon le type d'aéronef, par exemple les ballons
+      et les planeurs.
+  - key: code-panne-radio
+    text: 'Le code transpondeur associé à une panne de communication est :'
+    verify: true
+    correct:
+      - '7600'
+    wrong:
+      - '7500'
+      - '7700'
+      - '7000'
+    explanation: 7500 correspond à une intervention illicite et 7700 à une situation d'urgence.
+  - key: recommandation
+    text: "Une pratique recommandée est une disposition dont l'application est reconnue :"
+    correct:
+      - souhaitable
+    wrong:
+      - nécessaire
+      - facultative et sans intérêt
+    explanation: « Nécessaire » qualifie la norme. La pratique recommandée est reconnue souhaitable.

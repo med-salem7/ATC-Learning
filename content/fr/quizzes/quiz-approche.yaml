@@ -1,0 +1,77 @@
+subject: controle-approche
+title: Quiz — Contrôle d'approche
+feedback: AFTER_SUBMIT
+draw: 5
+questions:
+  - key: angle-interception
+    text:
+      "Selon le Doc 4444, l'angle d'interception de la trajectoire finale devrait être au plus de
+      :"
+    verify: true
+    correct:
+      - 45°
+    wrong:
+      - 30°
+      - 60°
+      - 90°
+    explanation: § 8.9.3.6.
+  - key: pente-dessous
+    text: 'Un aéronef guidé devrait intercepter la pente :'
+    verify: true
+    correct:
+      - par le dessous
+    wrong:
+      - par le dessus
+      - indifféremment
+    explanation: Il est d'abord établi sur l'axe, puis rencontre la pente par le dessous.
+  - key: obstacles-guidage
+    text:
+      "Pendant le guidage d'un vol IFR, la marge de franchissement d'obstacles doit être respectée
+      grâce aux instructions :"
+    verify: true
+    correct:
+      - du contrôleur
+    wrong:
+      - du service météorologique
+      - de l'exploitant d'aérodrome
+    explanation: "§ 8.6.5.2 : jusqu'au point où le pilote reprend sa propre navigation."
+  - key: angle-calcul
+    text: "Finale 270°, cap de l'avion 240°. L'angle d'interception est de :"
+    correct:
+      - 30°
+    wrong:
+      - 45°
+      - 60°
+      - 240°
+    explanation: 270 − 240 = 30°.
+  - key: decision-da
+    text: "À la DA, sans références visuelles suffisantes, l'équipage :"
+    correct:
+      - remet les gaz
+    wrong:
+      - poursuit jusqu'au sol
+      - attend en palier à la DA
+    explanation:
+      La DA est le moment de décider. L'approche interrompue commence à cette altitude au plus
+      tard.
+  - key: attente-bas
+    text: 'Dans une attente, le premier arrivé est normalement placé :'
+    verify: true
+    correct:
+      - au niveau le plus bas
+    wrong:
+      - au niveau le plus haut
+      - au niveau de son choix
+    explanation: "Doc 4444, § 6.5.5.7 : cela facilite les approches dans l'ordre de priorité."
+  - key: limite-espace
+    text:
+      Sauf transfert ou accord local, avec un minimum de 5 NM, on ne guide pas un aéronef à moins de
+      combien de la limite de son espace ?
+    verify: true
+    correct:
+      - 2,5 NM
+    wrong:
+      - 1 NM
+      - 5 NM
+      - 10 NM
+    explanation: § 8.6.5.1 c). C'est la moitié du minimum de 5 NM.

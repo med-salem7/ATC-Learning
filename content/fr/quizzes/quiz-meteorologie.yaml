@@ -1,0 +1,70 @@
+subject: meteorologie-aeronautique
+title: Quiz — Météorologie aéronautique
+feedback: IMMEDIATE
+draw: 6
+questions:
+  - key: metar-nature
+    text: 'Un METAR est :'
+    correct:
+      - une observation
+    wrong:
+      - une prévision
+      - un avertissement
+      - une carte
+    explanation: La prévision d'aérodrome est le TAF.
+  - key: vent-groupe
+    text: 'Dans un METAR, « 22018G30KT » signifie :'
+    correct:
+      - vent du 220°, 18 kt, rafales à 30 kt
+    wrong:
+      - vent vers le 220°, 18 kt, rafales à 30 kt
+      - vent du 220°, 30 kt, minimum 18 kt
+      - vent du 180°, 22 kt, rafales à 30 kt
+    explanation: Trois chiffres pour l'origine du vent, deux pour la vitesse, puis G et la rafale.
+  - key: bkn-octas
+    text: 'BKN correspond à une couverture de :'
+    correct:
+      - 5 à 7 octas
+    wrong:
+      - 3 à 4 octas
+      - 1 à 2 octas
+      - 8 octas
+    explanation: 'FEW : 1 à 2 ; SCT : 3 à 4 ; OVC : 8.'
+  - key: validite-taf
+    text: "Selon la recommandation de l'Annexe 3, un TAF régulier est valide au plus :"
+    verify: true
+    correct:
+      - 30 heures
+    wrong:
+      - 12 heures
+      - 24 heures
+      - 48 heures
+    explanation: '§ 6.2.1.6 : pas moins de 6 heures, pas plus de 30 heures.'
+  - key: tempo
+    text: 'TEMPO annonce :'
+    correct:
+      - des fluctuations temporaires
+    wrong:
+      - un changement durable
+      - l'annulation du message
+      - une observation récente
+    explanation: Un changement durable est annoncé par BECMG ou FM.
+  - key: cb-dangers
+    text: Quels dangers un cumulonimbus peut-il présenter ?
+    correct:
+      - Grêle
+      - Givrage
+      - Forte turbulence
+    wrong:
+      - Air stable et calme
+    explanation: Le cumulonimbus résulte d'une forte instabilité. On l'évite.
+  - key: sigmet-duree
+    text: 'Hors cendres volcaniques et cyclones tropicaux, un SIGMET est valide au plus :'
+    verify: true
+    correct:
+      - 4 heures
+    wrong:
+      - 2 heures
+      - 12 heures
+      - 24 heures
+    explanation: Annexe 3, § 7.4.1.3.

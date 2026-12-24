@@ -1,0 +1,58 @@
+subject: sms-qualite
+title: Quiz — SMS et qualité
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: composantes
+    text: Quelles sont des composantes du SMS selon l'Annexe 19 ?
+    verify: true
+    correct:
+      - Gestion des risques de sécurité
+      - Assurance de la sécurité
+      - Promotion de la sécurité
+    wrong:
+      - Gestion commerciale
+    explanation: La quatrième est la politique et les objectifs de sécurité.
+  - key: risque-definition
+    text: 'Un risque de sécurité combine :'
+    verify: true
+    correct:
+      - la probabilité et la gravité
+    wrong:
+      - le coût et le délai
+      - le danger et la qualité
+    explanation: "Annexe 19 : probabilité et gravité prévues des conséquences d'un danger."
+  - key: changement
+    text: 'La gestion du changement appartient à la composante :'
+    verify: true
+    correct:
+      - assurance de la sécurité
+    wrong:
+      - promotion de la sécurité
+      - politique de sécurité
+      - gestion des risques
+    explanation: Élément 3.2 du cadre, même si elle utilise la gestion des risques.
+  - key: danger-exemple
+    text: Lequel est un danger ?
+    correct:
+      - Une nappe d'huile sur une voie de circulation
+    wrong:
+      - Une probabilité de 1 sur 1 000
+      - Une sortie de voie de circulation
+    explanation: La sortie de voie est une conséquence possible ; la probabilité sert à évaluer le risque.
+  - key: conformite
+    text: Une procédure est parfaitement suivie. Peut-on en conclure qu'elle est sûre ?
+    correct:
+      - Non, elle peut être mal conçue
+    wrong:
+      - Oui, toujours
+      - Oui, si elle est écrite
+    explanation: C'est la différence entre conformité et sécurité.
+  - key: culture-juste
+    text: 'Dans une culture juste :'
+    correct:
+      - les erreurs peuvent être signalées et la négligence grave n'est pas tolérée
+    wrong:
+      - aucun acte n'a de conséquence
+      - toute erreur est punie
+    explanation: L'équilibre encourage le compte rendu sans tout excuser.

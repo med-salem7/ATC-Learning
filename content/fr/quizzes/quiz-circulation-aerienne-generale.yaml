@@ -1,0 +1,76 @@
+subject: circulation-aerienne-generale
+title: Quiz — Circulation aérienne générale
+feedback: AFTER_SUBMIT
+draw: 6
+questions:
+  - key: classe-a
+    text: Quels vols sont admis en classe A ?
+    verify: true
+    correct:
+      - Les vols IFR seulement
+    wrong:
+      - Les vols VFR seulement
+      - Les vols IFR et VFR
+      - Aucun vol civil
+    explanation: 'Annexe 11, appendice 4 : seuls les vols IFR sont admis en classe A.'
+  - key: classe-d-separation
+    text: 'En classe D, le contrôle assure une séparation entre :'
+    verify: true
+    correct:
+      - les vols IFR
+    wrong:
+      - les vols IFR et VFR
+      - tous les vols
+      - les vols VFR
+    explanation: Entre IFR et VFR, il fournit une information de trafic.
+  - key: classe-c-vfr
+    text: 'En classe C, un vol VFR est séparé :'
+    verify: true
+    correct:
+      - des vols IFR
+    wrong:
+      - des vols IFR et VFR
+      - d'aucun vol
+    explanation: Entre deux VFR, la classe C prévoit une information de trafic, pas une séparation.
+  - key: classe-e-autorisation
+    text: 'En classe E, une autorisation de contrôle est exigée :'
+    verify: true
+    correct:
+      - pour les vols IFR seulement
+    wrong:
+      - pour les vols VFR seulement
+      - pour tous les vols
+      - pour aucun vol
+    explanation:
+      Les VFR peuvent y voler sans autorisation, ce qui explique que la classe E ne serve pas
+      aux zones de contrôle.
+  - key: vmc-10000
+    text: "À 3 050 m (10 000 ft) et au-dessus, la visibilité VMC de l'Annexe 2 est de :"
+    verify: true
+    correct:
+      - 8 km
+    wrong:
+      - 5 km
+      - 1 500 m
+      - 10 km
+    explanation: Au-dessous, la valeur générale est de 5 km.
+  - key: vsm-290
+    text: 'Hors espace à minimum réduit, la séparation verticale nominale au-dessous du FL 290 est de :'
+    verify: true
+    correct:
+      - 300 m (1 000 ft)
+    wrong:
+      - 600 m (2 000 ft)
+      - 150 m (500 ft)
+      - 900 m (3 000 ft)
+    explanation:
+      Doc 4444, § 5.3.2. Elle passe à 600 m (2 000 ft) à partir du FL 290, sauf en espace désigné,
+      comme l'espace RVSM.
+  - key: ifr-vmc
+    text: 'Un avion de ligne vole en IFR par ciel clair. Il est :'
+    correct:
+      - en IFR et en VMC
+    wrong:
+      - en VFR et en VMC
+      - en IFR et en IMC
+    explanation: IFR désigne les règles ; VMC, les conditions météorologiques.

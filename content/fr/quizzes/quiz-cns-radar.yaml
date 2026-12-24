@@ -1,0 +1,59 @@
+subject: cns-systemes-radar
+title: Quiz — CNS et systèmes radar
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: echo-620
+    text: "Un écho radar reçu après 620 µs provient d'environ :"
+    correct:
+      - 50 NM
+    wrong:
+      - 100 NM
+      - 25 NM
+      - 620 NM
+    explanation: 'Un NM aller-retour prend environ 12,4 µs : 620 / 12,4 = 50.'
+  - key: psr-sans-transpondeur
+    text: Quel moyen peut détecter un avion dont le transpondeur est en panne ?
+    correct:
+      - Le radar primaire
+    wrong:
+      - Le radar secondaire
+      - L'ADS-B
+    explanation: Le radar primaire reçoit l'écho de la cellule de l'avion, sans équipement de bord.
+  - key: codes-mode-a
+    text: Combien de codes différents le mode A permet-il ?
+    correct:
+      - 4 096
+    wrong:
+      - 10 000
+      - 1 024
+      - 7 777
+    explanation: 'Quatre chiffres de 0 à 7 : 8⁴ = 4 096.'
+  - key: code-7500
+    text: 'Le code 7500 signale :'
+    verify: true
+    correct:
+      - une intervention illicite
+    wrong:
+      - une panne de communication
+      - une urgence générale
+      - un vol d'entraînement
+    explanation: 7600 signale une panne de communication, 7700 une urgence.
+  - key: identification-avant
+    text: 'Avant de fournir un service de surveillance, le contrôleur doit :'
+    verify: true
+    correct:
+      - identifier l'aéronef et en informer le pilote
+    wrong:
+      - attendre que l'aéronef soit établi en croisière
+      - éteindre le radar primaire
+    explanation: Doc 4444, § 8.6.2.1.1.
+  - key: mode-c
+    text: 'Le mode C fournit :'
+    correct:
+      - l'altitude-pression
+    wrong:
+      - la vitesse sol
+      - le cap
+      - l'immatriculation
+    explanation: Elle est référencée à 1013,25 hPa ; le système au sol peut ensuite appliquer le QNH.

@@ -1,3 +1,4 @@
+import { isAbsolute } from 'node:path';
 import { z } from 'zod';
 
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
@@ -48,6 +49,7 @@ const envSchema = z
     HMAC_KEY: hmacKey,
     SMTP_URL: z.url({ protocol: /^smtps?$/ }),
     MAIL_FROM: z.string().min(3),
+    UPLOAD_DIR: z.string().refine(isAbsolute, { message: 'must be an absolute path' }),
   })
   .refine((env) => env.NODE_ENV !== 'production' || env.APP_ORIGIN.startsWith('https://'), {
     path: ['APP_ORIGIN'],

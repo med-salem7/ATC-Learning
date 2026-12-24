@@ -1,0 +1,63 @@
+subject: anglais-phraseologie
+title: Quiz — Anglais aéronautique et phraséologie
+feedback: AFTER_SUBMIT
+draw: 5
+questions:
+  - key: fl-200
+    text: 'En anglais, FL 200 se dit :'
+    verify: true
+    correct:
+      - flight level two hundred
+    wrong:
+      - flight level two zero zero
+      - flight level twenty
+      - level two thousand
+    explanation: 'Annexe 10, volume II : les centaines entières se disent avec HUNDRED.'
+  - key: roger-niveau
+    text: 'Un pilote répond « Roger » à une instruction de niveau. Le contrôleur doit :'
+    verify: true
+    correct:
+      - obtenir un collationnement
+    wrong:
+      - considérer l'instruction comme collationnée
+      - transférer l'aéronef
+    explanation: Une instruction de niveau est toujours collationnée. ROGER confirme seulement la réception.
+  - key: mayday
+    text: Quel signal annonce une détresse, avec besoin d'assistance immédiate ?
+    verify: true
+    correct:
+      - MAYDAY
+    wrong:
+      - PAN PAN
+      - STANDBY
+      - BREAK BREAK
+    explanation: PAN PAN annonce une urgence qui ne demande pas une assistance immédiate.
+  - key: a-collationner
+    text: Quels éléments sont toujours collationnés ?
+    verify: true
+    correct:
+      - Le code SSR
+      - L'instruction de cap
+      - L'autorisation d'atterrir
+    wrong:
+      - La température
+    explanation: Doc 4444, § 4.5.7.5.1.
+  - key: go-around
+    text: '« Go around » signifie :'
+    correct:
+      - remettez les gaz
+    wrong:
+      - faites demi-tour au sol
+      - contournez l'orage
+      - faites un tour d'horizon
+    explanation: L'équipage interrompt l'approche ou l'atterrissage.
+  - key: affirm
+    text: 'En phraséologie anglaise, « oui » se dit :'
+    verify: true
+    correct:
+      - AFFIRM
+    wrong:
+      - YES SIR
+      - ROGER
+      - OK
+    explanation: ROGER signifie que le message a été reçu, pas que la réponse est oui.

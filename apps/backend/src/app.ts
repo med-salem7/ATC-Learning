@@ -16,8 +16,14 @@ import { authRoutes } from './modules/auth/auth.routes.js';
 import { createAuthService } from './modules/auth/auth.service.js';
 import { createSessionService } from './modules/auth/session.service.js';
 import { createTotpService } from './modules/auth/totp.service.js';
+import { catalogueRoutes } from './modules/catalogue/catalogue.routes.js';
+import { createCatalogueService } from './modules/catalogue/catalogue.service.js';
 import { healthRoutes } from './modules/health/health.routes.js';
+import { progressRoutes } from './modules/progress/progress.routes.js';
+import { quizRoutes } from './modules/quizzes/quizzes.routes.js';
+import { createQuizService } from './modules/quizzes/quizzes.service.js';
 import { usersRoutes } from './modules/users/users.routes.js';
+import type { AvatarStorage } from './services/avatar-storage.js';
 import type { BackgroundTasks } from './services/background.js';
 import type { EmailDomainCheck } from './services/email-domain.js';
 import type { SendMail } from './services/mailer.js';
@@ -33,6 +39,7 @@ export interface AppDependencies {
   background: BackgroundTasks;
   sendMail: SendMail;
   hasher: PasswordHasher;
+  avatars: AvatarStorage;
   emailDomainAcceptsMail: EmailDomainCheck;
   /** Used for the breached-password service. */
   fetch: typeof fetch;
@@ -44,6 +51,9 @@ export function createApp(deps: AppDependencies): Express {
   const keyedHash = createKeyedHash(env.HMAC_KEY);
   const sessions = createSessionService(db, keyedHash);
   const cookie = createSessionCookie(appOrigin);
+  const limiter = createRateLimiter(db, keyedHash);
+  const catalogue = createCatalogueService(db);
+  const quizzes = createQuizService(db);
   const auth = createAuthService({
     appOrigin,
     db,
@@ -54,7 +64,7 @@ export function createApp(deps: AppDependencies): Express {
     sessions,
     hasher: deps.hasher,
     passwordPolicy: createPasswordPolicy(logger, deps.fetch),
-    limiter: createRateLimiter(db, keyedHash),
+    limiter,
     totp: createTotpService(db, createSecretBox(env.TOTP_ENCRYPTION_KEYS), keyedHash),
   });
 
@@ -86,7 +96,10 @@ export function createApp(deps: AppDependencies): Express {
   api.use('/auth', authRoutes(auth, cookie));
   // Everything mounted below this line is private.
   api.use(requireFullAuth);
-  api.use('/users', usersRoutes(db, auth, cookie));
+  api.use('/users', usersRoutes({ db, auth, cookie, limiter, avatars: deps.avatars }));
+  api.use(catalogueRoutes(catalogue));
+  api.use(quizRoutes(quizzes));
+  api.use(progressRoutes(db, catalogue, quizzes));
   app.use('/api/v1', api);
 
   app.use(notFoundHandler);

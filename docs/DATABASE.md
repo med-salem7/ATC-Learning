@@ -1,4 +1,4 @@
-# Database design (approved design; see PROJECT_STATUS.md for what is implemented)
+# Database
 
 PostgreSQL 16+, Prisma migrations. UUID primary keys, `timestamptz` timestamps, snake_case in SQL.
 `UQ` = unique, `IX` = index, `FK→` = foreign key.
@@ -20,10 +20,10 @@ The specified `avatar_url` is stored as an internal `avatar_key`; the API return
 
 | Table | Columns | Constraints |
 |---|---|---|
-| years | id, number, slug | UQ number, slug; CHECK 1..3 |
+| years | id, number | UQ number; CHECK 1..3 |
 | subjects | id, year_id, position, slug | UQ slug, (year_id, position) |
 | topics | id, subject_id, position, slug, origin (`SPECIFIED`, `PROPOSED`) | UQ (subject_id, position), slug |
-| lessons | id, topic_id, position, slug, estimated_minutes, review_status (`DRAFT_UNREVIEWED`, `EXPERT_REVIEWED`), reviewed_by?, reviewed_at?, published | UQ slug, (topic_id, position) |
+| lessons | id, topic_id, position, slug, estimated_minutes, review_status (`DRAFT_UNREVIEWED`, `EXPERT_REVIEWED`), reviewed_by?, reviewed_on?, published | UQ slug, (topic_id, position) |
 | lesson_sections | id, lesson_id, locale, position, kind, title, body_markdown, requires_verification, visualization_key? | UQ (lesson_id, locale, position) |
 | learning_resources | id, lesson_id, position, kind (`REFERENCE`, `FURTHER_READING`), citation, edition?, url?, scope (`ICAO`, `NATIONAL`, `OTHER`), verified_on? | IX (lesson_id) |
 | year/subject/topic/lesson_translations | parent id, locale, title, summary? | PK (parent id, locale) |
@@ -31,15 +31,18 @@ The specified `avatar_url` is stored as an internal `avatar_key`; the API return
 `lesson_sections.kind`: OBJECTIVES, INTRODUCTION, EXPLANATION, TERMINOLOGY, DIAGRAM, EXAMPLE, SUMMARY, REVISION_QUESTIONS.
 Lesson title and references complete the ten elements required by the specification.
 
+Content comes only from `npm run db:seed` (see CONTENT.md). Removed lessons and quizzes are unpublished, never deleted.
+A subject, topic or lesson no longer in the files keeps a negative `position` and is hidden.
+
 ## Assessment
 
 | Table | Columns | Constraints |
 |---|---|---|
 | quizzes | id, subject_id, slug, feedback_mode (`IMMEDIATE`, `AFTER_SUBMIT`), question_count, published | UQ slug; IX (subject_id) |
-| quiz_questions | id, quiz_id, content_key, revision, kind (`SINGLE`, `MULTIPLE`), active | UQ (content_key, revision) |
+| quiz_questions | id, quiz_id, content_key, revision, content_hash, kind (`SINGLE`, `MULTIPLE`), requires_verification, active | UQ (content_key, revision) |
 | quiz_options | id, question_id, position, is_correct | UQ (question_id, position) |
 | quiz/question/option_translations | parent id, locale, text, explanation? (question) | PK (parent id, locale) |
-| quiz_attempts | id, user_id, quiz_id, status (`IN_PROGRESS`, `SUBMITTED`), feedback_mode, score?, max_score, started_at, submitted_at? | IX (user_id, started_at), (quiz_id) |
+| quiz_attempts | id, user_id, quiz_id, status (`IN_PROGRESS`, `SUBMITTED`), feedback_mode, score?, max_score, started_at, submitted_at? | IX (user_id, started_at), (quiz_id); partial UQ (user_id, quiz_id) while `IN_PROGRESS` |
 | quiz_attempt_questions | id, attempt_id, question_id, position, option_order, answered_at?, is_correct? | UQ (attempt_id, question_id), (attempt_id, position) |
 | quiz_answers | attempt_question_id, option_id | PK (attempt_question_id, option_id) |
 
@@ -59,7 +62,7 @@ Overall progress = completed published lessons / published lessons, computed by 
 
 ## Transactions
 Registration + token; verification (consume token + verify user); 2FA activation (enable + recovery codes + rotate session);
-recovery-code use; password change/reset (update hash + revoke all sessions); attempt start; attempt submission.
+recovery-code use; password change/reset (update hash + revoke all sessions); attempt start; answering and submission (both lock the attempt row); replacing a picture; the whole content seed.
 
 ## Database roles
 - `atc_migrator`: DDL, migrations and content seeding only.

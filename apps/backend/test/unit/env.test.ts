@@ -8,6 +8,7 @@ const valid = {
   HMAC_KEY: key(2),
   SMTP_URL: 'smtps://mail.example',
   MAIL_FROM: 'ATC <a@atc.example>',
+  UPLOAD_DIR: '/var/lib/atc/uploads',
   NODE_ENV: 'production',
   APP_ORIGIN: 'https://atc.example',
   DATABASE_URL: 'postgresql://atc_app:hunter2-secret@db:5432/atc',
@@ -27,6 +28,7 @@ describe('loadEnv', () => {
     ['placeholder key', { HMAC_KEY: 'CHANGE_ME_BASE64_32_BYTES' }, 'HMAC_KEY'],
     ['one key for two purposes', { HMAC_KEY: key(1) }, 'HMAC_KEY'],
     ['missing encryption key', { TOTP_ENCRYPTION_KEYS: undefined }, 'TOTP_ENCRYPTION_KEYS'],
+    ['relative upload directory', { UPLOAD_DIR: 'uploads' }, 'UPLOAD_DIR'],
     ['port out of range', { PORT: '99999' }, 'PORT'],
   ])('rejects %s', (_name, override, variable) => {
     expect(() => loadEnv({ ...valid, ...override })).toThrow(variable);

@@ -22,10 +22,10 @@ Educational and user routers are mounted behind a single `requireFullAuth` guard
 | TOTP replay | Atomic update accepting only a time step greater than the last used |
 | Recovery-code reuse | 80+ bit codes, HMAC with separate key, atomic single use |
 | IDOR | User id only from session; owner in every query's WHERE; A/B test suite |
-| XSS | Markdown → sanitised allow-list; CSP without unsafe-inline/eval scripts; self-hosted fonts and assets |
-| Malicious uploads | 2 MB limit, signature check, JPEG/PNG/WebP only, pixel limit, Sharp re-encode to WebP, random name, private directory |
+| XSS | The seed refuses raw HTML, images and non-https links in Markdown; the frontend must still render without raw HTML; CSP without unsafe-inline/eval scripts; self-hosted fonts and assets |
+| Malicious uploads | 2 MB limit, signature check, JPEG/PNG/WebP only, pixel limit, Sharp re-encode to WebP, random name, private directory outside the application, 20 uploads per hour |
 | Log leakage | Pino redaction, request-body logging off, tested |
-| Quiz leakage | Separate response schemas; test that no correctness field precedes submission |
+| Quiz leakage | One function decides what is revealed; options shuffled per attempt; tests check raw responses before submission |
 
 ## Rate limits
 Defined in `apps/backend/src/services/rate-limiter.ts`. Per-IP limits are generous because a classroom may share one address.

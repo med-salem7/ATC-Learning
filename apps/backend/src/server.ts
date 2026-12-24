@@ -1,6 +1,7 @@
 import { createApp } from './app.js';
 import { loadEnv } from './config/env.js';
 import { createDatabase } from './database/client.js';
+import { createAvatarStorage } from './services/avatar-storage.js';
 import { createBackgroundTasks } from './services/background.js';
 import { createEmailDomainCheck } from './services/email-domain.js';
 import { createMailer } from './services/mailer.js';
@@ -20,6 +21,7 @@ const app = createApp({
   background,
   sendMail: createMailer(env.SMTP_URL, env.MAIL_FROM),
   hasher: createPasswordHasher(),
+  avatars: createAvatarStorage(env.UPLOAD_DIR),
   emailDomainAcceptsMail: createEmailDomainCheck(),
   fetch,
 });

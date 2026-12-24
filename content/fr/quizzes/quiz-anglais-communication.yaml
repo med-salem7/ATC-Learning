@@ -1,0 +1,58 @@
+subject: anglais-general-communication
+title: Quiz — Anglais général et communication
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: boucle-derniere-etape
+    text:
+      "Dans une boucle de communication fermée, après la répétition par le destinataire, l'émetteur
+      doit :"
+    correct:
+      - écouter la répétition et corriger toute erreur
+    wrong:
+      - passer au message suivant
+      - répéter toujours tout le message
+    explanation: La répétition n'a d'utilité que si l'émetteur la vérifie.
+  - key: biais-attente
+    text: "Le biais d'attente désigne la tendance à :"
+    correct:
+      - percevoir ce que l'on s'attend à percevoir
+    wrong:
+      - parler trop vite
+      - oublier les nombres
+    explanation: C'est une cause fréquente d'erreurs de collationnement non détectées.
+  - key: traduction-delay
+    text: Choisissez la bonne traduction de « The meeting has been delayed. »
+    correct:
+      - La réunion a été retardée.
+    wrong:
+      - La réunion a été annulée.
+      - La réunion est terminée.
+    explanation: « Delayed » signifie retardé ; annulé se dit « cancelled ».
+  - key: actually
+    text: 'Le mot anglais « actually » signifie :'
+    correct:
+      - en fait
+    wrong:
+      - actuellement
+      - activement
+    explanation: C'est un faux ami. « Actuellement » se dit « currently ».
+  - key: since-for
+    text: 'Complétez : « She has worked here ___ 2019. »'
+    correct:
+      - since
+    wrong:
+      - for
+      - from
+      - during
+    explanation:
+      « Since » introduit un point de départ ; « for » introduit une durée, par exemple « for
+      three years ».
+  - key: message-clair
+    text: Quel message est le plus clair ?
+    correct:
+      - Le cours commence à 9 h en salle 4.
+    wrong:
+      - Le cours commencera assez tôt.
+      - Il n'est pas exclu que le cours change de salle.
+    explanation: Il donne une heure et un lieu précis, sans double négation.

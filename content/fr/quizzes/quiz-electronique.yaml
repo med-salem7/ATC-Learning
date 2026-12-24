@@ -1,0 +1,62 @@
+subject: electronique-telecommunications
+title: Quiz — Électronique et télécommunications
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: longueur-onde-120
+    text: "La longueur d'onde à 120 MHz est d'environ :"
+    correct:
+      - 2,5 m
+    wrong:
+      - 25 m
+      - 0,25 m
+      - 120 m
+    explanation: λ ≈ 300 / 120 = 2,5 m.
+  - key: portee-quadruple
+    text:
+      "Pour doubler la portée théorique VHF d'un avion, station au sol négligée, il faut multiplier
+      son altitude par :"
+    correct:
+      - '4'
+    wrong:
+      - '2'
+      - 1,4
+      - '8'
+    explanation: La portée varie comme la racine carrée de la hauteur.
+  - key: bande-vhf
+    text: "La bande VHF s'étend de :"
+    correct:
+      - 30 à 300 MHz
+    wrong:
+      - 3 à 30 MHz
+      - 300 à 3 000 MHz
+      - 300 à 3 000 kHz
+    explanation: 3 à 30 MHz est la HF ; 300 à 3 000 MHz, l'UHF.
+  - key: modulation-vhf-voix
+    text: 'La radiotéléphonie VHF aéronautique utilise :'
+    correct:
+      - la modulation d'amplitude
+    wrong:
+      - la modulation de fréquence
+      - le morse uniquement
+    explanation: "C'est l'AM : une émission simultanée s'entend au lieu d'être masquée par la plus forte."
+  - key: shannon
+    text:
+      "Selon le théorème d'échantillonnage, un signal dont la fréquence maximale est 4 kHz doit être
+      échantillonné à plus de :"
+    correct:
+      - 8 kHz
+    wrong:
+      - 4 kHz
+      - 2 kHz
+      - 16 kHz
+    explanation: La fréquence d'échantillonnage doit dépasser le double de la fréquence maximale.
+  - key: decibel-3
+    text: 'Une augmentation de 3 dB correspond à une puissance environ :'
+    correct:
+      - doublée
+    wrong:
+      - triplée
+      - décuplée
+      - inchangée
+    explanation: 10 · log₁₀(2) ≈ 3 dB. Une puissance décuplée correspond à 10 dB.

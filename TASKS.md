@@ -3,8 +3,11 @@
 - [x] Phase 0: inspection, plan, design documents
 - [x] Phase 1: monorepo, tooling, database roles, identity migration, configuration, logging, errors, validation, frontend shell, tests
 - [x] Phase 2: registration, email verification, TOTP, recovery codes, sessions, CSRF, rate limits, password change/reset, account deletion, A/B tests
+- [x] Phase 3: catalogue, progress, bookmarks, quizzes, dashboard figures, profile pictures, content seed, 28 draft lessons, 24 quizzes, A/B tests
 ## Pending
-- [ ] Phase 3: educational backend and content; profile pictures; A/B tests for progress and quiz history
+- [ ] Content: lessons for the 34 topics without one (`npm run content:check` lists them)
+- [ ] Content: expert review of every lesson and quiz; compare with Doc 4444 Amendment 14 and Annex 2 Amendment 49
+- [ ] Content: read PANS-MET (Doc 10157) and PANS-AIM (Doc 10066) for the METAR, TAF and NOTAM lessons
 - [ ] Phase 4: frontend
 - [ ] Phase 5: 3D modules
 - [ ] Phase 6: testing and security audit

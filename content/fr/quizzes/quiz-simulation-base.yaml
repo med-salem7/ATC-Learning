@@ -1,0 +1,55 @@
+subject: simulation-de-base
+title: Quiz — Simulation de base
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: but-observable
+    text: Quel but de séance est observable ?
+    correct:
+      - Vérifier la piste avant chaque autorisation
+    wrong:
+      - Être plus professionnel
+      - Se sentir à l'aise
+    explanation: On peut compter combien de fois la vérification a été faite.
+  - key: temps-6nm
+    text: 'À 120 kt de vitesse sol, 6 NM sont parcourus en :'
+    correct:
+      - 3 minutes
+    wrong:
+      - 2 minutes
+      - 6 minutes
+      - 12 minutes
+    explanation: 120 kt, c'est 2 NM par minute.
+  - key: apres-collationnement
+    text: 'Après un collationnement correct, le contrôleur doit encore :'
+    correct:
+      - vérifier que l'aéronef fait ce qui était prévu
+    wrong:
+      - cesser de surveiller cet aéronef
+      - répéter toute l'instruction
+    explanation: Un message bien répété peut être mal exécuté.
+  - key: conscience-situation
+    text: Quels éléments composent la conscience de la situation ?
+    correct:
+      - Percevoir
+      - Comprendre
+      - Anticiper
+    wrong:
+      - Accélérer
+    explanation: "Ces trois niveaux se suivent : on ne peut pas anticiper ce qu'on n'a pas perçu."
+  - key: limite-simulation
+    text: 'Un exercice de simulation de cette plateforme :'
+    correct:
+      - simplifie la réalité à des fins pédagogiques
+    wrong:
+      - remplace la formation sur position
+      - constitue une qualification
+    explanation: La plateforme est un outil de révision indépendant. Elle ne délivre aucune qualification.
+  - key: debriefing
+    text: "Le bilan d'une séance commence par :"
+    correct:
+      - les faits
+    wrong:
+      - la recherche d'un responsable
+      - la note
+    explanation: On décrit d'abord ce qui s'est passé, puis on cherche les causes.

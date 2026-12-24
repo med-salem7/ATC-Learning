@@ -30,6 +30,7 @@
     "EMAIL_NOT_VERIFIED": "Confirmez votre adresse e-mail avant de vous connecter.",
     "TOTP_INVALID": "Code incorrect, expiré ou déjà utilisé.",
     "TOKEN_INVALID": "Ce lien n’est plus valide. Demandez-en un nouveau.",
+    "CONFLICT": "Cette action a déjà été effectuée.",
     "RATE_LIMITED": "Trop de tentatives. Réessayez plus tard.",
     "SERVICE_UNAVAILABLE": "Le service est momentanément indisponible.",
     "INTERNAL_ERROR": "Une erreur inattendue s’est produite.",

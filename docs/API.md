@@ -1,8 +1,8 @@
-# API design (approved design; see PROJECT_STATUS.md for what is implemented)
+# API
 
 Base `/api/v1`. JSON. Zod schemas in `packages/shared` validate requests and type responses.
 Error body: `{ "error": { "code", "message", "fields?", "requestId" } }`. Never a stack or database detail.
-Lists that grow use cursor pagination: `?cursor=&limit=` (max 50) → `{ items, nextCursor }`.
+Lists that grow use cursor pagination: `?cursor=&limit=` (max 50) → a named list plus `nextCursor`.
 All mutations require an allowed `Origin` and, when a session exists, `X-CSRF-Token`.
 
 Access: P public · S session at the named stage · F fully authenticated (2FA validated)
@@ -26,27 +26,27 @@ Access: P public · S session at the named stage · F fully authenticated (2FA v
 | POST | /auth/recovery-codes/regenerate* | F | Requires password + TOTP; shown once |
 | GET, PATCH | /users/me | F | Own profile (`displayName` editable) |
 | DELETE | /users/me* | F | Delete account; requires password + TOTP |
-| POST, GET, DELETE | /users/me/avatar | F | Own avatar |
+| POST, GET, DELETE | /users/me/avatar | F | Own picture. POST body: the image itself (JPEG, PNG or WebP, 2 MB), not multipart |
 | GET | /years | F | Years |
-| GET | /years/:yearId/subjects | F | Subjects with topics |
-| GET | /subjects/:subjectId/lessons | F | Lessons of a subject |
+| GET | /years/:number/subjects | F | Subjects with topics |
+| GET | /subjects/:slug/lessons | F | Lessons of a subject |
 | GET | /lessons?search= | F | Title search, paginated |
-| GET | /lessons/:lessonId | F | Full lesson |
-| PUT | /lessons/:lessonId/progress | F | Reading position |
-| PUT, DELETE | /lessons/:lessonId/completion | F | Completion |
-| PUT, DELETE | /lessons/:lessonId/bookmark | F | Bookmark |
+| GET | /lessons/:slug | F | Full lesson |
+| PUT | /lessons/:slug/progress | F | Reading position |
+| PUT, DELETE | /lessons/:slug/completion | F | Completion |
+| PUT, DELETE | /lessons/:slug/bookmark | F | Bookmark |
 | GET | /bookmarks | F | Own bookmarks |
-| GET | /subjects/:subjectId/quizzes | F | Quizzes, without answers |
-| POST | /quiz-attempts | F | Start attempt; shuffled questions, no correctness data |
-| PUT | /quiz-attempts/:id/answers/:questionId | F, owner | Save answer; in IMMEDIATE mode locks it and returns the correction |
+| GET | /subjects/:slug/quizzes | F | Quizzes, without answers |
+| POST | /quiz-attempts | F | Body `{ quizSlug }`. 201 new attempt, 200 the one already in progress. No correctness data |
+| PUT | /quiz-attempts/:id/answers/:questionId | F, owner | Body `{ optionIds }`. In IMMEDIATE mode locks the answer and returns the correction |
 | POST | /quiz-attempts/:id/submit | F, owner | Score; returns explanations |
 | GET | /quiz-attempts, /quiz-attempts/:id | F, owner | History, detail |
 | GET | /progress | F | Dashboard aggregates |
 
 `*` = addition to the specification. Another user's resource returns 404, not 403.
 
-Implemented so far: health, all `/auth` routes, `GET`/`PATCH`/`DELETE /users/me`. Request and response schemas: `packages/shared/src`.
-Codes: 400 `VALIDATION_FAILED` `TOKEN_INVALID` · 401 `UNAUTHENTICATED` `INVALID_CREDENTIALS` `TOTP_INVALID` · 403 `TWO_FACTOR_REQUIRED` `EMAIL_NOT_VERIFIED` `CSRF_REJECTED` `FORBIDDEN` · 429 `RATE_LIMITED` with `Retry-After`.
+All routes above are implemented. Request and response schemas: `packages/shared/src`.
+Codes: 400 `VALIDATION_FAILED` `TOKEN_INVALID` · 401 `UNAUTHENTICATED` `INVALID_CREDENTIALS` `TOTP_INVALID` · 403 `TWO_FACTOR_REQUIRED` `EMAIL_NOT_VERIFIED` `CSRF_REJECTED` `FORBIDDEN` · 404 `NOT_FOUND` · 409 `CONFLICT` (answer locked or attempt already submitted) · 413 `PAYLOAD_TOO_LARGE` · 429 `RATE_LIMITED` with `Retry-After`.
 Without a session, unknown `/api/v1` paths answer 401: access is denied by default.
 
 ## Deviations from the specified routes

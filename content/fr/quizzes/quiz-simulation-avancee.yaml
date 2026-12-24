@@ -1,0 +1,66 @@
+subject: simulation-avancee
+title: Quiz — Simulation avancée et urgences
+feedback: AFTER_SUBMIT
+draw: 5
+questions:
+  - key: incerfa
+    text:
+      "Un vol n'a donné aucune nouvelle 30 minutes après l'heure où il aurait dû communiquer. La phase
+      est :"
+    verify: true
+    correct:
+      - INCERFA
+    wrong:
+      - ALERFA
+      - DETRESFA
+    explanation: Annexe 11, § 5.2.1 a), sauf information indiquant une situation plus grave.
+  - key: alerfa-atterrissage
+    text:
+      'Un aéronef autorisé à atterrir ne se pose pas dans les 5 minutes et ne répond plus. La phase
+      est :'
+    verify: true
+    correct:
+      - ALERFA
+    wrong:
+      - INCERFA
+      - aucune
+    explanation: Annexe 11, § 5.2.1 b).
+  - key: ordre-phases
+    text: Les trois phases d'urgence doivent-elles toujours se succéder ?
+    verify: true
+    correct:
+      - Non, on peut passer directement à la détresse
+    wrong:
+      - Oui, dans l'ordre et avec les délais complets
+      - Oui, sauf la nuit
+    explanation: Les faits connus déterminent la phase.
+  - key: premiere-aide
+    text: Quelles actions aident un équipage en urgence ?
+    correct:
+      - Limiter les messages non essentiels
+      - Préparer les informations sur l'aérodrome proche
+    wrong:
+      - Lui demander un changement de fréquence immédiat sans raison
+      - Lui poser toutes les questions d'un coup
+    explanation: L'équipage est déjà très chargé. On réduit sa charge.
+  - key: code-urgence
+    text: "Le code transpondeur général d'urgence est :"
+    verify: true
+    correct:
+      - '7700'
+    wrong:
+      - '7600'
+      - '7500'
+      - '0000'
+    explanation: '7600 : panne de communication ; 7500 : intervention illicite.'
+  - key: sequence-7nm
+    text:
+      "Deux arrivées se suivent à 7 NM, à 140 kt pour la première et 160 kt pour la seconde. Après 6
+      minutes, l'écart est de :"
+    correct:
+      - 5 NM
+    wrong:
+      - 7 NM
+      - 3 NM
+      - 6 NM
+    explanation: La seconde rattrape 20 kt, soit 2 NM en 6 minutes.

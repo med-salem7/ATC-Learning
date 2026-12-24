@@ -1,0 +1,54 @@
+subject: facteurs-humains
+title: Quiz — Facteurs humains
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: lapsus-exemple
+    text: 'Oublier une étape après une interruption est :'
+    correct:
+      - un lapsus
+    wrong:
+      - une violation
+      - une faute de planification
+    explanation: L'intention était correcte, mais la mémoire a failli.
+  - key: violation-exemple
+    text: 'Sauter volontairement une vérification pour gagner du temps est :'
+    correct:
+      - une violation
+    wrong:
+      - un raté
+      - un lapsus
+    explanation: L'écart est délibéré, même si l'intention n'est pas de nuire.
+  - key: defenses-independantes
+    text: 'Des défenses efficaces sont de préférence :'
+    correct:
+      - indépendantes les unes des autres
+    wrong:
+      - toutes fondées sur la même alarme
+      - remplacées par la vigilance
+    explanation: Une panne commune ferait tomber d'un coup des défenses dépendantes.
+  - key: fatigue-signes
+    text: Quels signes peuvent indiquer la fatigue ?
+    correct:
+      - Un temps de réaction plus long
+      - Une fixation sur un détail
+      - Une irritabilité inhabituelle
+    wrong:
+      - Une meilleure mémoire
+    explanation: La personne concernée sous-estime souvent son état.
+  - key: interruption
+    text: Quelle est la meilleure protection contre une interruption ?
+    correct:
+      - Terminer l'action ou laisser un repère visible
+    wrong:
+      - Compter sur sa mémoire
+      - Aller plus vite
+    explanation: La mémoire de travail se perd vite quand l'attention change d'objet.
+  - key: indicatifs-semblables
+    text: Face à deux indicatifs semblables sur la fréquence, que peut-on faire ?
+    correct:
+      - Avertir les équipages concernés
+      - Écouter avec soin les collationnements
+    wrong:
+      - Abréger les deux indicatifs
+    explanation: Abréger augmenterait la confusion.

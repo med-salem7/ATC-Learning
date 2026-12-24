@@ -1,0 +1,59 @@
+subject: navigation-radionavigation
+title: Quiz — Navigation et radionavigation
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: temps-45
+    text: 'À 180 kt de vitesse sol, 45 NM sont parcourus en :'
+    correct:
+      - 15 min
+    wrong:
+      - 25 min
+      - 4 min
+      - 45 min
+    explanation: 60 × 45 / 180 = 15 min.
+  - key: radial-position
+    text: "Un avion établi sur le radial 090 d'un VOR se trouve :"
+    correct:
+      - à l'est de la station
+    wrong:
+      - à l'ouest de la station
+      - au nord de la station
+      - au sud de la station
+    explanation: Un radial se compte depuis la station. Le 090 part vers l'est.
+  - key: declinaison
+    text: 'Cap vrai 200°, déclinaison 4° Est. Le cap magnétique est :'
+    correct:
+      - 196°
+    wrong:
+      - 204°
+      - 200°
+      - 184°
+    explanation: Avec une déclinaison Est, magnétique = vrai − déclinaison.
+  - key: dme-verticale
+    text: "À la verticale d'un DME à environ 12 000 ft, l'indication est proche de :"
+    correct:
+      - 2 NM
+    wrong:
+      - 0 NM
+      - 12 NM
+      - 1 NM
+    explanation: 'Le DME donne la distance oblique : 12 000 / 6 076 ≈ 2 NM.'
+  - key: un-pour-soixante
+    text: "Après 30 NM, un avion est à 1 NM de sa route. L'erreur est d'environ :"
+    correct:
+      - 2°
+    wrong:
+      - 1°
+      - 0,5°
+      - 30°
+    explanation: 60 × 1 / 30 = 2°.
+  - key: ils-composantes
+    text: Quelles informations l'ILS fournit-il ?
+    correct:
+      - L'écart par rapport à l'axe de piste
+      - L'écart par rapport au plan de descente
+    wrong:
+      - La vitesse du vent
+      - L'altitude de l'aéronef
+    explanation: L'alignement de piste guide latéralement, l'alignement de descente verticalement.

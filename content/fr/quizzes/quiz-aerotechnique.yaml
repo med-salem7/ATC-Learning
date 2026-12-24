@@ -1,0 +1,62 @@
+subject: aerotechnique-mecanique-du-vol
+title: Quiz — Aérotechnique et mécanique du vol
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: decrochage-cause
+    text: 'Une aile décroche lorsque :'
+    correct:
+      - l'angle d'attaque dépasse sa valeur critique
+    wrong:
+      - le moteur s'arrête
+      - l'altitude est trop faible
+      - la vitesse sol est nulle
+    explanation: Le décrochage est un décollement de l'écoulement au-delà de l'angle d'attaque critique.
+  - key: charge-60
+    text: "En virage en palier à 60° d'inclinaison, le facteur de charge vaut :"
+    correct:
+      - '2'
+    wrong:
+      - '1'
+      - 1,41
+      - '3'
+    explanation: n = 1 / cos 60° = 2. La vitesse de décrochage est alors multipliée par environ 1,41.
+  - key: portance-vitesse
+    text: 'Si la vitesse est divisée par deux, à Cz constant, la portance est :'
+    correct:
+      - divisée par quatre
+    wrong:
+      - divisée par deux
+      - inchangée
+      - doublée
+    explanation: La portance varie comme le carré de la vitesse.
+  - key: trainee-induite
+    text: 'Quand un avion ralentit en palier, sa traînée induite :'
+    correct:
+      - augmente
+    wrong:
+      - diminue
+      - reste nulle
+    explanation:
+      Il faut un angle d'attaque plus grand pour garder la portance, ce qui accroît la traînée
+      induite.
+  - key: densite-decollage
+    text: Quels facteurs allongent la distance de décollage ?
+    correct:
+      - Une température élevée
+      - Une altitude d'aérodrome élevée
+      - Une masse plus grande
+    wrong:
+      - Un vent de face
+    explanation:
+      L'air chaud ou raréfié réduit portance et poussée. Un vent de face, au contraire, raccourcit
+      la distance.
+  - key: virage-standard
+    text: 'Un virage au taux standard de 3° par seconde fait un tour complet en :'
+    correct:
+      - 2 minutes
+    wrong:
+      - 1 minute
+      - 4 minutes
+      - 3 minutes
+    explanation: 360 / 3 = 120 secondes.

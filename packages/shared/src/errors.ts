@@ -14,6 +14,7 @@ export const errorCodeSchema = z.enum([
   'EMAIL_NOT_VERIFIED',
   'TOTP_INVALID',
   'TOKEN_INVALID',
+  'CONFLICT',
   'RATE_LIMITED',
   'SERVICE_UNAVAILABLE',
   'INTERNAL_ERROR',

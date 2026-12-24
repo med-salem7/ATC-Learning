@@ -1,9 +1,13 @@
 import { randomBytes } from 'node:crypto';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { SessionResponse, TotpSetupResponse, TotpVerifyResponse } from '@atc/shared';
 import { generate } from 'otplib';
 import request, { type Response } from 'supertest';
 import { createApp } from '../src/app.js';
 import { createDatabase } from '../src/database/client.js';
+import { createAvatarStorage } from '../src/services/avatar-storage.js';
 import { createBackgroundTasks } from '../src/services/background.js';
 import type { Mail } from '../src/services/mailer.js';
 import { createPasswordHasher } from '../src/services/password-hasher.js';
@@ -78,6 +82,7 @@ export function createHarness() {
     /** Body of the breach service, or an error to simulate an outage. */
     breach: (() => '') as (url: string) => string,
   };
+  const uploadDir = mkdtempSync(join(tmpdir(), 'atc-avatars-'));
   const app = createApp({
     env: testEnv,
     logger,
@@ -85,6 +90,7 @@ export function createHarness() {
     background,
     sendMail: (mail) => Promise.resolve(void mails.push(mail)),
     hasher: createTestHasher(),
+    avatars: createAvatarStorage(uploadDir),
     emailDomainAcceptsMail: () => Promise.resolve(control.deliverable),
     fetch: (url) => new Promise((resolve) => resolve(new Response(control.breach(url as string)))),
   });
@@ -135,6 +141,7 @@ export function createHarness() {
 
   return {
     app,
+    uploadDir,
     db,
     mails,
     logs,
@@ -151,6 +158,7 @@ export function createHarness() {
       await background.idle();
       await db.user.deleteMany();
       await db.rateLimit.deleteMany();
+      for (const name of readdirSync(uploadDir)) rmSync(join(uploadDir, name));
       mails.length = 0;
       logs.length = 0;
       control.deliverable = true;
@@ -159,6 +167,7 @@ export function createHarness() {
     async close() {
       await background.idle();
       await db.$disconnect();
+      rmSync(uploadDir, { recursive: true });
     },
   };
 }

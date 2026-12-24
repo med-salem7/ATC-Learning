@@ -1,0 +1,56 @@
+subject: surete-aviation-civile
+title: Quiz — Sûreté de l'aviation civile
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: security-traduction
+    text: 'Dans le vocabulaire aéronautique français, « security » se traduit par :'
+    correct:
+      - sûreté
+    wrong:
+      - sécurité
+      - sauvetage
+    explanation: « Safety » se traduit par sécurité.
+  - key: annexe-surete
+    text: Quelle Annexe traite de la sûreté ?
+    correct:
+      - L'Annexe 17
+    wrong:
+      - L'Annexe 19
+      - L'Annexe 13
+      - L'Annexe 14
+    explanation: L'Annexe 19 traite de la gestion de la sécurité.
+  - key: programme-national
+    text: 'Le programme national de sûreté est établi par :'
+    verify: true
+    correct:
+      - l'État
+    wrong:
+      - chaque compagnie aérienne
+      - chaque contrôleur
+    explanation: Annexe 17, § 3.1.1. Chaque aéroport a ensuite son propre programme.
+  - key: acte-volontaire
+    text: Quelle situation relève de la sûreté ?
+    correct:
+      - L'introduction volontaire d'un objet interdit
+    wrong:
+      - Une panne de frein
+      - Une collision aviaire
+    explanation: La sûreté concerne la protection contre les actes volontaires.
+  - key: priorite-7500
+    text: 'Un aéronef soumis à une intervention illicite reçoit du contrôle :'
+    verify: true
+    correct:
+      - priorité et assistance
+    wrong:
+      - le même traitement qu'un vol ordinaire
+      - une interdiction de communiquer
+    explanation: Il est considéré comme en situation d'urgence.
+  - key: badge
+    text: 'Un collègue connu demande votre badge « pour deux minutes ». Vous :'
+    correct:
+      - refusez
+    wrong:
+      - acceptez, car vous le connaissez
+      - acceptez si le chef est absent
+    explanation: Un titre d'accès est personnel. Connaître la personne ne remplace pas le contrôle.

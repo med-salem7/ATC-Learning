@@ -1,0 +1,67 @@
+subject: mathematiques
+title: Quiz — Mathématiques
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: vent-origine
+    text: 'Un vent annoncé du 360 pousse un avion vers :'
+    correct:
+      - le sud
+    wrong:
+      - le nord
+      - l'est
+      - l'ouest
+    explanation: Le vent est nommé par la direction d'où il vient. Un vent du nord pousse vers le sud.
+  - key: derive-60
+    text: "TAS 180 kt, vent plein travers de 15 kt. La dérive est d'environ :"
+    correct:
+      - 5°
+    wrong:
+      - 15°
+      - 12°
+      - 1°
+    explanation: 60 × 15 / 180 = 5°.
+  - key: composante-est
+    text:
+      "Un vecteur de norme V et de direction θ, comptée depuis le nord dans le sens horaire, a pour
+      composante vers l'est :"
+    correct:
+      - V · sin θ
+    wrong:
+      - V · cos θ
+      - V · tan θ
+      - V / sin θ
+    explanation:
+      "L'angle part du nord : pour θ = 90°, le vecteur est entièrement vers l'est et sin 90°
+      = 1."
+  - key: moyenne-attente
+    text: "Quatre avions attendent 2, 4, 6 et 12 minutes. L'attente moyenne est :"
+    correct:
+      - 6 min
+    wrong:
+      - 5 min
+      - 4 min
+      - 8 min
+    explanation: (2 + 4 + 6 + 12) / 4 = 6. La médiane, elle, vaut 5 min.
+  - key: evenements-independants
+    text:
+      "Deux équipements indépendants tombent en panne chacun avec une probabilité de 0,01. La probabilité
+      qu'ils soient tous deux en panne est :"
+    correct:
+      - 0,0001
+    wrong:
+      - 0,02
+      - 0,01
+      - 0,001
+    explanation:
+      'Pour des événements indépendants, on multiplie : 0,01 × 0,01 = 0,0001. Une cause commune,
+      comme une coupure électrique, rendrait ce calcul faux.'
+  - key: derivee-altitude
+    text: "Si z(t) est l'altitude d'un avion, la dérivée de z par rapport au temps représente :"
+    correct:
+      - sa vitesse verticale
+    wrong:
+      - son accélération
+      - sa distance parcourue
+      - sa pente en degrés
+    explanation: La dérivée d'une position par rapport au temps est une vitesse ; ici, la vitesse verticale.

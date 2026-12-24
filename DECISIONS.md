@@ -23,3 +23,8 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 20. Tests inject a cheap Argon2id cost; the production cost is asserted by a unit test.
 21. The common-password check strips decoration and substitutions ("P@ssw0rd!!!!") because plain lists rarely contain 12-character passwords.
 22. Profile pictures move to Phase 3, with the rest of the user module.
+23. Public addresses use slugs and year numbers, not UUIDs: readable, and stable when the database is rebuilt.
+24. Pictures are sent as a raw request body, not multipart: no parser to maintain, and no client file name reaches the server.
+25. One open attempt per quiz, enforced by a partial unique index. Starting again returns it, so questions cannot be redrawn by reloading.
+26. Topics invented by the authors (10 subjects have none in the specification) are marked `PROPOSED` in the database and the API.
+27. ICAO texts were read from the copies published by the Swiss civil aviation office. They are paraphrased and cited by paragraph, never stored in the repository.

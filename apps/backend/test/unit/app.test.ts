@@ -7,6 +7,7 @@ import { createApp } from '../../src/app.js';
 import type { Database } from '../../src/database/client.js';
 import { errorHandler } from '../../src/middleware/error-handler.js';
 import { requestLogger } from '../../src/middleware/request-logger.js';
+import { createAvatarStorage } from '../../src/services/avatar-storage.js';
 import { createBackgroundTasks } from '../../src/services/background.js';
 import { createLogger } from '../../src/utils/logger.js';
 import { validate } from '../../src/utils/validate.js';
@@ -24,6 +25,7 @@ function build(output: string[] = []) {
     background: createBackgroundTasks(logger),
     sendMail: () => Promise.resolve(),
     hasher: createTestHasher(),
+    avatars: createAvatarStorage('/nonexistent/atc-avatars'),
     emailDomainAcceptsMail: () => Promise.resolve(true),
     fetch,
   });

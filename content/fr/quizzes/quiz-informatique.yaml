@@ -1,0 +1,63 @@
+subject: informatique-programmation
+title: Quiz — Informatique
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: dichotomie-prealable
+    text: 'La recherche dichotomique exige que la liste soit :'
+    correct:
+      - triée
+    wrong:
+      - vide
+      - composée de nombres pairs
+      - de taille inférieure à 100
+    explanation: On élimine une moitié parce que l'ordre garantit que la cible ne s'y trouve pas.
+  - key: dichotomie-1000
+    text: 'Pour 1 000 éléments triés, une dichotomie demande au plus environ :'
+    correct:
+      - 10 tours
+    wrong:
+      - 1 000 tours
+      - 500 tours
+      - 100 tours
+    explanation: 2¹⁰ = 1 024, donc dix divisions par deux suffisent.
+  - key: paires-20
+    text: Combien de paires différentes peut-on former avec 20 aéronefs ?
+    correct:
+      - '190'
+    wrong:
+      - '400'
+      - '380'
+      - '40'
+    explanation: n(n − 1)/2 = 20 × 19 / 2 = 190.
+  - key: cle-primaire
+    text: 'Dans une base de données relationnelle, une clé primaire :'
+    correct:
+      - identifie chaque ligne de manière unique
+    wrong:
+      - chiffre la table
+      - trie toujours l'affichage
+      - peut être vide
+    explanation: Une clé primaire est unique et jamais nulle.
+  - key: tcp-udp
+    text: Quel protocole de transport garantit la livraison ordonnée des données ?
+    correct:
+      - TCP
+    wrong:
+      - UDP
+      - IP
+      - Ethernet
+    explanation:
+      TCP numérote et acquitte les données. UDP n'offre pas cette garantie, mais il est plus
+      léger.
+  - key: masque-24
+    text: Un réseau IPv4 en /24 contient combien d'adresses au total ?
+    correct:
+      - '256'
+    wrong:
+      - '24'
+      - '254'
+      - 1 024
+    explanation:
+      'Il reste 8 bits pour les hôtes : 2⁸ = 256 adresses, dont 254 habituellement attribuables
+      à des hôtes.'

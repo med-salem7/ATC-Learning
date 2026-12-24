@@ -1,0 +1,60 @@
+subject: enquetes-accidents-incidents
+title: Quiz — Enquêtes
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: objectif-enquete
+    text: "L'unique objectif de l'enquête selon l'Annexe 13 est :"
+    verify: true
+    correct:
+      - la prévention
+    wrong:
+      - l'attribution de la faute
+      - l'indemnisation
+      - la sanction
+    explanation: § 3.1.
+  - key: incident-grave
+    text: 'Un incident grave est un incident :'
+    verify: true
+    correct:
+      - dont les circonstances indiquent une forte probabilité d'accident
+    wrong:
+      - qui provoque un retard de plus d'une heure
+      - qui a été rapporté par la presse
+    explanation: Annexe 13, chapitre 1.
+  - key: rapport-preliminaire
+    text: "Lorsqu'il est exigé, le rapport préliminaire est envoyé dans un délai de :"
+    verify: true
+    correct:
+      - 30 jours
+    wrong:
+      - 7 jours
+      - 90 jours
+      - 1 an
+    explanation: Annexe 13, chapitre 7.
+  - key: enonce-factuel
+    text: Quel énoncé est factuel ?
+    correct:
+      - À 09:12, l'avion a franchi le point d'attente sans autorisation enregistrée.
+    wrong:
+      - Le pilote était négligent.
+      - La tour était désorganisée.
+    explanation: Il donne une heure et une observation vérifiable.
+  - key: cvr
+    text: 'Le CVR enregistre :'
+    correct:
+      - les sons du poste de pilotage
+    wrong:
+      - les paramètres du vol
+      - les images des caméras de l'aéroport
+    explanation: Les paramètres sont enregistrés par le FDR.
+  - key: facteurs-multiples
+    text: 'Un accident résulte le plus souvent :'
+    correct:
+      - de plusieurs facteurs combinés
+    wrong:
+      - d'une seule cause
+      - du hasard seul
+    explanation:
+      C'est pourquoi l'enquête examine l'organisation, le matériel et l'environnement, et pas
+      seulement la dernière action.

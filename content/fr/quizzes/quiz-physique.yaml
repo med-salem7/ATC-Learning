@@ -1,0 +1,60 @@
+subject: physique-thermodynamique
+title: Quiz — Physique et thermodynamique
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: pression-dynamique
+    text: 'À masse volumique constante, si la vitesse double, la pression dynamique est multipliée par :'
+    correct:
+      - '4'
+    wrong:
+      - '2'
+      - '8'
+      - 1,4
+    explanation: 'La pression dynamique vaut ½ρV² : elle varie comme le carré de la vitesse.'
+  - key: calage-trop-haut
+    text: "L'altimètre est calé sur 1020 hPa alors que le QNH réel est 1010 hPa. L'avion est :"
+    correct:
+      - plus bas qu'indiqué
+    wrong:
+      - plus haut qu'indiqué
+      - exactement à l'altitude indiquée
+    explanation: Un calage trop élevé fait lire une altitude trop grande. L'avion est donc plus bas qu'indiqué.
+  - key: bernoulli-conditions
+    text: Quelles hypothèses la forme simple de la relation de Bernoulli demande-t-elle ?
+    correct:
+      - Un écoulement permanent
+      - Un fluide sans frottement
+      - Un fluide incompressible
+    wrong:
+      - Un fluide au repos
+    explanation: Le fluide est justement en mouvement. Les trois autres hypothèses sont nécessaires.
+  - key: gaz-parfait
+    text: "À pression constante, si la température d'un gaz parfait augmente, sa masse volumique :"
+    correct:
+      - diminue
+    wrong:
+      - augmente
+      - ne change pas
+    explanation:
+      "p = ρ · r · T : à p constant, ρ varie comme 1/T. C'est pourquoi l'air chaud dégrade
+      les performances au décollage."
+  - key: detente-adiabatique
+    text: "Une masse d'air qui monte sans échanger de chaleur :"
+    correct:
+      - se détend et se refroidit
+    wrong:
+      - se comprime et se réchauffe
+      - garde la même température
+    explanation: "La pression baisse, l'air se détend et fournit un travail : sa température diminue."
+  - key: onde-vide
+    text: 'Dans le vide, une onde électromagnétique se propage à environ :'
+    correct:
+      - 300 000 km/s
+    wrong:
+      - 340 m/s
+      - 300 000 m/s
+      - 3 000 km/s
+    explanation:
+      La vitesse de la lumière vaut environ 3 × 10⁸ m/s. 340 m/s est l'ordre de grandeur de la
+      vitesse du son dans l'air.

@@ -1,0 +1,59 @@
+subject: controle-regional
+title: Quiz — Contrôle régional
+feedback: AFTER_SUBMIT
+draw: 5
+questions:
+  - key: rapprochement
+    text: 'Deux avions face à face volent à 480 kt de vitesse sol chacun. Ils se rapprochent de :'
+    correct:
+      - 16 NM par minute
+    wrong:
+      - 8 NM par minute
+      - 4 NM par minute
+      - 32 NM par minute
+    explanation: '960 kt au total, divisés par 60 : 16 NM par minute.'
+  - key: rvsm
+    text: 'En espace RVSM, au FL 350, la séparation verticale nominale est de :'
+    verify: true
+    correct:
+      - 1 000 ft
+    wrong:
+      - 2 000 ft
+      - 500 ft
+      - 4 000 ft
+    explanation: Doc 4444, § 5.3.2 b), entre aéronefs approuvés.
+  - key: surveillance-base
+    text: 'Le minimum de séparation de base du Doc 4444 fondé sur la surveillance est de :'
+    verify: true
+    correct:
+      - 5 NM
+    wrong:
+      - 3 NM
+      - 10 NM
+      - 2,5 NM
+    explanation: § 8.7.3.1. Les valeurs de 3 et 2,5 NM demandent des conditions particulières.
+  - key: separation-suffisante
+    text: "Deux aéronefs à 3 NM l'un de l'autre, avec un minimum horizontal de 5 NM, sont séparés si :"
+    correct:
+      - une séparation verticale réglementaire existe entre eux
+    wrong:
+      - ils ont le même indicatif
+      - ils volent à la même vitesse
+    explanation: Une seule des séparations suffit, mais elle doit être assurée.
+  - key: croisement-temps
+    text: "Un avion à 420 kt de vitesse sol est à 56 NM d'un point. Il y arrivera dans :"
+    correct:
+      - 8 minutes
+    wrong:
+      - 7 minutes
+      - 10 minutes
+      - 6 minutes
+    explanation: 420 kt = 7 NM par minute ; 56 / 7 = 8.
+  - key: moyen-tardif
+    text: Quel moyen convient le moins à un conflit imminent ?
+    correct:
+      - La vitesse
+    wrong:
+      - Le niveau
+      - Le cap
+    explanation: Un changement de vitesse produit son effet lentement.

@@ -41,19 +41,23 @@ model User {
   verificationTokens VerificationToken[]
   recoveryCodes      RecoveryCode[]
   authEvents         AuthEvent[]
+  quizAttempts       QuizAttempt[]
+  progress           UserProgress[]
+  completions        LessonCompletion[]
+  bookmarks          UserBookmark[]
 
   @@map("users")
 }
 
 model Session {
-  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  tokenHash      String       @unique @map("token_hash")
-  userId         String       @map("user_id") @db.Uuid
-  stage          SessionStage
-  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
-  lastSeenAt     DateTime     @default(now()) @map("last_seen_at") @db.Timestamptz(3)
-  expiresAt      DateTime     @map("expires_at") @db.Timestamptz(3)
-  revokedAt      DateTime?    @map("revoked_at") @db.Timestamptz(3)
+  id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tokenHash  String       @unique @map("token_hash")
+  userId     String       @map("user_id") @db.Uuid
+  stage      SessionStage
+  createdAt  DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt DateTime     @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  expiresAt  DateTime     @map("expires_at") @db.Timestamptz(3)
+  revokedAt  DateTime?    @map("revoked_at") @db.Timestamptz(3)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -111,4 +115,362 @@ model RateLimit {
 
   @@index([expiresAt])
   @@map("rate_limits")
+}
+
+// ───────────── Academic content: read-only for the runtime role, written by the seed ─────────────
+
+enum TopicOrigin {
+  /// Listed in the project specification.
+  SPECIFIED
+  /// Proposed because the specification names no topics for the subject.
+  PROPOSED
+}
+
+enum ReviewStatus {
+  DRAFT_UNREVIEWED
+  EXPERT_REVIEWED
+}
+
+enum SectionKind {
+  OBJECTIVES
+  INTRODUCTION
+  EXPLANATION
+  TERMINOLOGY
+  DIAGRAM
+  EXAMPLE
+  SUMMARY
+  REVISION_QUESTIONS
+}
+
+enum ResourceKind {
+  REFERENCE
+  FURTHER_READING
+}
+
+enum ResourceScope {
+  ICAO
+  NATIONAL
+  OTHER
+}
+
+model Year {
+  id           String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  number       Int               @unique
+  translations YearTranslation[]
+  subjects     Subject[]
+
+  @@map("years")
+}
+
+model YearTranslation {
+  yearId String @map("year_id") @db.Uuid
+  locale String @db.VarChar(5)
+  title  String
+  year   Year   @relation(fields: [yearId], references: [id], onDelete: Cascade)
+
+  @@id([yearId, locale])
+  @@map("year_translations")
+}
+
+model Subject {
+  id           String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  yearId       String               @map("year_id") @db.Uuid
+  slug         String               @unique @db.VarChar(80)
+  position     Int
+  year         Year                 @relation(fields: [yearId], references: [id], onDelete: Restrict)
+  translations SubjectTranslation[]
+  topics       Topic[]
+  quizzes      Quiz[]
+
+  @@unique([yearId, position])
+  @@map("subjects")
+}
+
+model SubjectTranslation {
+  subjectId String  @map("subject_id") @db.Uuid
+  locale    String  @db.VarChar(5)
+  title     String
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@id([subjectId, locale])
+  @@map("subject_translations")
+}
+
+model Topic {
+  id           String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subjectId    String             @map("subject_id") @db.Uuid
+  slug         String             @unique @db.VarChar(80)
+  position     Int
+  origin       TopicOrigin
+  subject      Subject            @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  translations TopicTranslation[]
+  lessons      Lesson[]
+
+  @@unique([subjectId, position])
+  @@map("topics")
+}
+
+model TopicTranslation {
+  topicId String @map("topic_id") @db.Uuid
+  locale  String @db.VarChar(5)
+  title   String
+  topic   Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([topicId, locale])
+  @@map("topic_translations")
+}
+
+model Lesson {
+  id               String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  topicId          String              @map("topic_id") @db.Uuid
+  slug             String              @unique @db.VarChar(80)
+  position         Int
+  estimatedMinutes Int                 @map("estimated_minutes")
+  reviewStatus     ReviewStatus        @default(DRAFT_UNREVIEWED) @map("review_status")
+  reviewedBy       String?             @map("reviewed_by")
+  reviewedOn       DateTime?           @map("reviewed_on") @db.Date
+  published        Boolean             @default(true)
+  updatedAt        DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+  topic            Topic               @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  translations     LessonTranslation[]
+  sections         LessonSection[]
+  resources        LearningResource[]
+  progress         UserProgress[]
+  completions      LessonCompletion[]
+  bookmarks        UserBookmark[]
+
+  @@unique([topicId, position])
+  @@map("lessons")
+}
+
+model LessonTranslation {
+  lessonId String @map("lesson_id") @db.Uuid
+  locale   String @db.VarChar(5)
+  title    String
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, locale])
+  @@map("lesson_translations")
+}
+
+model LessonSection {
+  id                   String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId             String      @map("lesson_id") @db.Uuid
+  locale               String      @db.VarChar(5)
+  position             Int
+  kind                 SectionKind
+  title                String
+  bodyMarkdown         String      @map("body_markdown")
+  requiresVerification Boolean     @default(false) @map("requires_verification")
+  visualizationKey     String?     @map("visualization_key") @db.VarChar(40)
+  lesson               Lesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, locale, position])
+  @@map("lesson_sections")
+}
+
+model LearningResource {
+  id         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId   String        @map("lesson_id") @db.Uuid
+  position   Int
+  kind       ResourceKind
+  scope      ResourceScope
+  citation   String
+  /// Edition or amendment actually consulted. Null means not checked.
+  edition    String?
+  url        String?
+  verifiedOn DateTime?     @map("verified_on") @db.Date
+  lesson     Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, position])
+  @@map("learning_resources")
+}
+
+// ───────────── Assessment content ─────────────
+
+enum FeedbackMode {
+  IMMEDIATE
+  AFTER_SUBMIT
+}
+
+enum QuestionKind {
+  SINGLE
+  MULTIPLE
+}
+
+model Quiz {
+  id            String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subjectId     String            @map("subject_id") @db.Uuid
+  slug          String            @unique @db.VarChar(80)
+  feedbackMode  FeedbackMode      @map("feedback_mode")
+  /// Questions drawn at random for each attempt.
+  questionCount Int               @map("question_count")
+  published     Boolean           @default(true)
+  subject       Subject           @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  translations  QuizTranslation[]
+  questions     QuizQuestion[]
+  attempts      QuizAttempt[]
+
+  @@index([subjectId])
+  @@map("quizzes")
+}
+
+model QuizTranslation {
+  quizId String @map("quiz_id") @db.Uuid
+  locale String @db.VarChar(5)
+  title  String
+  quiz   Quiz   @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@id([quizId, locale])
+  @@map("quiz_translations")
+}
+
+/// Immutable once created: an edit creates a new revision, so past attempts keep their wording.
+model QuizQuestion {
+  id                   String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  quizId               String                    @map("quiz_id") @db.Uuid
+  contentKey           String                    @map("content_key") @db.VarChar(120)
+  revision             Int
+  contentHash          String                    @map("content_hash")
+  kind                 QuestionKind
+  requiresVerification Boolean                   @default(false) @map("requires_verification")
+  active               Boolean                   @default(true)
+  quiz                 Quiz                      @relation(fields: [quizId], references: [id], onDelete: Restrict)
+  translations         QuizQuestionTranslation[]
+  options              QuizOption[]
+  attempts             QuizAttemptQuestion[]
+
+  @@unique([contentKey, revision])
+  @@index([quizId, active])
+  @@map("quiz_questions")
+}
+
+model QuizQuestionTranslation {
+  questionId  String       @map("question_id") @db.Uuid
+  locale      String       @db.VarChar(5)
+  text        String
+  explanation String
+  question    QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, locale])
+  @@map("quiz_question_translations")
+}
+
+model QuizOption {
+  id           String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  questionId   String                  @map("question_id") @db.Uuid
+  position     Int
+  isCorrect    Boolean                 @map("is_correct")
+  question     QuizQuestion            @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  translations QuizOptionTranslation[]
+  answers      QuizAnswer[]
+
+  @@unique([questionId, position])
+  @@map("quiz_options")
+}
+
+model QuizOptionTranslation {
+  optionId String     @map("option_id") @db.Uuid
+  locale   String     @db.VarChar(5)
+  text     String
+  option   QuizOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@id([optionId, locale])
+  @@map("quiz_option_translations")
+}
+
+// ───────────── Student records ─────────────
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+}
+
+/// At most one IN_PROGRESS attempt per user and quiz (partial unique index in the migration).
+model QuizAttempt {
+  id           String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String                @map("user_id") @db.Uuid
+  quizId       String                @map("quiz_id") @db.Uuid
+  status       AttemptStatus         @default(IN_PROGRESS)
+  feedbackMode FeedbackMode          @map("feedback_mode")
+  score        Int?
+  maxScore     Int                   @map("max_score")
+  startedAt    DateTime              @default(now()) @map("started_at") @db.Timestamptz(3)
+  submittedAt  DateTime?             @map("submitted_at") @db.Timestamptz(3)
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz         Quiz                  @relation(fields: [quizId], references: [id], onDelete: Restrict)
+  questions    QuizAttemptQuestion[]
+
+  @@index([userId, startedAt])
+  @@index([quizId])
+  @@map("quiz_attempts")
+}
+
+model QuizAttemptQuestion {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  attemptId   String       @map("attempt_id") @db.Uuid
+  questionId  String       @map("question_id") @db.Uuid
+  position    Int
+  /// Option ids in the order shown to the student.
+  optionOrder String[]     @map("option_order") @db.Uuid
+  answeredAt  DateTime?    @map("answered_at") @db.Timestamptz(3)
+  isCorrect   Boolean?     @map("is_correct")
+  attempt     QuizAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question    QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  answers     QuizAnswer[]
+
+  @@unique([attemptId, questionId])
+  @@unique([attemptId, position])
+  @@index([questionId])
+  @@map("quiz_attempt_questions")
+}
+
+model QuizAnswer {
+  attemptQuestionId String              @map("attempt_question_id") @db.Uuid
+  optionId          String              @map("option_id") @db.Uuid
+  attemptQuestion   QuizAttemptQuestion @relation(fields: [attemptQuestionId], references: [id], onDelete: Cascade)
+  option            QuizOption          @relation(fields: [optionId], references: [id], onDelete: Restrict)
+
+  @@id([attemptQuestionId, optionId])
+  @@index([optionId])
+  @@map("quiz_answers")
+}
+
+model UserProgress {
+  userId              String   @map("user_id") @db.Uuid
+  lessonId            String   @map("lesson_id") @db.Uuid
+  lastSectionPosition Int      @map("last_section_position")
+  percentRead         Int      @map("percent_read")
+  lastAccessedAt      DateTime @map("last_accessed_at") @db.Timestamptz(3)
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson              Lesson   @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+
+  @@id([userId, lessonId])
+  @@index([userId, lastAccessedAt])
+  @@index([lessonId])
+  @@map("user_progress")
+}
+
+model LessonCompletion {
+  userId      String   @map("user_id") @db.Uuid
+  lessonId    String   @map("lesson_id") @db.Uuid
+  completedAt DateTime @default(now()) @map("completed_at") @db.Timestamptz(3)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
+  @@map("lesson_completions")
+}
+
+model UserBookmark {
+  userId    String   @map("user_id") @db.Uuid
+  lessonId  String   @map("lesson_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
+  @@map("user_bookmarks")
 }

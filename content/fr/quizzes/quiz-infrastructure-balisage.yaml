@@ -1,0 +1,64 @@
+subject: infrastructure-balisage-aerodrome
+title: Quiz — Infrastructure et balisage
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: numero-187
+    text: 'Une piste orientée au 187° magnétique porte le numéro :'
+    correct:
+      - '19'
+    wrong:
+      - '18'
+      - '187'
+      - '01'
+    explanation: 18,7 s'arrondit à 19. Le sens opposé, 007°, porte le 01.
+  - key: bord-voie
+    text: 'Les feux de bord de voie de circulation sont :'
+    verify: true
+    correct:
+      - bleus
+    wrong:
+      - verts
+      - blancs
+      - rouges
+    explanation: Annexe 14, § 5.3.18.7. L'axe de voie est balisé en vert.
+  - key: papi-2-2
+    text: "Au PAPI, deux feux rouges et deux blancs indiquent que l'avion est :"
+    verify: true
+    correct:
+      - sur la pente d'approche ou proche d'elle
+    wrong:
+      - trop haut
+      - trop bas
+      - décalé à gauche de l'axe
+    explanation: Le PAPI ne renseigne pas sur l'écart latéral.
+  - key: code-envergure
+    text: 'Une envergure de 34 m correspond à la lettre de code :'
+    verify: true
+    correct:
+      - C
+    wrong:
+      - B
+      - D
+      - E
+    explanation: 'C : 24 m à moins de 36 m.'
+  - key: panneau-rouge
+    text: 'Un panneau à inscription blanche sur fond rouge est un panneau :'
+    verify: true
+    correct:
+      - d'obligation
+    wrong:
+      - d'information
+      - publicitaire
+      - de direction
+    explanation: Il marque notamment une limite à ne pas franchir sans autorisation.
+  - key: seuil-couleur
+    text: "Vus dans le sens de l'approche, les feux de seuil de piste sont :"
+    verify: true
+    correct:
+      - verts
+    wrong:
+      - rouges
+      - bleus
+      - jaunes
+    explanation: Annexe 14, § 5.3.10.9.

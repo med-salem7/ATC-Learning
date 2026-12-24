@@ -1,0 +1,173 @@
+# Three-year outline from the project specification. Do not rename, remove or reorder subjects.
+# `proposed: true` marks topics added by the authors where the outline names none:
+# they must be checked against the school's official syllabus.
+years:
+  - number: 1
+    title: Première année — Fondements
+    subjects:
+      - slug: mathematiques
+        title: Mathématiques
+        topics:
+          - { slug: algebre, title: Algèbre }
+          - { slug: analyse-mathematique, title: Analyse mathématique }
+          - { slug: probabilites-statistiques, title: Probabilités et statistiques }
+      - slug: physique-thermodynamique
+        title: Physique générale et thermodynamique
+        topics:
+          - { slug: mecanique-des-fluides, title: Mécanique des fluides }
+          - { slug: thermodynamique, title: Thermodynamique }
+          - { slug: electromagnetisme, title: Électromagnétisme }
+      - slug: informatique-programmation
+        title: Informatique et programmation
+        topics:
+          - { slug: algorithmique, title: Algorithmique }
+          - { slug: systemes-information, title: Systèmes d’information }
+          - { slug: reseaux-informatiques, title: Réseaux informatiques }
+      - slug: electronique-telecommunications
+        title: Électronique et télécommunications
+        topics:
+          - { slug: signaux, title: Signaux }
+          - { slug: principes-radio, title: Principes de la radio }
+          - { slug: bases-telecommunications, title: Bases des télécommunications }
+      - slug: droit-reglementation-aeronautique
+        title: Introduction au droit et à la réglementation aéronautiques
+        topics:
+          - { slug: oaci, title: L’OACI }
+          - { slug: regles-de-l-air, title: Règles de l’air }
+          - {
+              slug: introduction-reglementation,
+              title: Introduction à la réglementation aéronautique,
+            }
+      - slug: aerotechnique-mecanique-du-vol
+        title: Aérotechnique et mécanique du vol
+        topics:
+          - { slug: aerodynamique, title: Aérodynamique }
+          - { slug: types-aeronefs, title: Types d’aéronefs }
+          - { slug: bases-mecanique-du-vol, title: Bases de la mécanique du vol }
+      - slug: anglais-general-communication
+        title: Anglais général et techniques de communication
+        topics:
+          - { slug: anglais-general, title: Anglais général, proposed: true }
+          - {
+              slug: techniques-de-communication,
+              title: Techniques de communication,
+              proposed: true,
+            }
+  - number: 2
+    title: Deuxième année — Bases opérationnelles
+    subjects:
+      - slug: circulation-aerienne-generale
+        title: Circulation aérienne générale (CAG)
+        topics:
+          - { slug: vfr-ifr, title: VFR et IFR }
+          - { slug: classification-espaces, title: Classification des espaces aériens }
+          - { slug: principes-separation, title: Principes de séparation }
+      - slug: controle-aerodrome
+        title: Contrôle d’aérodrome (ADC)
+        topics:
+          - { slug: tour-de-controle, title: La tour de contrôle }
+          - {
+              slug: pistes-voies-circulation,
+              title: Exploitation des pistes et voies de circulation,
+            }
+          - { slug: circulation-au-sol, title: Circulation au sol }
+          - { slug: circulation-aerodrome, title: Circulation d’aérodrome }
+      - slug: navigation-radionavigation
+        title: Navigation aérienne et radionavigation
+        topics:
+          - { slug: navigation-estimee, title: Navigation à l’estime, proposed: true }
+          - { slug: aides-radio-navigation, title: Aides radio à la navigation, proposed: true }
+      - slug: cns-systemes-radar
+        title: CNS et systèmes radar
+        topics:
+          - { slug: principes-radar, title: Principes du radar, proposed: true }
+          - {
+              slug: communication-navigation-surveillance,
+              title: 'Communication, navigation et surveillance',
+              proposed: true,
+            }
+      - slug: meteorologie-aeronautique
+        title: Météorologie aéronautique
+        topics:
+          - { slug: metar, title: METAR }
+          - { slug: taf, title: TAF }
+          - { slug: phenomenes-dangereux, title: Phénomènes météorologiques dangereux }
+          - { slug: interpretation-meteo, title: Interprétation météorologique }
+      - slug: information-aeronautique
+        title: Service d’information aéronautique (AIS)
+        topics:
+          - { slug: publications-aeronautiques, title: Publications aéronautiques }
+          - { slug: notam, title: NOTAM }
+          - { slug: cartes-aeronautiques, title: Cartes aéronautiques }
+      - slug: infrastructure-balisage-aerodrome
+        title: Infrastructure et balisage des aérodromes
+        topics:
+          - { slug: infrastructure-aerodrome, title: Infrastructure de l’aérodrome, proposed: true }
+          - { slug: balisage-lumineux, title: Marques et balisage lumineux, proposed: true }
+      - slug: exploitation-technique-aeronefs
+        title: Exploitation technique des aéronefs
+        topics:
+          - { slug: performances-aeronefs, title: Performances des aéronefs, proposed: true }
+          - { slug: turbulence-de-sillage, title: Turbulence de sillage, proposed: true }
+      - slug: anglais-phraseologie
+        title: Anglais aéronautique et phraséologie radiotéléphonique
+        topics:
+          - {
+              slug: phraseologie-radiotelephonique,
+              title: Phraséologie radiotéléphonique,
+              proposed: true,
+            }
+          - { slug: anglais-aeronautique, title: Anglais aéronautique, proposed: true }
+      - slug: simulation-de-base
+        title: Simulation de base
+        topics:
+          - { slug: simulation-tour-3d, title: Simulation pédagogique 3D de la tour de contrôle }
+  - number: 3
+    title: Troisième année — Études ATC avancées
+    subjects:
+      - slug: controle-approche
+        title: Contrôle d’approche (APP)
+        topics:
+          - { slug: procedures-instruments, title: Procédures aux instruments }
+          - { slug: guidage-radar, title: Guidage radar }
+          - { slug: principes-controle-approche, title: Principes du contrôle d’approche }
+      - slug: controle-regional
+        title: Contrôle régional (ACC)
+        topics:
+          - { slug: trafic-en-route, title: Trafic en route }
+          - { slug: separation-radar, title: Séparation radar }
+          - { slug: gestion-du-trafic, title: Gestion du trafic }
+      - slug: sms-qualite
+        title: Système de gestion de la sécurité (SMS) et management de la qualité (SMQ)
+        topics:
+          - {
+              slug: systeme-gestion-securite,
+              title: Système de gestion de la sécurité,
+              proposed: true,
+            }
+          - { slug: management-qualite, title: Management de la qualité, proposed: true }
+      - slug: surete-aviation-civile
+        title: Sûreté de l’aviation civile et des aéroports
+        topics:
+          - { slug: principes-surete, title: Principes de la sûreté, proposed: true }
+          - {
+              slug: intervention-illicite,
+              title: Intervention illicite et services de la circulation aérienne,
+              proposed: true,
+            }
+      - slug: enquetes-accidents-incidents
+        title: Enquêtes sur les accidents et incidents
+        topics:
+          - { slug: cadre-des-enquetes, title: Cadre des enquêtes, proposed: true }
+          - { slug: compte-rendu-evenements, title: Compte rendu d’événements, proposed: true }
+      - slug: facteurs-humains
+        title: Facteurs humains en aviation
+        topics:
+          - { slug: performance-humaine, title: Performance humaine et erreur, proposed: true }
+          - { slug: fatigue-et-stress, title: Fatigue et stress, proposed: true }
+      - slug: simulation-avancee
+        title: Simulation avancée
+        topics:
+          - { slug: scenarios-complexes, title: Scénarios pédagogiques complexes }
+          - { slug: sensibilisation-urgences, title: Sensibilisation aux situations d’urgence }
+          - { slug: exercices-gestion-trafic, title: Exercices de gestion du trafic }

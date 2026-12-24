@@ -1,0 +1,67 @@
+subject: controle-aerodrome
+title: Quiz — Contrôle d'aérodrome
+feedback: AFTER_SUBMIT
+draw: 5
+questions:
+  - key: depart-apres-arrivee
+    text:
+      "Selon la règle générale du Doc 4444, un départ derrière une arrivée peut être autorisé à décoller
+      lorsque l'arrivée :"
+    verify: true
+    correct:
+      - a dégagé la piste
+    wrong:
+      - a touché la piste
+      - a franchi le seuil
+      - a quitté la fréquence
+    explanation: Tous les aéronefs à l'arrivée qui précèdent doivent être à l'écart de la piste (§ 7.9.2).
+  - key: depart-apres-depart
+    text: 'Un départ derrière un départ peut être autorisé lorsque le précédent :'
+    verify: true
+    correct:
+      - a franchi l'extrémité de la piste ou amorcé un virage
+    wrong:
+      - a quitté le sol
+      - a atteint 1 000 ft
+      - a changé de fréquence
+    explanation: C'est la règle générale. La turbulence de sillage peut imposer un délai plus long.
+  - key: feu-vert-continu-vol
+    text: 'Un feu vert continu dirigé vers un aéronef en vol signifie :'
+    verify: true
+    correct:
+      - autorisé à atterrir
+    wrong:
+      - revenez pour atterrir
+      - cédez le passage et restez dans le circuit
+      - aérodrome dangereux
+    explanation: Annexe 2, appendice 1. Les éclats verts signifient « revenez pour atterrir ».
+  - key: feu-rouge-continu-sol
+    text: 'Un feu rouge continu dirigé vers un aéronef au sol signifie :'
+    verify: true
+    correct:
+      - arrêtez
+    wrong:
+      - autorisé à rouler
+      - dégagez l'aire d'atterrissage
+      - revenez à votre point de départ
+    explanation: Des éclats rouges demandent de dégager l'aire d'atterrissage en service.
+  - key: barre-arret
+    text: "Une barre d'arrêt est allumée devant une piste. L'équipage doit :"
+    correct:
+      - s'arrêter et ne pas la franchir
+    wrong:
+      - la franchir s'il ne voit personne
+      - la franchir lentement
+    explanation:
+      Une barre d'arrêt allumée ne se franchit pas. En cas de doute, l'équipage interroge le
+      contrôle.
+  - key: collationnement-piste
+    text: Quelles instructions doivent toujours être collationnées ?
+    verify: true
+    correct:
+      - L'attente avant une piste
+      - La traversée d'une piste
+      - Le calage altimétrique
+    wrong:
+      - L'information que le vent faiblit
+    explanation: Doc 4444, § 4.5.7.5.1. Un renseignement de vent n'est pas dans la liste.
