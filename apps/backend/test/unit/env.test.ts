@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { loadEnv } from '../../src/config/env.js';
 
+const key = (byte: number) => Buffer.alloc(32, byte).toString('base64');
+
 const valid = {
+  TOTP_ENCRYPTION_KEYS: `k1:${key(1)}`,
+  HMAC_KEY: key(2),
+  SMTP_URL: 'smtps://mail.example',
+  MAIL_FROM: 'ATC <a@atc.example>',
   NODE_ENV: 'production',
   APP_ORIGIN: 'https://atc.example',
   DATABASE_URL: 'postgresql://atc_app:hunter2-secret@db:5432/atc',
@@ -17,6 +23,10 @@ describe('loadEnv', () => {
     ['http origin in production', { APP_ORIGIN: 'http://atc.example' }, 'APP_ORIGIN'],
     ['origin with a path', { APP_ORIGIN: 'https://atc.example/app' }, 'APP_ORIGIN'],
     ['malformed origin', { APP_ORIGIN: 'nope' }, 'APP_ORIGIN'],
+    ['short encryption key', { TOTP_ENCRYPTION_KEYS: 'k1:YWJj' }, 'TOTP_ENCRYPTION_KEYS'],
+    ['placeholder key', { HMAC_KEY: 'CHANGE_ME_BASE64_32_BYTES' }, 'HMAC_KEY'],
+    ['one key for two purposes', { HMAC_KEY: key(1) }, 'HMAC_KEY'],
+    ['missing encryption key', { TOTP_ENCRYPTION_KEYS: undefined }, 'TOTP_ENCRYPTION_KEYS'],
     ['port out of range', { PORT: '99999' }, 'PORT'],
   ])('rejects %s', (_name, override, variable) => {
     expect(() => loadEnv({ ...valid, ...override })).toThrow(variable);

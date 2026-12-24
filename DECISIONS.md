@@ -16,4 +16,10 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 13. Prisma error messages are never logged (they can contain query arguments); only class and code are.
 14. API errors carry stable codes; the frontend owns the translated text.
 15. Playwright pinned to 1.63.0 to match the browser preinstalled in the cloud environment.
-16. rate_limits table is deferred to Phase 2, where its library fixes the layout.
+16. Rate limiting is one atomic SQL upsert, not a library. Attempts are counted before the work, so parallel requests cannot slip through.
+17. Email verification requires the account password too: otherwise a stranger could register someone's address and gain a verified account when the owner clicks.
+18. CSRF tokens are derived from the session token (HMAC), so `csrf_secret_hash` was dropped.
+19. Emails that would reveal whether an account exists are sent after the response.
+20. Tests inject a cheap Argon2id cost; the production cost is asserted by a unit test.
+21. The common-password check strips decoration and substitutions ("P@ssw0rd!!!!") because plain lists rarely contain 12-character passwords.
+22. Profile pictures move to Phase 3, with the rest of the user module.

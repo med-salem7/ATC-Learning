@@ -2,6 +2,33 @@ import { z } from 'zod';
 
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
 
+const hmacKey = z.string().transform((value, context) => {
+  const key = Buffer.from(value, 'base64');
+  if (key.length === 32) return key;
+  context.addIssue({ code: 'custom', message: 'must be 32 bytes encoded in base64' });
+  return z.NEVER;
+});
+
+/** `id:base64key[,id:base64key]`. The first key encrypts; all of them decrypt. */
+const encryptionKeys = z.string().transform((value, context) => {
+  const keys = value.split(',').map((entry) => {
+    const [id = '', key = ''] = entry.trim().split(':');
+    return { id, key: Buffer.from(key, 'base64') };
+  });
+  const ids = new Set(keys.map(({ id }) => id));
+  if (
+    ids.size !== keys.length ||
+    keys.some((k) => !/^\w{1,16}$/.test(k.id) || k.key.length !== 32)
+  ) {
+    context.addIssue({
+      code: 'custom',
+      message: 'must be id:base64 pairs with unique ids and 32-byte keys',
+    });
+    return z.NEVER;
+  }
+  return keys;
+});
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']),
@@ -17,10 +44,18 @@ const envSchema = z
       }),
     TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
     DATABASE_URL: postgresUrl,
+    TOTP_ENCRYPTION_KEYS: encryptionKeys,
+    HMAC_KEY: hmacKey,
+    SMTP_URL: z.url({ protocol: /^smtps?$/ }),
+    MAIL_FROM: z.string().min(3),
   })
   .refine((env) => env.NODE_ENV !== 'production' || env.APP_ORIGIN.startsWith('https://'), {
     path: ['APP_ORIGIN'],
     message: 'must use https in production',
+  })
+  .refine((env) => env.TOTP_ENCRYPTION_KEYS.every(({ key }) => !key.equals(env.HMAC_KEY)), {
+    path: ['HMAC_KEY'],
+    message: 'must differ from the encryption keys',
   });
 
 export type Env = z.infer<typeof envSchema>;

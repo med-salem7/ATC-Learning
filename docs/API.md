@@ -12,7 +12,7 @@ Access: P public · S session at the named stage · F fully authenticated (2FA v
 | GET | /health | P | Liveness only, no version or DB detail (implemented) |
 | GET | /health/ready | P | 200 when the database answers, otherwise 503 (implemented) |
 | POST | /auth/register | P | Always the same 202 response, whether or not the email exists |
-| POST | /auth/verify-email | P | Consume token |
+| POST | /auth/verify-email | P | Token from the link + account password |
 | POST | /auth/resend-verification | P | Generic 202 |
 | POST | /auth/login | P | Password step → pending session, returns next stage |
 | GET | /auth/session | P | Current stage + CSRF token |
@@ -24,7 +24,7 @@ Access: P public · S session at the named stage · F fully authenticated (2FA v
 | POST | /auth/password/reset* | P | Reset, revoke sessions; 2FA still required |
 | POST | /auth/password/change* | F | Requires current password + TOTP |
 | POST | /auth/recovery-codes/regenerate* | F | Requires password + TOTP; shown once |
-| GET, PATCH | /users/me | F | Own profile |
+| GET, PATCH | /users/me | F | Own profile (`displayName` editable) |
 | DELETE | /users/me* | F | Delete account; requires password + TOTP |
 | POST, GET, DELETE | /users/me/avatar | F | Own avatar |
 | GET | /years | F | Years |
@@ -44,6 +44,10 @@ Access: P public · S session at the named stage · F fully authenticated (2FA v
 | GET | /progress | F | Dashboard aggregates |
 
 `*` = addition to the specification. Another user's resource returns 404, not 403.
+
+Implemented so far: health, all `/auth` routes, `GET`/`PATCH`/`DELETE /users/me`. Request and response schemas: `packages/shared/src`.
+Codes: 400 `VALIDATION_FAILED` `TOKEN_INVALID` · 401 `UNAUTHENTICATED` `INVALID_CREDENTIALS` `TOTP_INVALID` · 403 `TWO_FACTOR_REQUIRED` `EMAIL_NOT_VERIFIED` `CSRF_REJECTED` `FORBIDDEN` · 429 `RATE_LIMITED` with `Retry-After`.
+Without a session, unknown `/api/v1` paths answer 401: access is denied by default.
 
 ## Deviations from the specified routes
 `GET /lessons/:subjectId` and `GET /lessons/:lessonId` are the same route to Express and cannot coexist.

@@ -27,6 +27,7 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, next
   const known = error instanceof AppError ? error : fromHttpError(error);
   if (!known) req.log.error({ err: error }, 'Unhandled error');
 
+  if (known?.retryAfterSeconds) res.setHeader('Retry-After', known.retryAfterSeconds);
   const { status, code, message, fields } =
     known ?? new AppError(500, 'INTERNAL_ERROR', 'An unexpected error occurred.');
   const body: ErrorResponse = {

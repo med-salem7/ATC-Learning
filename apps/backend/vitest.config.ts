@@ -10,5 +10,7 @@ export default defineConfig({
     globalSetup: ['test/global-setup.ts'],
     // Integration files share one database.
     fileParallelism: false,
+    // Argon2id is slow on purpose.
+    testTimeout: 30_000,
   },
 });

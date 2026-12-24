@@ -1,20 +1,32 @@
 import { errorResponseSchema } from '@atc/shared';
 import express, { type RequestHandler } from 'express';
 import request from 'supertest';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '../../src/app.js';
+import type { Database } from '../../src/database/client.js';
 import { errorHandler } from '../../src/middleware/error-handler.js';
 import { requestLogger } from '../../src/middleware/request-logger.js';
+import { createBackgroundTasks } from '../../src/services/background.js';
 import { createLogger } from '../../src/utils/logger.js';
 import { validate } from '../../src/utils/validate.js';
-
-const env = { APP_ORIGIN: 'https://atc.example', TRUST_PROXY_HOPS: 0 };
+import { createTestHasher, ORIGIN, testEnv } from '../harness.js';
 
 function build(output: string[] = []) {
   const logger = createLogger('info', { write: (line: string) => void output.push(line) });
-  const db = { $queryRaw: vi.fn().mockRejectedValue(new Error('connect to 10.0.0.5 refused')) };
-  return createApp({ env, logger, db });
+  const db = {
+    $queryRaw: () => Promise.reject(new Error('connect to 10.0.0.5 refused')),
+  } as unknown as Database;
+  return createApp({
+    env: testEnv,
+    logger,
+    db,
+    background: createBackgroundTasks(logger),
+    sendMail: () => Promise.resolve(),
+    hasher: createTestHasher(),
+    emailDomainAcceptsMail: () => Promise.resolve(true),
+    fetch,
+  });
 }
 
 /** Mounts one handler behind the real logging, parsing and error middleware. */
@@ -44,7 +56,7 @@ describe('application middleware', () => {
   });
 
   it('returns the standard error body for unknown routes', async () => {
-    const response = await request(build()).get('/api/v1/nope').expect(404);
+    const response = await request(build()).get('/nope').expect(404);
     const { error } = errorResponseSchema.parse(response.body);
     expect(error.code).toBe('NOT_FOUND');
     expect(error.requestId).toBe(response.headers['x-request-id']);
@@ -57,7 +69,11 @@ describe('application middleware', () => {
 
   it('rejects malformed JSON and oversized bodies', async () => {
     const post = (body: string) =>
-      request(build()).post('/api/v1/health').type('application/json').send(body);
+      request(build())
+        .post('/api/v1/health')
+        .set('Origin', ORIGIN)
+        .type('application/json')
+        .send(body);
     expect((await post('{bad')).body).toMatchObject({ error: { code: 'MALFORMED_REQUEST' } });
     const large = await post(JSON.stringify({ a: 'x'.repeat(110_000) })).expect(413);
     expect(large.body).toMatchObject({ error: { code: 'PAYLOAD_TOO_LARGE' } });

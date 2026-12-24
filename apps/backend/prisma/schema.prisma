@@ -48,7 +48,6 @@ model User {
 model Session {
   id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tokenHash      String       @unique @map("token_hash")
-  csrfSecretHash String       @map("csrf_secret_hash")
   userId         String       @map("user_id") @db.Uuid
   stage          SessionStage
   createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -102,4 +101,14 @@ model AuthEvent {
 
   @@index([userId, createdAt])
   @@map("auth_events")
+}
+
+/// Fixed-window counters. Keys are keyed hashes, never raw emails or IPs.
+model RateLimit {
+  key       String   @id @db.VarChar(100)
+  points    Int
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@index([expiresAt])
+  @@map("rate_limits")
 }

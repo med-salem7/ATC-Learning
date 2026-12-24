@@ -1,21 +1,23 @@
 # Project status
-- Phase: 1 complete. Next: Phase 2 (authentication and security).
+- Phase: 2 complete. Next: Phase 3 (educational backend and content).
 - Repository: med-salem7/ATC-Learning (private), default branch `main`.
 
 ## Implemented
-Monorepo, strict TypeScript, Express API with health endpoints, React shell in French, PostgreSQL roles, identity tables
-(no code uses them yet), configuration validation, redacted logging, central error handling, input validation.
+- Phase 1: monorepo, API and React shells, PostgreSQL roles, configuration, logging, errors, validation.
+- Phase 2 (API only): the five authentication states, recovery codes, sessions, CSRF, rate limits, password change and reset,
+  account deletion, own profile, hourly purge, operator 2FA reset. Account pages come in Phase 4.
 
-## Verified in Phase 1
-- Build, typecheck, lint: pass. Backend tests 28/28, frontend 7/7, Playwright 6/6 (desktop and mobile).
-- `npm audit`: 0 vulnerabilities for backend, frontend and whole workspace.
-- Fresh copy: `npm ci`, build and `npm run dev` work. Clean shutdown on SIGTERM.
+## Verified in Phase 2
+- Backend tests 96/96 against PostgreSQL, frontend 7/7, Playwright 6/6; build, typecheck, lint pass; `npm audit`: 0.
+- Four protections were removed on purpose (2FA guard, replay, CSRF, single-use recovery code): tests failed each time.
+- The built server completed register → email over SMTP → verify → 2FA → access → logout, with DNS stubbed.
 
-## Not verified
-- `infra/docker-compose.dev.yml` (no Docker daemon in the build environment).
+## Not verified (impossible from the build environment)
+- Live breached-password service, live MX lookups, delivery through a real email provider.
+- `infra/docker-compose.dev.yml` (no Docker daemon).
 - Tunisian national provisions, official syllabus, current Annex 11 edition.
 
-## Not implemented (by design, later phases)
-Authentication, rate limiting, CSRF, content, quizzes, 3D, HTTPS enforcement and frontend security headers.
+## Not implemented (later phases)
+Profile pictures, content, quizzes, account pages, 3D, HTTPS enforcement and frontend security headers.
 
 After a context reset read this file, TASKS.md, DECISIONS.md and docs/, then check the actual code.

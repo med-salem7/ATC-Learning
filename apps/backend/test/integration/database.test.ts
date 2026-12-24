@@ -1,24 +1,17 @@
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { createApp } from '../../src/app.js';
-import { createDatabase } from '../../src/database/client.js';
-import { createLogger } from '../../src/utils/logger.js';
-import { testDatabaseUrl } from '../test-env.js';
+import { createHarness } from '../harness.js';
 
-const db = createDatabase(testDatabaseUrl('TEST_DATABASE_URL'));
+const h = createHarness();
+const { db } = h;
 const newUser = (email: string) => ({ email, passwordHash: 'not-a-real-hash' });
 
-beforeEach(() => db.user.deleteMany());
-afterAll(() => db.$disconnect());
+beforeEach(() => h.reset());
+afterAll(() => h.close());
 
 describe('readiness', () => {
   it('succeeds against the migrated database', async () => {
-    const app = createApp({
-      env: { APP_ORIGIN: 'http://localhost:5173', TRUST_PROXY_HOPS: 0 },
-      logger: createLogger('silent'),
-      db,
-    });
-    await request(app).get('/api/v1/health/ready').expect(200, { status: 'ok' });
+    await request(h.app).get('/api/v1/health/ready').expect(200, { status: 'ok' });
   });
 });
 
@@ -36,7 +29,7 @@ describe('integrity', () => {
       data: {
         ...newUser('c@example.tn'),
         sessions: {
-          create: { tokenHash: 't', csrfSecretHash: 'c', stage: 'PENDING_2FA', expiresAt },
+          create: { tokenHash: 't', stage: 'PENDING_2FA', expiresAt },
         },
         verificationTokens: { create: { purpose: 'EMAIL_VERIFY', tokenHash: 'v', expiresAt } },
         recoveryCodes: { create: { codeHash: 'r' } },

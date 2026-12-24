@@ -8,11 +8,11 @@ PostgreSQL 16+, Prisma migrations. UUID primary keys, `timestamptz` timestamps, 
 | Table | Columns | Constraints |
 |---|---|---|
 | users | id, email, password_hash, email_verified, email_verified_at, totp_secret_encrypted (key id + IV + tag + ciphertext), totp_enabled, totp_last_used_step, display_name?, avatar_key?, locale, created_at, updated_at | UQ normalised email |
-| sessions | id, token_hash, csrf_secret_hash, user_id, stage (`PENDING_2FA_SETUP`, `PENDING_2FA`, `FULL`), created_at, last_seen_at, expires_at, revoked_at? | UQ token_hash; IX (user_id), (expires_at); FK→users CASCADE |
+| sessions | id, token_hash, user_id, stage (`PENDING_2FA_SETUP`, `PENDING_2FA`, `FULL`), created_at, last_seen_at, expires_at, revoked_at? | UQ token_hash; IX (user_id), (expires_at); FK→users CASCADE |
 | verification_tokens | id, user_id, purpose (`EMAIL_VERIFY`, `PASSWORD_RESET`), token_hash, expires_at, used_at? | UQ token_hash; IX (user_id, purpose); CASCADE |
 | recovery_codes | id, user_id, code_hash, used_at? | UQ (user_id, code_hash); CASCADE |
 | auth_events | id, user_id?, type, ip_hash?, created_at | IX (user_id, created_at); SET NULL. No secrets or tokens |
-| rate_limits | key, points, expires_at | PK key |
+| rate_limits | key (keyed hash), points, expires_at | PK key; IX (expires_at) |
 
 The specified `avatar_url` is stored as an internal `avatar_key`; the API returns a URL.
 
