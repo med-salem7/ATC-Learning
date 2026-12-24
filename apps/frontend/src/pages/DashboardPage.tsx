@@ -5,9 +5,10 @@ import { ButtonLink } from '../components/Button';
 import { QueryView } from '../components/feedback';
 import { PageHeading } from '../components/PageHeading';
 import { ProgressBar } from '../components/ProgressBar';
-import { LessonStrips, Strip, StripCell } from '../components/Strip';
+import { LessonStrips } from '../components/Strip';
 import { ActivityChart } from '../features/dashboard/ActivityChart';
-import { useProgress, useSubjects } from '../features/learning/queries';
+import { useProgress } from '../features/learning/queries';
+import { SubjectStrips } from '../features/learning/SubjectStrips';
 import { AttemptStrips } from '../features/quiz/AttemptStrips';
 
 export function DashboardPage() {
@@ -26,8 +27,9 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
   const { overall, years, quizzes, recentLessons, recentAttempts, activity } = progress;
   const [params] = useSearchParams();
   const requested = Number(params.get('annee'));
-  const year =
-    years.find((y) => y.number === requested)?.number ?? recentLessons[0]?.yearNumber ?? 1;
+  // The documentation module is not one of the years.
+  const lastYear = recentLessons[0]?.yearNumber;
+  const year = [requested, lastYear].find((n) => years.some((y) => y.number === n)) ?? 1;
   const next = recentLessons.find((lesson) => !lesson.completed);
 
   return (
@@ -94,7 +96,7 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
             </Link>
           ))}
         </nav>
-        <YearSubjects year={year} />
+        <SubjectStrips year={year} />
       </section>
 
       {recentLessons.length > 0 && (
@@ -125,28 +127,5 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
         </section>
       </div>
     </div>
-  );
-}
-
-function YearSubjects({ year }: { year: number }) {
-  const { t } = useTranslation();
-  return (
-    <QueryView query={useSubjects(year)}>
-      {({ subjects }) => (
-        <ul className="bay">
-          {subjects.map(({ slug, title, topics, completedLessons: done, totalLessons: total }) => (
-            <Strip
-              key={slug}
-              to={`/matieres/${year}/${slug}`}
-              title={title}
-              detail={t('subject.topicCount', { count: topics.length })}
-              state={total > 0 && done === total ? 'done' : done > 0 ? 'started' : 'todo'}
-            >
-              <StripCell width="sm:w-52">{t('dashboard.lessonsOf', { done, total })}</StripCell>
-            </Strip>
-          ))}
-        </ul>
-      )}
-    </QueryView>
   );
 }

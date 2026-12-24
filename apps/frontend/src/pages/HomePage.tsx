@@ -42,6 +42,7 @@ export function HomePage() {
             </div>
           ))}
         </dl>
+        <p className="max-w-[72ch]">{t('home.module')}</p>
         <p className="max-w-[72ch]">{t('home.draft')}</p>
       </section>
       <ServiceStatus />

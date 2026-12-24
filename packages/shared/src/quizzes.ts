@@ -31,8 +31,10 @@ export const attemptQuestionSchema = z.object({
   position: z.number().int(),
   kind: z.enum(['SINGLE', 'MULTIPLE']),
   text: z.string(),
+  /** English versions are null when the question exists in French only. */
+  textEn: z.string().nullable(),
   requiresVerification: z.boolean(),
-  options: z.array(z.object({ id: z.uuid(), text: z.string() })),
+  options: z.array(z.object({ id: z.uuid(), text: z.string(), textEn: z.string().nullable() })),
   selectedOptionIds: z.array(z.uuid()),
   /** Absent until the server is allowed to reveal the answer. */
   correction: z
@@ -40,6 +42,7 @@ export const attemptQuestionSchema = z.object({
       isCorrect: z.boolean(),
       correctOptionIds: z.array(z.uuid()),
       explanation: z.string(),
+      explanationEn: z.string().nullable(),
     })
     .optional(),
 });

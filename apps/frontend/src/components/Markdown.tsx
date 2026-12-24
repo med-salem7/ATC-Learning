@@ -1,7 +1,20 @@
+import type { ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+/** Arabic paragraphs and cells: read from the right, in the right voice. */
+const direction = (children: ReactNode) =>
+  typeof children === 'string' && /^\s*\p{Script=Arabic}/u.test(children)
+    ? ({ lang: 'ar', dir: 'rtl' } as const)
+    : {};
+
 const components: Components = {
+  p: ({ children }) => <p {...direction(children)}>{children}</p>,
+  td: ({ style, children }) => (
+    <td style={style} {...direction(children)}>
+      {children}
+    </td>
+  ),
   // Wide tables scroll inside the page, also with the keyboard.
   table: ({ children }) => (
     <div className="overflow-x-auto" tabIndex={0}>

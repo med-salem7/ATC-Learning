@@ -1,18 +1,44 @@
 import type {
+  DocumentsResponse,
   LessonResponse,
+  ReferenceDocument,
   LessonSearchResponse,
   LessonSummary,
   SubjectsResponse,
   YearsResponse,
 } from '@atc/shared';
-import { CONTENT_LOCALE } from '../../content/seed.js';
+import { DOCUMENTATION_MODULE, documentStatus } from '@atc/shared';
+import { CONTENT_LOCALE, ENGLISH } from '../../content/seed.js';
 import type { Database } from '../../database/client.js';
+import type { ReferenceDocument as DocumentRow } from '../../generated/prisma/client.js';
 import { AppError } from '../../utils/app-error.js';
 import { lessonOrder, lessonSummaryInclude, titleOf, toLessonSummary } from './lesson-summaries.js';
 
 const locale = CONTENT_LOCALE;
 const notFound = () => new AppError(404, 'NOT_FOUND', 'Resource not found.');
 const isoDay = (date: Date | null) => date?.toISOString().slice(0, 10) ?? null;
+
+function toDocument(row: DocumentRow): ReferenceDocument {
+  const verifiedOn = isoDay(row.verifiedOn);
+  return {
+    key: row.key,
+    title: row.title,
+    source: row.source,
+    scope: row.scope,
+    part: row.part,
+    publishedOn: isoDay(row.publishedOn),
+    revision: row.revision,
+    effectiveOn: isoDay(row.effectiveOn),
+    verifiedOn,
+    // Without a known right to point to it, a document is only named.
+    url: row.permission === 'UNKNOWN' ? null : row.url,
+    permission: row.permission,
+    status: documentStatus(
+      { verifiedOn, followsAirac: row.followsAirac, withdrawnOn: isoDay(row.withdrawnOn) },
+      new Date().toISOString().slice(0, 10),
+    ),
+  };
+}
 
 export type CatalogueService = ReturnType<typeof createCatalogueService>;
 
@@ -34,6 +60,7 @@ export function createCatalogueService(db: Database) {
         LEFT JOIN topics p ON p.subject_id = s.id
         LEFT JOIN lessons l ON l.topic_id = p.id AND l.published
         LEFT JOIN lesson_completions c ON c.lesson_id = l.id AND c.user_id = ${userId}::uuid
+        WHERE y.number <> ${DOCUMENTATION_MODULE}
         GROUP BY y.number, t.title ORDER BY y.number`;
       return { years };
     },
@@ -122,24 +149,38 @@ export function createCatalogueService(db: Database) {
         where: { slug, published: true },
         include: {
           ...lessonSummaryInclude(userId),
-          sections: { where: { locale }, orderBy: { position: 'asc' } },
-          resources: { orderBy: { position: 'asc' } },
+          translations: true,
+          sections: { orderBy: { position: 'asc' } },
+          resources: { orderBy: { position: 'asc' }, include: { document: true } },
         },
       });
       if (!lesson) throw notFound();
+      const french = lesson.translations.filter((t) => t.locale === locale);
+      const english = new Map(
+        lesson.sections.filter((s) => s.locale === ENGLISH).map((s) => [s.position, s]),
+      );
       return {
-        ...toLessonSummary(lesson),
+        ...toLessonSummary({ ...lesson, translations: french }),
+        titleEn: lesson.translations.find((t) => t.locale === ENGLISH)?.title ?? null,
         reviewedBy: lesson.reviewedBy,
         reviewedOn: isoDay(lesson.reviewedOn),
         lastSectionPosition: lesson.progress[0]?.lastSectionPosition ?? null,
-        sections: lesson.sections.map((s) => ({
-          position: s.position,
-          kind: s.kind,
-          title: s.title,
-          bodyMarkdown: s.bodyMarkdown,
-          requiresVerification: s.requiresVerification,
-          visualizationKey: s.visualizationKey,
-        })),
+        sections: lesson.sections
+          .filter((s) => s.locale === locale)
+          .map((s) => {
+            const translation = english.get(s.position);
+            return {
+              position: s.position,
+              kind: s.kind,
+              title: s.title,
+              bodyMarkdown: s.bodyMarkdown,
+              requiresVerification: s.requiresVerification,
+              visualizationKey: s.visualizationKey,
+              english: translation
+                ? { title: translation.title, bodyMarkdown: translation.bodyMarkdown }
+                : null,
+            };
+          }),
         resources: lesson.resources.map((r) => ({
           kind: r.kind,
           scope: r.scope,
@@ -147,8 +188,14 @@ export function createCatalogueService(db: Database) {
           edition: r.edition,
           url: r.url,
           verifiedOn: isoDay(r.verifiedOn),
+          document: r.document && toDocument(r.document),
         })),
       };
+    },
+
+    async documents(): Promise<DocumentsResponse> {
+      const rows = await db.referenceDocument.findMany({ orderBy: { position: 'asc' } });
+      return { documents: rows.map(toDocument) };
     },
 
     async saveProgress(

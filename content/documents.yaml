@@ -1,0 +1,81 @@
+# Register of the publications behind the lessons. No document is stored here.
+# Leave out what nobody checked: a missing `verifiedOn` is shown as « Non vérifié ».
+# See docs/CONTENT.md before adding a date or a permission.
+
+- key: aip-tunisie-gen
+  title: AIP Tunisie — Partie 1, Généralités (GEN)
+  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  scope: NATIONAL
+  part: GEN
+  followsAirac: true
+- key: aip-tunisie-enr
+  title: AIP Tunisie — Partie 2, En route (ENR)
+  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  scope: NATIONAL
+  part: ENR
+  followsAirac: true
+- key: aip-tunisie-ad
+  title: AIP Tunisie — Partie 3, Aérodromes (AD)
+  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  scope: NATIONAL
+  part: AD
+  followsAirac: true
+- key: aip-tunisie-amdt
+  title: AIP Tunisie — amendements (AIP AMDT)
+  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  scope: NATIONAL
+  part: AMDT
+  followsAirac: true
+- key: aip-tunisie-sup
+  title: AIP Tunisie — suppléments (AIP SUP)
+  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  scope: NATIONAL
+  part: SUP
+  followsAirac: true
+- key: aic-tunisie
+  title: Circulaires d’information aéronautique tunisiennes (AIC)
+  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  scope: NATIONAL
+  part: AIC
+- key: reglementation-tunisie
+  title: Réglementation tunisienne de l’aviation civile
+  source: Autorité et références à confirmer en GEN 1.1 et GEN 1.6
+  scope: NATIONAL
+  part: REGULATION
+- key: oaci-annexe-15
+  title: Annexe 15 — Services d’information aéronautique
+  source: OACI, copie publiée par l’Office fédéral suisse de l’aviation civile
+  scope: ICAO
+  part: ICAO
+  revision: 16e édition (juillet 2018), texte consolidé jusqu’à l’amendement 44 (27 novembre 2025)
+  verifiedOn: '2026-12-24'
+  url: https://www.bazl.admin.ch/en/annexes-to-the-convention-on-international-civil-aviation-icao
+  permission: LINK
+- key: oaci-doc-10066
+  title: PANS-AIM (Doc 10066) — Gestion de l’information aéronautique
+  source: OACI, copie publiée par l’Office fédéral suisse de l’aviation civile
+  scope: ICAO
+  part: ICAO
+  revision: 1re édition (2018), texte français consolidé jusqu’à l’amendement 4 (27 novembre 2025)
+  verifiedOn: '2026-12-24'
+  url: https://www.bazl.admin.ch/dam/fr/sd-web/a5B1dV8TNhUW/10066_cons_fr.pdf
+  permission: LINK
+- key: oaci-annexe-4
+  title: Annexe 4 — Cartes aéronautiques
+  source: OACI, copie publiée par l’Office fédéral suisse de l’aviation civile
+  scope: ICAO
+  part: ICAO
+  revision: 11e édition (juillet 2009), texte anglais ; appendice 2 consulté, modifié jusqu’à l’amendement 61
+  verifiedOn: '2026-12-24'
+  url: https://www.bazl.admin.ch/en/annexes-to-the-convention-on-international-civil-aviation-icao
+  permission: LINK
+- key: oaci-doc-8400
+  title: PANS-ABC (Doc 8400) — Abréviations et codes
+  source: OACI
+  scope: ICAO
+  part: ICAO
+- key: oaci-doc-8126
+  title: Manuel des services d’information aéronautique (Doc 8126)
+  source: OACI
+  scope: ICAO
+  part: ICAO

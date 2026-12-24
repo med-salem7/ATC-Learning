@@ -20,12 +20,13 @@ The specified `avatar_url` is stored as an internal `avatar_key`; the API return
 
 | Table | Columns | Constraints |
 |---|---|---|
-| years | id, number | UQ number; CHECK 1..3 |
+| years | id, number | UQ number; CHECK 0..3 (0: documentation module) |
 | subjects | id, year_id, position, slug | UQ slug, (year_id, position) |
 | topics | id, subject_id, position, slug, origin (`SPECIFIED`, `PROPOSED`) | UQ (subject_id, position), slug |
 | lessons | id, topic_id, position, slug, estimated_minutes, review_status (`DRAFT_UNREVIEWED`, `EXPERT_REVIEWED`), reviewed_by?, reviewed_on?, published | UQ slug, (topic_id, position) |
 | lesson_sections | id, lesson_id, locale, position, kind, title, body_markdown, requires_verification, visualization_key? | UQ (lesson_id, locale, position) |
-| learning_resources | id, lesson_id, position, kind (`REFERENCE`, `FURTHER_READING`), citation, edition?, url?, scope (`ICAO`, `NATIONAL`, `OTHER`), verified_on? | IX (lesson_id) |
+| learning_resources | id, lesson_id, position, kind (`REFERENCE`, `FURTHER_READING`), citation, edition?, url?, scope (`ICAO`, `NATIONAL`, `OTHER`), verified_on?, document_id? | IX (lesson_id) |
+| reference_documents | see `prisma/schema.prisma`: source, part, dates, revision, permission. No file | UQ key; CHECK: a verification date needs a revision, redistribution needs a permission reference |
 | year/subject/topic/lesson_translations | parent id, locale, title, summary? | PK (parent id, locale) |
 
 `lesson_sections.kind`: OBJECTIVES, INTRODUCTION, EXPLANATION, TERMINOLOGY, DIAGRAM, EXAMPLE, SUMMARY, REVISION_QUESTIONS.

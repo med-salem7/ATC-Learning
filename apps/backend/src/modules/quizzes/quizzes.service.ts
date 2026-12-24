@@ -6,7 +6,7 @@ import type {
   AttemptSummary,
   QuizzesResponse,
 } from '@atc/shared';
-import { CONTENT_LOCALE } from '../../content/seed.js';
+import { CONTENT_LOCALE, ENGLISH } from '../../content/seed.js';
 import type { Database } from '../../database/client.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { AppError } from '../../utils/app-error.js';
@@ -35,8 +35,8 @@ const attemptInclude = {
       answers: true,
       question: {
         include: {
-          translations: { where: { locale } },
-          options: { include: { translations: { where: { locale } } } },
+          translations: true,
+          options: { include: { translations: true } },
         },
       },
     },
@@ -70,9 +70,16 @@ export const toAttemptSummary = (
   submittedAt: attempt.submittedAt?.toISOString() ?? null,
 });
 
+const inLanguage = <T extends { locale: string }>(
+  translations: T[] | undefined,
+  language: string,
+) => translations?.find((translation) => translation.locale === language);
+
 /** The only place that decides whether an answer may be revealed. */
 function toAttemptQuestion(attempt: AttemptRow, row: AttemptRow['questions'][number]) {
   const { question } = row;
+  const french = inLanguage(question.translations, locale);
+  const english = inLanguage(question.translations, ENGLISH);
   const optionsById = new Map(question.options.map((option) => [option.id, option]));
   const revealed =
     attempt.status === 'SUBMITTED' ||
@@ -81,19 +88,25 @@ function toAttemptQuestion(attempt: AttemptRow, row: AttemptRow['questions'][num
     id: row.id,
     position: row.position,
     kind: question.kind,
-    text: question.translations[0]?.text ?? '',
+    text: french?.text ?? '',
+    textEn: english?.text ?? null,
     requiresVerification: question.requiresVerification,
-    options: row.optionOrder.map((id) => ({
-      id,
-      text: optionsById.get(id)?.translations[0]?.text ?? '',
-    })),
+    options: row.optionOrder.map((id) => {
+      const translations = optionsById.get(id)?.translations;
+      return {
+        id,
+        text: inLanguage(translations, locale)?.text ?? '',
+        textEn: inLanguage(translations, ENGLISH)?.text ?? null,
+      };
+    }),
     selectedOptionIds: row.answers.map((answer) => answer.optionId),
   };
   if (revealed) {
     result.correction = {
       isCorrect: row.isCorrect ?? false,
       correctOptionIds: question.options.filter((o) => o.isCorrect).map((o) => o.id),
-      explanation: question.translations[0]?.explanation ?? '',
+      explanation: french?.explanation ?? '',
+      explanationEn: english?.explanation ?? null,
     };
   }
   return result;

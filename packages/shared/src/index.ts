@@ -1,5 +1,7 @@
+export * from './airac.js';
 export * from './auth.js';
 export * from './catalogue.js';
+export * from './documents.js';
 export * from './errors.js';
 export * from './health.js';
 export * from './progress.js';

@@ -8,28 +8,41 @@ import { gfmTable } from 'micromark-extension-gfm-table';
 import { visit } from 'unist-util-visit';
 import { parse as parseYaml } from 'yaml';
 import type { z } from 'zod';
-import { lessonHeaderSchema, quizFileSchema, structureSchema, type Structure } from './schema.js';
+import {
+  documentsFileSchema,
+  type DocumentSource,
+  lessonHeaderSchema,
+  quizFileSchema,
+  type ReviewEntry,
+  reviewsFileSchema,
+  type Structure,
+  structureSchema,
+  translationHeaderSchema,
+} from './schema.js';
 
-export const DEFAULT_CONTENT_DIR = fileURLToPath(
-  new URL('../../../../content/fr', import.meta.url),
-);
+export const DEFAULT_CONTENT_DIR = fileURLToPath(new URL('../../../../content', import.meta.url));
 
 type SectionKind = z.infer<typeof sectionKindSchema>;
+interface SectionSource {
+  kind: SectionKind;
+  title: string;
+  body: string;
+  requiresVerification: boolean;
+  visualizationKey: string | null;
+}
 export interface LessonSource extends z.infer<typeof lessonHeaderSchema> {
   slug: string;
-  sections: {
-    kind: SectionKind;
-    title: string;
-    body: string;
-    requiresVerification: boolean;
-    visualizationKey: string | null;
-  }[];
+  sections: SectionSource[];
+  /** Same sections, in the same order. */
+  english?: { title: string; sections: SectionSource[] };
 }
 export type QuizSource = z.infer<typeof quizFileSchema> & { slug: string };
 export interface Content {
   structure: Structure;
   lessons: LessonSource[];
   quizzes: QuizSource[];
+  documents: DocumentSource[];
+  reviews: ReviewEntry[];
 }
 
 const REQUIRED_KINDS: SectionKind[] = [
@@ -61,16 +74,16 @@ function assertSafeMarkdown(markdown: string): void {
 
 /**
  * Lesson format: YAML front matter, then sections headed `## [KIND] Title`. Options inside the
- * brackets: `verify` (needs confirmation) and `3d=key` (visualization).
+ * brackets: `verify` (needs confirmation) and `3d=key` or `tool=key` (interactive module).
  */
-export function parseLesson(slug: string, source: string): LessonSource {
+function parseFile<T extends z.ZodType>(source: string, headerSchema: T) {
   const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
   if (!match) throw new Error('missing front matter');
-  const header = lessonHeaderSchema.parse(parseYaml(match[1] ?? ''));
+  const header = headerSchema.parse(parseYaml(match[1] ?? ''));
   const [before, ...blocks] = (match[2] ?? '').split(/^## /m);
   if (before?.trim()) throw new Error('text before the first section');
 
-  const sections = blocks.map((block) => {
+  const sections = blocks.map((block): SectionSource => {
     const heading = /^\[([^\]]+)\] (.+)\n([\s\S]*)$/.exec(block);
     if (!heading) throw new Error(`malformed section heading: ${block.split('\n')[0]}`);
     const [, tags = '', title = '', rest = ''] = heading;
@@ -78,7 +91,7 @@ export function parseLesson(slug: string, source: string): LessonSource {
     const body = rest.trim();
     if (!body) throw new Error(`empty section: ${title}`);
     assertSafeMarkdown(body);
-    const visualization = options.find((option) => option.startsWith('3d='));
+    const visualization = options.find((option) => /^(3d|tool)=/.test(option));
     const unknown = options.filter((option) => option !== 'verify' && option !== visualization);
     if (unknown.length > 0) throw new Error(`unknown section option: ${unknown.join(' ')}`);
     return {
@@ -86,12 +99,34 @@ export function parseLesson(slug: string, source: string): LessonSource {
       title: title.trim(),
       body,
       requiresVerification: options.includes('verify'),
-      visualizationKey: visualization ? visualizationKeySchema.parse(visualization.slice(3)) : null,
+      visualizationKey: visualization
+        ? visualizationKeySchema.parse(visualization.split('=')[1])
+        : null,
     };
   });
   const missing = REQUIRED_KINDS.filter((kind) => !sections.some((s) => s.kind === kind));
   if (missing.length > 0) throw new Error(`missing sections: ${missing.join(', ')}`);
+  return { header, sections };
+}
+
+export function parseLesson(slug: string, source: string): LessonSource {
+  const { header, sections } = parseFile(source, lessonHeaderSchema);
   return { ...header, slug: slugSchema.parse(slug), sections };
+}
+
+/** Section kinds, options and order must match, so both languages share the reading position. */
+export function addTranslation(lesson: LessonSource, source: string): void {
+  const { header, sections } = parseFile(source, translationHeaderSchema);
+  const shape = (list: SectionSource[]) =>
+    list.map((s) => `${s.kind} ${s.requiresVerification} ${s.visualizationKey}`).join('\n');
+  if (shape(sections) !== shape(lesson.sections)) {
+    throw new Error(`${lesson.slug}: the English sections do not match the French ones`);
+  }
+  lesson.english = { ...header, sections };
+}
+
+function readYaml<T extends z.ZodType>(file: string, schema: T, empty: unknown): z.output<T> {
+  return schema.parse(existsSync(file) ? (parseYaml(readFileSync(file, 'utf8')) ?? empty) : empty);
 }
 
 function readAll<T>(dir: string, extension: string, parse: (slug: string, text: string) => T): T[] {
@@ -116,7 +151,8 @@ function assertUnique(label: string, values: string[]): void {
 }
 
 /** Reads and cross-checks everything; any problem stops the seed before it writes. */
-export function loadContent(dir: string): Content {
+export function loadContent(root: string): Content {
+  const dir = join(root, 'fr');
   const structure = structureSchema.parse(
     parseYaml(readFileSync(join(dir, 'structure.yaml'), 'utf8')),
   );
@@ -128,9 +164,24 @@ export function loadContent(dir: string): Content {
       'question key',
       quiz.questions.map((q) => q.key),
     );
-    for (const q of quiz.questions) assertUnique(`option in ${q.key}`, [...q.correct, ...q.wrong]);
+    for (const { key, correct, wrong, en } of quiz.questions) {
+      assertUnique(`option in ${key}`, [...correct, ...wrong]);
+      if (!en) continue;
+      assertUnique(`English option in ${key}`, [...en.correct, ...en.wrong]);
+      if (en.correct.length !== correct.length || en.wrong.length !== wrong.length) {
+        throw new Error(`${key}: the English answers do not match the French ones`);
+      }
+    }
     return { ...quiz, slug: slugSchema.parse(slug) };
   });
+
+  for (const [slug, text] of readAll(join(root, 'en/lessons'), '.md', (...file) => file)) {
+    const lesson = lessons.find((l) => l.slug === slug);
+    if (!lesson) throw new Error(`${slug}: English version of an unknown lesson`);
+    addTranslation(lesson, text);
+  }
+  const documents = readYaml(join(root, 'documents.yaml'), documentsFileSchema, []);
+  const reviews = readYaml(join(root, 'reviews.yaml'), reviewsFileSchema, []);
 
   const subjects = structure.years.flatMap((year) => year.subjects);
   const topics = subjects.flatMap((subject) => subject.topics);
@@ -156,7 +207,25 @@ export function loadContent(dir: string): Content {
       throw new Error(`${quiz.slug}: unknown subject ${quiz.subject}`);
     }
   }
-  return { structure, lessons, quizzes };
+  assertUnique(
+    'document',
+    documents.map((d) => d.key),
+  );
+  for (const lesson of lessons) {
+    for (const resource of lesson.resources) {
+      if ('document' in resource && !documents.some((d) => d.key === resource.document)) {
+        throw new Error(`${lesson.slug}: unknown document ${resource.document}`);
+      }
+    }
+  }
+  for (const { lesson: slug, kind, resolvedOn } of reviews) {
+    const lesson = lessons.find((l) => l.slug === slug);
+    if (!lesson) throw new Error(`review of an unknown lesson: ${slug}`);
+    if (lesson.review && kind === 'ERROR' && !resolvedOn) {
+      throw new Error(`${slug}: signed although a reported error is still open`);
+    }
+  }
+  return { structure, lessons, quizzes, documents, reviews };
 }
 
 /** What is still missing for each subject to be more than a title. */

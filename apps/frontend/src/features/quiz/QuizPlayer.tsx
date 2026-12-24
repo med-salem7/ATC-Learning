@@ -5,10 +5,17 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
 import { ErrorNotice } from '../../components/feedback';
 import { api } from '../../services/api-client';
+import type { ContentLanguage } from '../../services/content-language';
 import { useSubmitAttempt } from '../learning/queries';
 import { Question } from './Question';
 
-export function QuizPlayer({ attempt }: { attempt: AttemptResponse }) {
+export function QuizPlayer({
+  attempt,
+  language,
+}: {
+  attempt: AttemptResponse;
+  language: ContentLanguage;
+}) {
   const { t } = useTranslation();
   const client = useQueryClient();
   const { id, questions, feedbackMode } = attempt;
@@ -98,6 +105,7 @@ export function QuizPlayer({ attempt }: { attempt: AttemptResponse }) {
             </p>
             <Question
               question={question}
+              language={language}
               selected={selected}
               {...(!question.correction && {
                 onSelect: (optionIds) => setDrafts({ ...drafts, [question.id]: optionIds }),

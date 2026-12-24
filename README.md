@@ -4,7 +4,7 @@ Independent, free revision platform for students of the Licence Nationale en Cir
 
 > Independent educational revision platform. Not officially affiliated with, endorsed by, or operated by OACA or École de l'Aviation de Borj El Amri. For academic revision only, never for live ATC operations.
 
-**Status:** accounts, draft lessons, quizzes, progress and 3D modules work in the browser. Lessons have not been reviewed by an expert; see [PROJECT_STATUS.md](PROJECT_STATUS.md).
+**Status:** accounts, draft lessons, quizzes, progress, 3D modules and a bilingual module on aeronautical documentation work in the browser. Lessons have not been reviewed by an expert; see [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Requirements
 Node.js 22.22 or later, npm 10, PostgreSQL 16 (or Docker).

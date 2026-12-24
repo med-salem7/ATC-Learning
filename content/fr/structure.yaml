@@ -171,3 +171,35 @@ years:
           - { slug: scenarios-complexes, title: Scénarios pédagogiques complexes }
           - { slug: sensibilisation-urgences, title: Sensibilisation aux situations d’urgence }
           - { slug: exercices-gestion-trafic, title: Exercices de gestion du trafic }
+  # Module outside the three years, asked for by the project owner.
+  - number: 0
+    title: Documentation aéronautique tunisienne
+    subjects:
+      - slug: aip-gen
+        title: GEN — Généralités
+        topics:
+          - { slug: gen-autorites-reglements, title: Autorités et règlements }
+          - { slug: gen-services, title: Services décrits dans la partie GEN }
+      - slug: aip-enr
+        title: ENR — En route
+        topics:
+          - { slug: enr-espaces-routes, title: 'FIR, espaces et routes ATS' }
+          - { slug: enr-zones-cartes, title: Zones à statut particulier et cartes en route }
+      - slug: aip-ad
+        title: AD — Aérodromes
+        topics:
+          - { slug: ad-fiche-aerodrome, title: Fiche d’un aérodrome }
+          - { slug: ad-cartes, title: 'Cartes d’aérodrome, d’arrivée et de départ' }
+      - slug: aip-notam
+        title: NOTAM
+        topics:
+          - { slug: notam-structure, title: Rôle et structure du NOTAM }
+          - { slug: notam-interpretation, title: Interprétation de NOTAM simulés }
+      - slug: aip-airac
+        title: AIRAC
+        topics:
+          - { slug: airac-cycle, title: Cycle AIRAC et dates communes }
+      - slug: aip-mises-a-jour
+        title: AMDT, SUP et AIC
+        topics:
+          - { slug: amdt-sup-aic, title: 'Amendements, suppléments et circulaires' }

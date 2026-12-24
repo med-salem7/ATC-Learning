@@ -4,10 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { Button, ButtonLink } from '../components/Button';
 import { ErrorNotice, Loading, Notice, QueryView } from '../components/feedback';
+import { LanguageSwitch } from '../components/LanguageSwitch';
 import { Markdown } from '../components/Markdown';
 import { PageHeading } from '../components/PageHeading';
+import { DocumentDetails } from '../features/documentation/DocumentDetails';
 import { useLesson, useLessonFlag, useSubjectLessons } from '../features/learning/queries';
 import { sectionId, useReadingProgress } from '../features/learning/useReadingProgress';
+import { type ContentLanguage, useContentLanguage } from '../services/content-language';
 import { formatDate } from '../services/format';
 
 const Visualization = lazy(() => import('../three/Visualization'));
@@ -23,16 +26,22 @@ export function LessonPage() {
 
 function Lesson({ lesson }: { lesson: LessonResponse }) {
   const { t } = useTranslation();
+  const { language, choose } = useContentLanguage(lesson.titleEn !== null);
+  const title = (language === 'en' && lesson.titleEn) || lesson.title;
+  const sections = lesson.sections.map((section) => ({
+    ...section,
+    ...(language === 'en' && section.english),
+  }));
   // Where the previous visit ended; later saves must not move the link.
   const [resumeAt] = useState(lesson.completed ? null : lesson.lastSectionPosition);
-  const resume = lesson.sections.find((s) => s.position === resumeAt && s.position > 1);
+  const resume = sections.find((s) => s.position === resumeAt && s.position > 1);
   const current = useReadingProgress(
     lesson.slug,
     lesson.sections.map((section) => section.position),
   );
   const contents = (
-    <ol className="space-y-0.5">
-      {lesson.sections.map(({ position, title }) => (
+    <ol className="space-y-0.5" lang={language}>
+      {sections.map(({ position, title }) => (
         <li key={position}>
           <a
             href={`#${sectionId(position)}`}
@@ -54,7 +63,7 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
       >
         {lesson.subjectTitle}
       </Link>
-      <PageHeading title={lesson.title}>
+      <PageHeading title={title} lang={language}>
         <p>{t('lesson.minutes', { count: lesson.estimatedMinutes })}</p>
       </PageHeading>
       <div className="mb-8 space-y-5">
@@ -79,7 +88,10 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
             </a>
           </p>
         )}
-        <BookmarkButton lesson={lesson} />
+        <div className="flex flex-wrap items-start gap-3">
+          <BookmarkButton lesson={lesson} />
+          {lesson.titleEn !== null && <LanguageSwitch language={language} onChange={choose} />}
+        </div>
       </div>
 
       <div className="gap-12 lg:grid lg:grid-cols-[16rem_1fr]">
@@ -93,14 +105,14 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
           </div>
         </nav>
         <div className="min-w-0 space-y-12">
-          {lesson.sections.map((section) => (
+          {sections.map((section) => (
             <section
               key={section.position}
               id={sectionId(section.position)}
               aria-labelledby={`${sectionId(section.position)}-title`}
               className="scroll-mt-6 space-y-4"
             >
-              <h2 id={`${sectionId(section.position)}-title`} className="text-2xl">
+              <h2 id={`${sectionId(section.position)}-title`} className="text-2xl" lang={language}>
                 {section.title}
               </h2>
               {section.requiresVerification && (
@@ -109,8 +121,10 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
                   {t('lesson.verifyDetail')}
                 </p>
               )}
-              <Markdown>{section.bodyMarkdown}</Markdown>
-              <SectionVisualization name={section.visualizationKey} />
+              <div lang={language}>
+                <Markdown>{section.bodyMarkdown}</Markdown>
+              </div>
+              <SectionVisualization name={section.visualizationKey} language={language} />
             </section>
           ))}
           <References resources={lesson.resources} />
@@ -121,13 +135,19 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
   );
 }
 
-function SectionVisualization({ name }: { name: string | null }) {
+function SectionVisualization({
+  name,
+  language,
+}: {
+  name: string | null;
+  language: ContentLanguage;
+}) {
   // A page opened before an update may not know a new module: the text stands on its own.
   const { data } = visualizationKeySchema.safeParse(name);
   if (!data) return null;
   return (
     <Suspense fallback={<Loading />}>
-      <Visualization name={data} />
+      <Visualization name={data} language={language} />
     </Suspense>
   );
 }
@@ -162,6 +182,7 @@ function References({ resources }: Pick<LessonResponse, 'resources'>) {
             <p>
               <strong>{t(`lesson.scope.${resource.scope}`)}</strong> {resource.citation}
             </p>
+            {resource.document && <DocumentDetails document={resource.document} />}
             {resource.edition && <p className="text-sm text-navy-700">{resource.edition}</p>}
             {resource.verifiedOn && (
               <p className="text-sm text-navy-700">

@@ -38,3 +38,8 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 35. The radar screen view leaves out height; the relief view shows it. The same scenario then explains why two targets can overlap on the screen and still be separated.
 36. `@react-three/drei` is not used: orbit, labels and rods take less code than its dependencies.
 37. Software rendering counts as slow: the 2D version comes first, with a button for 3D.
+38. The documentation module is "year" 0: same lessons, quizzes and progress, but outside the three years and their totals, so the specified outline is untouched.
+39. French and English travel in one response and the page switches between them; the interface stays in French. English quiz texts follow the same rule as the French ones: no answer before it may be revealed.
+40. The document register holds references, dates and permissions, never files. Its status is computed on each request, so a document grows old without anyone editing it.
+41. The review log is a file checked with the content, not a screen: there is no administrator role yet, and Git already gives authors, dates and history.
+42. Teaching charts are drawn from scratch, with Annex 4 symbols and fictional names. Texts of the four tools sit next to their code, where the compiler requires both languages.

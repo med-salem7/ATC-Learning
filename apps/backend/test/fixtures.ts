@@ -71,5 +71,7 @@ export const fixtureContent = (): Content => ({
     parseLesson('lecon-deux', body('Leçon deux')),
     parseLesson('meteo-generale', body('Météo générale')),
   ],
+  documents: [],
+  reviews: [],
   quizzes: [quiz('quiz-immediat', 'IMMEDIATE'), quiz('quiz-final', 'AFTER_SUBMIT')],
 });

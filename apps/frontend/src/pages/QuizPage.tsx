@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Button, ButtonLink } from '../components/Button';
 import { ErrorNotice, QueryView } from '../components/feedback';
+import { LanguageSwitch } from '../components/LanguageSwitch';
 import { PageHeading } from '../components/PageHeading';
 import { useAttempt, useStartAttempt } from '../features/learning/queries';
 import { Question } from '../features/quiz/Question';
 import { QuizPlayer } from '../features/quiz/QuizPlayer';
+import { useContentLanguage } from '../services/content-language';
 import { percentOf } from '../services/format';
 
 export function QuizPage() {
@@ -17,14 +19,25 @@ export function QuizPage() {
         attempt.status === 'SUBMITTED' ? (
           <QuizResult key={attempt.id} attempt={attempt} />
         ) : (
-          <div key={attempt.id}>
-            <SubjectLink attempt={attempt} />
-            <PageHeading title={attempt.quizTitle} />
-            <QuizPlayer attempt={attempt} />
-          </div>
+          <OpenQuiz key={attempt.id} attempt={attempt} />
         )
       }
     </QueryView>
+  );
+}
+
+const hasEnglish = ({ questions }: AttemptResponse) => questions.some((q) => q.textEn !== null);
+
+function OpenQuiz({ attempt }: { attempt: AttemptResponse }) {
+  const { language, choose } = useContentLanguage(hasEnglish(attempt));
+  return (
+    <>
+      <SubjectLink attempt={attempt} />
+      <PageHeading title={attempt.quizTitle}>
+        {hasEnglish(attempt) && <LanguageSwitch language={language} onChange={choose} />}
+      </PageHeading>
+      <QuizPlayer attempt={attempt} language={language} />
+    </>
   );
 }
 
@@ -44,6 +57,7 @@ function QuizResult({ attempt }: { attempt: AttemptResponse }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const start = useStartAttempt();
+  const { language, choose } = useContentLanguage(hasEnglish(attempt));
   const score = attempt.score ?? 0;
   return (
     <>
@@ -71,13 +85,18 @@ function QuizResult({ attempt }: { attempt: AttemptResponse }) {
         <ButtonLink variant="secondary" to="/quiz">
           {t('history.title')}
         </ButtonLink>
+        {hasEnglish(attempt) && <LanguageSwitch language={language} onChange={choose} />}
       </div>
       {start.error && <ErrorNotice error={start.error} />}
       <h2 className="mb-6 text-2xl">{t('quiz.corrections')}</h2>
       <ol className="space-y-12">
         {attempt.questions.map((question) => (
           <li key={question.id}>
-            <Question question={question} selected={question.selectedOptionIds} />
+            <Question
+              question={question}
+              selected={question.selectedOptionIds}
+              language={language}
+            />
           </li>
         ))}
       </ol>

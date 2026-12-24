@@ -63,6 +63,11 @@ export function catalogueRoutes(service: CatalogueService): Router {
     });
   }
 
+  router.get('/documents', async (req, res) => {
+    authOf(req, 'FULL');
+    res.json(await service.documents());
+  });
+
   router.get('/bookmarks', async (req, res) => {
     const body: LessonListResponse = {
       lessons: await service.bookmarks(authOf(req, 'FULL').userId),

@@ -72,6 +72,10 @@
   .prose {
     @apply max-w-[72ch] space-y-4 leading-7;
   }
+  /* The cockpit font has no Arabic letters; the system font looks smaller. */
+  .prose [lang='ar'] {
+    @apply text-[1.15em] leading-8;
+  }
   .prose h3 {
     @apply pt-2 text-lg;
   }

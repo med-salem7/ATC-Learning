@@ -1,0 +1,65 @@
+subject: aip-enr
+title: Quiz — ENR / En-route
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: enr-classes
+    text: Où lire les classes d’espace utilisées par un État ?
+    correct: [ENR 1.4]
+    wrong: [ENR 3.1, GEN 1.7, AD 2.12]
+    explanation: ENR 1.4 décrit les classes et indique celles que l’État n’utilise pas.
+    en:
+      text: Where are the airspace classes used by a State?
+      correct: [ENR 1.4]
+      wrong: [ENR 3.1, GEN 1.7, AD 2.12]
+      explanation: ENR 1.4 describes the classes and says which ones the State does not use.
+  - key: enr-fir
+    text: Quels services sont assurés dans une FIR ?
+    correct: [L’information de vol, L’alerte]
+    wrong: [Le contrôle de tous les vols, Le contrôle d’aérodrome partout]
+    explanation: Le contrôle n’est assuré que dans les espaces contrôlés à l’intérieur de la FIR.
+    en:
+      text: Which services are provided in a FIR?
+      correct: [Flight information, Alerting]
+      wrong: [Control of every flight, Aerodrome control everywhere]
+      explanation: Control is provided only in the controlled airspace inside the FIR.
+  - key: enr-interdite
+    text: Une zone dans laquelle le vol des aéronefs est interdit est une zone…
+    correct: [interdite]
+    wrong: [réglementée, dangereuse, de contrôle]
+    explanation: Dans une zone réglementée, le vol est soumis à des conditions. Dans une zone dangereuse, des activités dangereuses peuvent avoir lieu.
+    en:
+      text: An area in which flight is prohibited is a…
+      correct: [prohibited area]
+      wrong: [restricted area, danger area, control zone]
+      explanation: In a restricted area, flight is subject to conditions. In a danger area, dangerous activities may take place.
+  - key: enr-haute-mer
+    text: Quel type de zone peut se trouver au-dessus de la haute mer ?
+    correct: [Dangereuse]
+    wrong: [Interdite, Réglementée]
+    explanation: Par définition, les zones interdites et réglementées se trouvent au-dessus du territoire ou des eaux territoriales.
+    en:
+      text: Which type of area can lie over the high seas?
+      correct: [Danger area]
+      wrong: [Prohibited area, Restricted area]
+      explanation: By definition, prohibited and restricted areas lie above the territory or territorial waters.
+  - key: enr-triangle
+    text: Sur une carte OACI, un triangle plein représente…
+    correct: [un point de compte rendu obligatoire]
+    wrong: [un point de compte rendu sur demande, un VOR, un obstacle]
+    explanation: Le triangle vide est le point de compte rendu sur demande. Le VOR est un hexagone.
+    en:
+      text: On an ICAO chart, a filled triangle represents…
+      correct: [a compulsory reporting point]
+      wrong: [an on-request reporting point, a VOR, an obstacle]
+      explanation: The hollow triangle is the on-request reporting point. The VOR is a hexagon.
+  - key: enr-distance
+    text: 'Route simulée : ALPHA–BRAVO 42,5 NM, BRAVO–CHARLI 36,0 NM. Quelle est la distance ALPHA–CHARLI par la route ?'
+    correct: ['78,5 NM']
+    wrong: ['6,5 NM', '39,3 NM', '85,0 NM']
+    explanation: 42,5 + 36,0 = 78,5 NM.
+    en:
+      text: 'Simulated route: ALPHA–BRAVO 42.5 NM, BRAVO–CHARLI 36.0 NM. What is the distance from ALPHA to CHARLI along the route?'
+      correct: ['78.5 NM']
+      wrong: ['6.5 NM', '39.3 NM', '85.0 NM']
+      explanation: 42.5 + 36.0 = 78.5 NM.

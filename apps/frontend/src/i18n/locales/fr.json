@@ -45,7 +45,8 @@
     "continue": "Continuer",
     "cancel": "Annuler",
     "sending": "Envoi…",
-    "more": "Afficher la suite"
+    "more": "Afficher la suite",
+    "contentLanguage": "Langue du contenu"
   },
   "nav": {
     "main": "Navigation principale",
@@ -73,7 +74,8 @@
     "draft": "Les leçons sont des brouillons : aucun spécialiste qualifié ne les a encore relues. Les règles tunisiennes restent à vérifier.",
     "chartAlt": "Aérodrome fictif : une piste 09/27, une voie de circulation parallèle, trois points d’attente A, B et C, une aire de trafic et une tour de contrôle.",
     "chartCaption": "Aérodrome fictif et simplifié. Faites glisser l’image pour tourner autour.",
-    "apron": "Aire de trafic"
+    "apron": "Aire de trafic",
+    "module": "Un module à part, en français et en anglais, apprend à lire la documentation aéronautique : AIP, NOTAM et cycle AIRAC."
   },
   "auth": {
     "email": "Adresse e-mail",
@@ -200,6 +202,31 @@
     "count_one": "{{count}} leçon",
     "count_other": "{{count}} leçons",
     "firstCount": "{{count}} premières leçons"
+  },
+  "documentation": {
+    "nav": "Documentation",
+    "title": "Documentation aéronautique tunisienne",
+    "intro": "Apprenez à lire une AIP, un NOTAM et une carte, puis à vérifier qu’ils sont à jour. Leçons et quiz existent en français et en anglais, avec les termes en arabe.",
+    "independentTitle": "Module indépendant.",
+    "independent": "Il n’est ni publié ni approuvé par l’OACA. L’AIP Tunisie n’a pas encore été consultée : aucune fréquence, limite d’espace ou piste tunisienne n’est donnée. Les exemples sont fictifs.",
+    "sections": "Les six parties",
+    "register": "Registre des documents",
+    "registerIntro": "Chaque document cité par ces leçons figure ici, avec son édition et la date à laquelle son texte a été lu. Aucun document officiel n’est copié sur cette plateforme.",
+    "national": "Tunisie",
+    "international": "OACI",
+    "status": {
+      "VERIFIED": "Texte consulté",
+      "UNVERIFIED": "Non vérifié",
+      "RECHECK": "À revérifier : un cycle AIRAC est passé",
+      "OUTDATED": "Périmé ou retiré"
+    },
+    "source": "Source",
+    "revision": "Édition ou cycle",
+    "publishedOn": "Date de publication",
+    "effectiveOn": "Entrée en vigueur",
+    "verifiedOn": "Dernière vérification",
+    "unknown": "Non renseigné",
+    "never": "Jamais"
   },
   "bookmarks": {
     "title": "Signets",

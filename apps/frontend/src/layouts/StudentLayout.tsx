@@ -8,6 +8,7 @@ import { Shell } from './Shell';
 const LINKS = [
   ['/tableau-de-bord', 'dashboard.title'],
   ['/lecons', 'lessons.title'],
+  ['/documentation-tunisienne', 'documentation.nav'],
   ['/signets', 'bookmarks.title'],
   ['/quiz', 'history.title'],
   ['/compte', 'account.title'],
@@ -22,7 +23,7 @@ export function StudentLayout() {
     <>
       <button
         type="button"
-        className="ms-auto min-h-11 px-2 font-bold md:hidden"
+        className="ms-auto min-h-11 px-2 font-bold lg:hidden"
         aria-expanded={open}
         aria-controls="main-menu"
         onClick={() => setOpen(!open)}
@@ -32,7 +33,7 @@ export function StudentLayout() {
       <nav
         id="main-menu"
         aria-label={t('nav.main')}
-        className={`${open ? 'flex' : 'hidden'} w-full flex-col pb-4 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:pb-0`}
+        className={`${open ? 'flex' : 'hidden'} w-full flex-col pb-4 lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:pb-0`}
       >
         {LINKS.map(([to, label]) => (
           <NavLink
@@ -41,7 +42,7 @@ export function StudentLayout() {
             onClick={() => setOpen(false)}
             // The current page looks like a taxiway location sign.
             className={({ isActive }) =>
-              `px-3 py-3 md:py-4 ${isActive ? 'bg-sign font-bold text-navy-950' : 'hover:bg-navy-700'}`
+              `px-3 py-3 lg:py-4 ${isActive ? 'bg-sign font-bold text-navy-950' : 'hover:bg-navy-700'}`
             }
           >
             {t(label)}
@@ -49,7 +50,7 @@ export function StudentLayout() {
         ))}
         <button
           type="button"
-          className="px-3 py-3 text-start hover:bg-navy-700 md:ms-auto md:py-4"
+          className="px-3 py-3 text-start hover:bg-navy-700 lg:ms-auto lg:py-4"
           disabled={logout.isPending}
           onClick={() => logout.mutate()}
         >

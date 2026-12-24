@@ -29,6 +29,15 @@ describe('Markdown', () => {
     const html = renderToStaticMarkup(<Markdown>{'| A |\n| --- |\n| B |'}</Markdown>);
     expect(html).toContain('<td>B</td>');
   });
+
+  it('marks Arabic text with its language and direction', () => {
+    const html = renderToStaticMarkup(
+      <Markdown>{'مدرج (GEN)\n\nPiste\n\n| A | B |\n| --- | --- |\n| Piste | مدرج |'}</Markdown>,
+    );
+    expect(html).toContain('<p lang="ar" dir="rtl">مدرج (GEN)</p>');
+    expect(html).toContain('<td lang="ar" dir="rtl">مدرج</td>');
+    expect(html).toContain('<p>Piste</p>');
+  });
 });
 
 describe('StageGate', () => {

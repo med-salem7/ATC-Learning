@@ -1,6 +1,7 @@
 import {
   attemptHistoryResponseSchema,
   attemptResponseSchema,
+  documentsResponseSchema,
   lessonListResponseSchema,
   lessonResponseSchema,
   lessonSearchResponseSchema,
@@ -41,6 +42,7 @@ export const useSubjectQuizzes = (slug: string) =>
   useStudentQuery(`/subjects/${slug}/quizzes`, quizzesResponseSchema);
 export const useLesson = (slug: string) =>
   useStudentQuery(`/lessons/${slug}`, lessonResponseSchema);
+export const useDocuments = () => useStudentQuery('/documents', documentsResponseSchema);
 export const useBookmarks = () => useStudentQuery('/bookmarks', lessonListResponseSchema);
 export const useProfile = () => useStudentQuery('/users/me', userResponseSchema);
 

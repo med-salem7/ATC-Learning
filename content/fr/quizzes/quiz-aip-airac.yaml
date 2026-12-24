@@ -1,0 +1,70 @@
+subject: aip-airac
+title: Quiz — AIRAC
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: airac-duree
+    text: Quel intervalle sépare deux dates AIRAC ?
+    correct: [28 jours]
+    wrong: [14 jours, 30 jours, 56 jours]
+    explanation: Les dates communes reviennent tous les 28 jours, dans le monde entier.
+    en:
+      text: What interval separates two AIRAC dates?
+      correct: [28 days]
+      wrong: [14 days, 30 days, 56 days]
+      explanation: The common dates come round every 28 days, worldwide.
+  - key: airac-but
+    text: Pourquoi utiliser des dates communes ?
+    correct: [Pour que tous changent d’information le même jour]
+    wrong:
+      [
+        Pour réduire le prix des cartes,
+        Pour annoncer les pannes plus vite,
+        Pour changer d’année d’AIP,
+      ]
+    explanation: Équipages, contrôleurs et bases de données doivent employer la même information au même moment.
+    en:
+      text: Why use common dates?
+      correct: [So that everyone changes information on the same day]
+      wrong: [To make charts cheaper, To announce failures faster, To start a new AIP year]
+      explanation: Crews, controllers and databases must use the same information at the same time.
+  - key: airac-distribution
+    text: Au plus tard, combien de jours avant la date AIRAC l’AIS distribue-t-il l’information ?
+    correct: [42 jours]
+    wrong: [7 jours, 14 jours, 28 jours]
+    explanation: Distribution au moins 42 jours avant, pour une réception au moins 28 jours avant.
+    en:
+      text: At the latest, how many days before the AIRAC date does the AIS distribute the information?
+      correct: [42 days]
+      wrong: [7 days, 14 days, 28 days]
+      explanation: Distribution at least 42 days before, so that it is received at least 28 days before.
+  - key: airac-calcul
+    text: Le 24 décembre 2026 est une date AIRAC. Quelle est la suivante ?
+    correct: [21 janvier 2027]
+    wrong: [7 janvier 2027, 24 janvier 2027, 18 février 2027]
+    explanation: 24 décembre + 28 jours = 21 janvier.
+    en:
+      text: 24 December 2026 is an AIRAC date. What is the next one?
+      correct: [21 January 2027]
+      wrong: [7 January 2027, 24 January 2027, 18 February 2027]
+      explanation: 24 December + 28 days = 21 January.
+  - key: airac-sujets
+    text: Quels changements prévus passent par AIRAC ?
+    correct: [Un nouveau tracé de route ATS, Une nouvelle procédure d’approche]
+    wrong: [Une panne d’ILS ce soir, Un conseil sur la fatigue]
+    explanation: Une panne est imprévue et passe par NOTAM. Un conseil passe par une AIC.
+    en:
+      text: Which planned changes go through AIRAC?
+      correct: [A new ATS route alignment, A new approach procedure]
+      wrong: [An ILS failure tonight, Advice about fatigue]
+      explanation: A failure is unforeseen and goes by NOTAM. Advice goes in an AIC.
+  - key: airac-declencheur
+    text: À quoi sert un NOTAM déclencheur ?
+    correct: [À rappeler l’entrée en vigueur d’un amendement ou d’un supplément]
+    wrong: [À déclencher une alerte de sauvetage, À remplacer l’amendement, À annoncer une panne]
+    explanation: Il résume le changement et donne la date et la référence. L’amendement reste nécessaire.
+    en:
+      text: What is a Trigger NOTAM for?
+      correct: [To recall that an amendment or supplement takes effect]
+      wrong: [To trigger a rescue alert, To replace the amendment, To announce a failure]
+      explanation: It summarises the change and gives the date and reference. The amendment is still needed.

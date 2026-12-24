@@ -15,6 +15,7 @@ resources:
   edition: 11e édition (juillet 2009), texte anglais, table des matières
   verifiedOn: '2026-12-24'
   url: https://www.bazl.admin.ch/en/annexes-to-the-convention-on-international-civil-aviation-icao
+- { document: oaci-doc-10066, detail: 'appendice 3' }
 - citation: 'AIP Tunisie et réglementation nationale : dispositions applicables à ajouter et à vérifier
     (non consultées)'
   scope: NATIONAL
@@ -49,15 +50,17 @@ Exemple **fictif** :
 
 ```
 A0123/26 NOTAMN
-Q) XXXX/QMXLC/IV/M/A/000/999/
-A) XXXX  B) 2612240600  C) 2612241800
-E) TWY B FERMEE POUR TRAVAUX
+Q) XXXX/QMXLC/IV/M/A/000/999/0000N00000E005
+A) XXAA  B) 2612240600  C) 2612241800
+E) TWY B CLSD DUE WIP
 ```
+
+Le texte est publié en anglais ; une version en langue nationale peut s'y ajouter.
 
 - **NOTAMN** : nouveau. **NOTAMR** : remplace. **NOTAMC** : annule.
 - **A)** lieu, **B)** début, **C)** fin, **E)** texte. Les heures sont en UTC.
 
-Ici, la voie B est fermée le 24 décembre 2026 de 06:00 à 18:00 UTC. Le format détaillé se trouve dans les PANS-AIM (Doc 10066), **à vérifier dans l'édition en vigueur**.
+Ici, la voie B est fermée le 24 décembre 2026 de 06:00 à 18:00 UTC. Le module « Documentation tunisienne » détaille chaque case.
 
 ## [EXPLANATION] Les cartes
 L'Annexe 4 définit les cartes : en route, régionale, départ normalisé (SID), arrivée normalisée (STAR), approche aux instruments, aérodrome, mouvements au sol, altitude minimale de surveillance ATC, etc. Avant d'en utiliser une, on vérifie sa date, ses unités et sa référence de nord.

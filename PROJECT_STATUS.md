@@ -1,5 +1,5 @@
 # Project status
-- Phase: 5 complete. Next: Phase 6 (testing and security audit).
+- Phase: 5 complete, plus the Tunisian documentation module. Next: Phase 6 (testing and security audit).
 - Repository: med-salem7/ATC-Learning (private), default branch `main`.
 
 ## Implemented
@@ -11,11 +11,21 @@
   subjects, title search, lessons with saved reading position, bookmarks, quizzes in both feedback modes, history, account.
 - Phase 5: 3D aerodrome on the home page; airspace classes, aerodrome, tower exercise, four forces, radar (en route, final approach) and flight phases in seven lessons. Each has a 2D version.
 
+- Documentation module (`/documentation-tunisienne`): GEN, ENR, AD, NOTAM, AIRAC, AMDT/SUP/AIC. Lessons and quizzes in French and English with Arabic terms,
+  NOTAM reader, AIRAC calendar, two fictional charts, document register with status, review log.
+
 ## Content
 - 24 subjects as specified, 62 topics. 28 lessons and 24 quizzes (148 questions): every subject has at least one of each.
+- Documentation module: 10 lessons and 6 quizzes (37 questions), all in both languages. 12 registered documents: 3 ICAO texts read, 9 never read.
+- **Nothing Tunisian has been read**: the module teaches how to find and check the information, and gives no Tunisian value. Official sites were blocked from the build environment.
+- Arabic terms and explanations were not reviewed by an Arabic-speaking specialist. NOTAM Q codes were not checked in Doc 8400.
 - 34 topics have no lesson yet. 20 topics are proposals, because the specification names none for their subjects.
 - **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not consulted.
-- Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET and PANS-AIM have not been read.
+- Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
+
+## Verified with the documentation module
+- Backend tests 187/187, frontend 49/49, Playwright 82/82 (41 tests, on desktop and mobile sizes; last runs in two parts); build, typecheck, lint pass; `npm audit`: 0.
+- Two tests proven by breaking the code on purpose: hidden address of a document without permission, chart item brought into view on a phone.
 
 ## Verified in Phase 5
 - Backend tests 160/160, frontend 35/35, Playwright 68/68 (34 tests, on desktop and mobile sizes); build, typecheck, lint pass; `npm audit`: 0.
@@ -37,6 +47,6 @@
 - A crash between saving a picture and updating the user leaves an unused file in `UPLOAD_DIR`.
 
 ## Not implemented (later phases)
-English and Arabic, HTTPS enforcement and frontend security headers.
+English and Arabic interface, English versions of the 28 other lessons, upload of authorised documents, HTTPS enforcement and frontend security headers.
 
 After a context reset read this file, TASKS.md, DECISIONS.md and docs/ (docs/GOVERNANCE.md applies to every phase), then check the actual code.

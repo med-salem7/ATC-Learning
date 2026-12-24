@@ -24,6 +24,9 @@ const LessonsPage = lazy(async () => ({
   default: (await import('./pages/LessonsPage')).LessonsPage,
 }));
 const LessonPage = lazy(async () => ({ default: (await import('./pages/LessonPage')).LessonPage }));
+const DocumentationPage = lazy(async () => ({
+  default: (await import('./pages/DocumentationPage')).DocumentationPage,
+}));
 const BookmarksPage = lazy(async () => ({
   default: (await import('./pages/BookmarksPage')).BookmarksPage,
 }));
@@ -63,6 +66,7 @@ export function App() {
           <Route path="matieres/*" element={<Navigate to="/tableau-de-bord" replace />} />
           <Route path="lecons" element={<LessonsPage />} />
           <Route path="lecons/:slug" element={<LessonPage />} />
+          <Route path="documentation-tunisienne" element={<DocumentationPage />} />
           <Route path="signets" element={<BookmarksPage />} />
           <Route path="quiz" element={<QuizHistoryPage />} />
           <Route path="quiz/:attemptId" element={<QuizPage />} />

@@ -1,10 +1,13 @@
 import { z } from 'zod';
+import { referenceDocumentSchema } from './documents.js';
 
 export const slugSchema = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   .max(80);
-export const yearNumberSchema = z.coerce.number().int().min(1).max(3);
+/** Subjects outside the three years: the Tunisian aeronautical documentation. */
+export const DOCUMENTATION_MODULE = 0;
+export const yearNumberSchema = z.coerce.number().int().min(DOCUMENTATION_MODULE).max(3);
 
 const completionCountSchema = z.object({
   completedLessons: z.number().int(),
@@ -74,7 +77,7 @@ export const sectionKindSchema = z.enum([
   'SUMMARY',
   'REVISION_QUESTIONS',
 ]);
-/** Interactive modules a lesson section can show (`3d=` in the content files). */
+/** Interactive modules a lesson section can show (`3d=` or `tool=` in the content files). */
 export const visualizationKeySchema = z.enum([
   'airspace',
   'aerodrome',
@@ -83,12 +86,18 @@ export const visualizationKeySchema = z.enum([
   'radar-en-route',
   'radar-approach',
   'flight-phases',
+  'notam',
+  'airac',
+  'chart-en-route',
+  'chart-aerodrome',
 ]);
 export type VisualizationKey = z.infer<typeof visualizationKeySchema>;
 export const lessonResponseSchema = lessonSummarySchema.extend({
   reviewedBy: z.string().nullable(),
   reviewedOn: z.iso.date().nullable(),
   lastSectionPosition: z.number().int().nullable(),
+  /** Null when the lesson exists in French only. */
+  titleEn: z.string().nullable(),
   sections: z.array(
     z.object({
       position: z.number().int(),
@@ -98,6 +107,7 @@ export const lessonResponseSchema = lessonSummarySchema.extend({
       bodyMarkdown: z.string(),
       requiresVerification: z.boolean(),
       visualizationKey: z.string().nullable(),
+      english: z.object({ title: z.string(), bodyMarkdown: z.string() }).nullable(),
     }),
   ),
   resources: z.array(
@@ -108,6 +118,8 @@ export const lessonResponseSchema = lessonSummarySchema.extend({
       edition: z.string().nullable(),
       url: z.string().nullable(),
       verifiedOn: z.iso.date().nullable(),
+      /** Set when the source is in the document register. */
+      document: referenceDocumentSchema.nullable(),
     }),
   ),
 });

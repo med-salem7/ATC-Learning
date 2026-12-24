@@ -1,0 +1,95 @@
+subject: aip-notam
+title: Quiz — NOTAM
+feedback: IMMEDIATE
+draw: 6
+questions:
+  - key: notam-date
+    text: 'Dans un NOTAM, que signifie « B) 2703010600 » ?'
+    correct: ['Début le 1er mars 2027 à 06:00 UTC']
+    wrong:
+      [
+        'Début le 27 mars 2001 à 06:00 UTC',
+        'Fin le 1er mars 2027 à 06:00 UTC',
+        'Début le 1er mars 2027 à 06:00, heure locale',
+      ]
+    explanation: 'Dix chiffres : année, mois, jour, heure, minutes, toujours en UTC. La case B est le début.'
+    en:
+      text: 'In a NOTAM, what does "B) 2703010600" mean?'
+      correct: ['Start on 1 March 2027 at 06:00 UTC']
+      wrong:
+        [
+          'Start on 27 March 2001 at 06:00 UTC',
+          'End on 1 March 2027 at 06:00 UTC',
+          'Start on 1 March 2027 at 06:00 local time',
+        ]
+      explanation: 'Ten figures: year, month, day, hour, minutes, always in UTC. Item B is the start.'
+  - key: notam-type
+    text: Que fait un NOTAMR ?
+    correct: [Il remplace un NOTAM antérieur]
+    wrong:
+      [
+        Il rappelle un NOTAM toujours valable,
+        Il annule tous les NOTAM d’une série,
+        Il annonce une route,
+      ]
+    explanation: Il ne remplace qu’un seul NOTAM, de même série, de même lieu et de même sujet.
+    en:
+      text: What does a NOTAMR do?
+      correct: [It replaces an earlier NOTAM]
+      wrong:
+        [
+          It repeats a NOTAM that is still valid,
+          It cancels every NOTAM of a series,
+          It announces a route,
+        ]
+      explanation: It replaces only one NOTAM, of the same series, location and subject.
+  - key: notam-horaire
+    text: 'NOTAM simulé : voie B fermée, B) 2703010600, C) 2703051800, D) DAILY 0600-1800. La voie est-elle fermée le 3 mars à 20:00 UTC ?'
+    correct: ['Non, elle n’est fermée que de 06:00 à 18:00 UTC']
+    wrong: ['Oui, car le 3 mars est entre les cases B et C', 'On ne peut pas le savoir']
+    explanation: La case D limite la fermeture à certaines heures de chaque jour.
+    en:
+      text: 'Simulated NOTAM: TWY B closed, B) 2703010600, C) 2703051800, D) DAILY 0600-1800. Is the taxiway closed on 3 March at 20:00 UTC?'
+      correct: ['No, it is closed only from 06:00 to 18:00 UTC']
+      wrong: ['Yes, because 3 March is between items B and C', 'It is impossible to know']
+      explanation: Item D limits the closure to certain hours of each day.
+  - key: notam-est
+    text: Que faut-il faire avant la fin d’un NOTAM dont la case C porte EST ?
+    correct: [Le remplacer ou l’annuler]
+    wrong: ['Rien, il expire tout seul', Le transformer en AIC]
+    explanation: EST indique une fin estimée. Il faut un NOTAMR ou un NOTAMC avant cette heure.
+    en:
+      text: What must be done before the end of a NOTAM whose item C carries EST?
+      correct: [Replace or cancel it]
+      wrong: ['Nothing, it expires by itself', Turn it into an AIC]
+      explanation: EST marks an estimated end. A NOTAMR or NOTAMC is needed before that time.
+  - key: notam-langue
+    text: Selon l’OACI, dans quelle langue tout NOTAM doit-il être publié ?
+    correct: ['En anglais, avec une langue nationale en plus si besoin']
+    wrong: [Uniquement dans la langue nationale, Dans les six langues de l’OACI]
+    explanation: La version en langue nationale s’ajoute, elle ne remplace pas l’anglais.
+    en:
+      text: According to ICAO, in which language must every NOTAM be published?
+      correct: ['In English, with a national language added if needed']
+      wrong: [Only in the national language, In the six ICAO languages]
+      explanation: The national-language version is added, it does not replace English.
+  - key: notam-usage
+    text: Quels événements justifient un NOTAM ?
+    correct: [La fermeture d’une piste, La panne d’une aide de radionavigation]
+    wrong: [L’entretien courant d’une voie sans effet sur la sécurité, La biographie d’un directeur]
+    explanation: Un NOTAM annonce ce que les opérations doivent connaître à temps.
+    en:
+      text: Which events justify a NOTAM?
+      correct: [A runway closure, The failure of a radio navigation aid]
+      wrong: [Routine taxiway maintenance with no effect on safety, A manager’s biography]
+      explanation: A NOTAM announces what operations need to know in time.
+  - key: notam-zone
+    text: 'NOTAM simulé : zone XX(D)-01 active de 08:00 à 16:00 UTC, F) SFC G) FL120. Quel vol est concerné ?'
+    correct: ['FL 90 dans la zone à 15:30 UTC']
+    wrong: ['FL 140 dans la zone à 15:30 UTC', 'FL 90 dans la zone à 17:00 UTC']
+    explanation: Il faut être dans la zone, pendant l’activité et entre les limites F et G.
+    en:
+      text: 'Simulated NOTAM: area XX(D)-01 active from 08:00 to 16:00 UTC, F) SFC G) FL120. Which flight is concerned?'
+      correct: ['FL 90 in the area at 15:30 UTC']
+      wrong: ['FL 140 in the area at 15:30 UTC', 'FL 90 in the area at 17:00 UTC']
+      explanation: The flight must be in the area, during the activity and between limits F and G.

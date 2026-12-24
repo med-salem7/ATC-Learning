@@ -1,0 +1,72 @@
+subject: aip-gen
+title: Quiz — GEN / General
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: gen-parties
+    text: Quelles sont les trois parties d’une AIP ?
+    correct: ['GEN, ENR et AD']
+    wrong: ['GEN, MET et AD', 'AMDT, SUP et AIC', 'ENR, NOTAM et AIRAC']
+    explanation: 'Généralités (GEN), en route (ENR) et aérodromes (AD). AMDT et SUP modifient l’AIP.'
+    en:
+      text: What are the three parts of an AIP?
+      correct: ['GEN, ENR and AD']
+      wrong: ['GEN, MET and AD', 'AMDT, SUP and AIC', 'ENR, NOTAM and AIRAC']
+      explanation: 'General (GEN), en-route (ENR) and aerodromes (AD). AMDT and SUP change the AIP.'
+  - key: gen-differences
+    text: Où un État publie-t-il ses différences importantes avec l’OACI ?
+    correct: [GEN 1.7]
+    wrong: [GEN 2.2, ENR 1.4, AD 1.3]
+    explanation: GEN 1.7 les donne dans l’ordre des Annexes. GEN 2.2 contient les abréviations.
+    en:
+      text: Where does a State publish its significant differences from ICAO?
+      correct: [GEN 1.7]
+      wrong: [GEN 2.2, ENR 1.4, AD 1.3]
+      explanation: GEN 1.7 lists them in the order of the Annexes. GEN 2.2 holds the abbreviations.
+  - key: gen-information
+    text: Quelle information a sa place dans l’AIP ?
+    correct: ['Une information durable, indispensable à la navigation aérienne']
+    wrong:
+      - Une panne survenue il y a une heure
+      - Le METAR de 10:00 UTC
+      - Le plan de vol d’une compagnie
+    explanation: L’AIP contient l’information durable. Une panne soudaine est annoncée par NOTAM.
+    en:
+      text: Which information belongs in the AIP?
+      correct: [Lasting information essential to air navigation]
+      wrong:
+        - A failure that occurred one hour ago
+        - The 10:00 UTC METAR
+        - An airline’s flight plan
+      explanation: The AIP holds lasting information. A sudden failure is announced by NOTAM.
+  - key: gen-responsabilite
+    text: Qui reste responsable de l’information aéronautique publiée ?
+    correct: ['L’État, même s’il confie le travail à un autre organisme']
+    wrong: [L’OACI, Le commandant de bord, L’imprimeur des cartes]
+    explanation: Un État peut déléguer le service, pas sa responsabilité.
+    en:
+      text: Who remains responsible for the published aeronautical information?
+      correct: ['The State, even when it entrusts the work to another body']
+      wrong: [ICAO, The pilot-in-command, The chart printer]
+      explanation: A State may delegate the service, not its responsibility.
+  - key: gen-pib
+    text: Que contient un bulletin d’information prévol (PIB) ?
+    correct: [Les NOTAM en vigueur importants pour l’exploitation]
+    wrong:
+      [Les prévisions météorologiques, Le texte complet de l’AIP, Les autorisations du contrôle]
+    explanation: Le PIB présente l’information NOTAM en vigueur, établie avant un vol. La météo est un autre service.
+    en:
+      text: What does a pre-flight information bulletin (PIB) contain?
+      correct: [The NOTAM in force that matter for operations]
+      wrong: [Weather forecasts, The full text of the AIP, Control clearances]
+      explanation: The PIB presents current NOTAM information, prepared before a flight. Weather is another service.
+  - key: gen-services
+    text: 'Quelles associations sont exactes ?'
+    correct: ['GEN 3.5 : météorologie', 'GEN 3.6 : recherches et sauvetage']
+    wrong: ['GEN 3.3 : redevances', 'GEN 3.1 : pistes']
+    explanation: GEN 3.3 traite des services de la circulation aérienne et GEN 3.1 de l’information aéronautique.
+    en:
+      text: 'Which matches are correct?'
+      correct: ['GEN 3.5: meteorology', 'GEN 3.6: search and rescue']
+      wrong: ['GEN 3.3: charges', 'GEN 3.1: runways']
+      explanation: GEN 3.3 covers air traffic services and GEN 3.1 aeronautical information.

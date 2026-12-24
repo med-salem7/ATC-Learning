@@ -1,0 +1,71 @@
+subject: aip-ad
+title: Quiz — AD / Aerodromes
+feedback: IMMEDIATE
+draw: 5
+questions:
+  - key: ad-frequences
+    text: Dans quelle rubrique lire les fréquences ATS d’un aérodrome ?
+    correct: [AD 2.18]
+    wrong: [AD 2.12, AD 2.14, ENR 4.1]
+    explanation: AD 2.12 décrit les pistes et AD 2.14 le balisage d’approche et de piste.
+    en:
+      text: Which item gives the ATS frequencies of an aerodrome?
+      correct: [AD 2.18]
+      wrong: [AD 2.12, AD 2.14, ENR 4.1]
+      explanation: AD 2.12 describes the runways and AD 2.14 approach and runway lighting.
+  - key: ad-toda
+    text: 'Aérodrome simulé : piste de 2 500 m, prolongement dégagé de 300 m, prolongement d’arrêt de 100 m. Combien vaut la TODA ?'
+    correct: [2 800 m]
+    wrong: [2 500 m, 2 600 m, 2 900 m]
+    explanation: TODA = TORA + prolongement dégagé = 2 500 + 300 = 2 800 m. Le prolongement d’arrêt compte pour l’ASDA.
+    en:
+      text: 'Simulated aerodrome: runway of 2 500 m, clearway of 300 m, stopway of 100 m. What is the TODA?'
+      correct: [2 800 m]
+      wrong: [2 500 m, 2 600 m, 2 900 m]
+      explanation: TODA = TORA + clearway = 2 500 + 300 = 2 800 m. The stopway counts for the ASDA.
+  - key: ad-seuil
+    text: Un seuil décalé réduit…
+    correct: [la LDA dans ce sens d’utilisation]
+    wrong:
+      [
+        la TORA dans ce sens d’utilisation,
+        la largeur de la piste,
+        la TODA dans ce sens d’utilisation,
+      ]
+    explanation: L’atterrissage commence au seuil décalé. Le roulement au décollage peut commencer avant.
+    en:
+      text: A displaced threshold reduces…
+      correct: [the LDA in that direction]
+      wrong: [the TORA in that direction, the width of the runway, the TODA in that direction]
+      explanation: Landing starts at the displaced threshold. The take-off run may start before it.
+  - key: ad-star
+    text: Quelle carte relie la croisière à l’approche aux instruments ?
+    correct: [STAR]
+    wrong: [SID, VAC, Carte de stationnement]
+    explanation: La STAR décrit l’arrivée normalisée. La SID décrit le départ.
+    en:
+      text: Which chart links the cruise to the instrument approach?
+      correct: [STAR]
+      wrong: [SID, VAC, Parking chart]
+      explanation: The STAR describes the standard arrival. The SID describes the departure.
+  - key: ad-vraie
+    text: Comment l’orientation d’une piste est-elle donnée en AD 2.12 ?
+    correct: ['Vraie, au centième de degré']
+    wrong: ['Magnétique, à la dizaine de degrés', 'Magnétique, au centième de degré']
+    explanation: Le numéro de piste vient de l’orientation magnétique, mais AD 2.12 donne l’orientation vraie.
+    en:
+      text: How is the runway bearing given in AD 2.12?
+      correct: ['True, to one hundredth of a degree']
+      wrong: ['Magnetic, to the nearest ten degrees', 'Magnetic, to one hundredth of a degree']
+      explanation: The runway number comes from the magnetic bearing, but AD 2.12 gives the true bearing.
+  - key: ad-officielle
+    text: Quelles précautions prendre avec une carte officielle utilisée en cours ?
+    correct: [Indiquer la source et la date, Séparer clairement les annotations du cours]
+    wrong:
+      [Déplacer un tracé pour le rendre plus lisible, Effacer la date pour éviter les questions]
+    explanation: Une carte modifiée peut passer pour une information publiée.
+    en:
+      text: Which precautions apply to an official chart used in class?
+      correct: [Give its source and date, Keep teaching notes clearly separate]
+      wrong: [Move a track to make it easier to read, Remove the date to avoid questions]
+      explanation: An altered chart can pass for published information.

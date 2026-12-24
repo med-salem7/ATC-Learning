@@ -27,8 +27,9 @@ Access: P public · S session at the named stage · F fully authenticated (2FA v
 | GET, PATCH | /users/me | F | Own profile (`displayName` editable) |
 | DELETE | /users/me* | F | Delete account; requires password + TOTP |
 | POST, GET, DELETE | /users/me/avatar | F | Own picture. POST body: the image itself (JPEG, PNG or WebP, 2 MB), not multipart |
-| GET | /years | F | Years |
+| GET | /years | F | The three years. Number 0, the documentation module, is not listed |
 | GET | /years/:number/subjects | F | Subjects with topics |
+| GET | /documents | F | Document register; no address without permission |
 | GET | /subjects/:slug/lessons | F | Lessons of a subject |
 | GET | /lessons?search= | F | Title search, paginated |
 | GET | /lessons/:slug | F | Full lesson |

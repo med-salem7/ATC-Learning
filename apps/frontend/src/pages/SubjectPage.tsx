@@ -1,4 +1,4 @@
-import type { QuizzesResponse } from '@atc/shared';
+import { DOCUMENTATION_MODULE, type QuizzesResponse } from '@atc/shared';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Button } from '../components/Button';
@@ -27,9 +27,15 @@ export function SubjectPage() {
         if (!subject) return <ErrorNotice error={new ApiError('NOT_FOUND')} />;
         return (
           <>
-            <Link to={`/tableau-de-bord?annee=${year}`} className="link mb-4 inline-block">
-              {t(`years.${year as '1' | '2' | '3'}`)}
-            </Link>
+            {Number(year) === DOCUMENTATION_MODULE ? (
+              <Link to="/documentation-tunisienne" className="link mb-4 inline-block">
+                {t('documentation.title')}
+              </Link>
+            ) : (
+              <Link to={`/tableau-de-bord?annee=${year}`} className="link mb-4 inline-block">
+                {t(`years.${year as '1' | '2' | '3'}`)}
+              </Link>
+            )}
             <PageHeading title={subject.title}>
               <p>
                 {t('dashboard.lessonsOf', {

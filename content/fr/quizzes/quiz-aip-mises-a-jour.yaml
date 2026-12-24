@@ -1,0 +1,65 @@
+subject: aip-mises-a-jour
+title: Quiz — AMDT, SUP, AIC
+feedback: AFTER_SUBMIT
+draw: 5
+questions:
+  - key: maj-permanent
+    text: Une nouvelle voie de circulation ouvre définitivement. Quel document modifie l’AIP ?
+    correct: [AIP AMDT]
+    wrong: [AIP SUP, AIC, PIB]
+    explanation: Un changement permanent de l’AIP se fait par amendement.
+    en:
+      text: A new taxiway opens for good. Which document changes the AIP?
+      correct: [AIP AMDT]
+      wrong: [AIP SUP, AIC, PIB]
+      explanation: A permanent change to the AIP is made by amendment.
+  - key: maj-temporaire
+    text: Des travaux prévus dureront huit mois. Quel document convient ?
+    correct: [AIP SUP]
+    wrong: [AIP AMDT, AIC]
+    explanation: Un changement temporaire de trois mois ou plus est publié par supplément.
+    en:
+      text: Planned work will last eight months. Which document is suitable?
+      correct: [AIP SUP]
+      wrong: [AIP AMDT, AIC]
+      explanation: A temporary change of three months or longer is published as a supplement.
+  - key: maj-aic
+    text: Que peut contenir une AIC ?
+    correct: [Un conseil de sécurité, L’annonce d’une future réglementation]
+    wrong: [La fermeture d’une piste demain, La fréquence d’une tour]
+    explanation: Une AIC explique, conseille ou annonce. Elle ne remplace ni l’AIP ni un NOTAM.
+    en:
+      text: What may an AIC contain?
+      correct: [Safety advice, The announcement of a future regulation]
+      wrong: [The closure of a runway tomorrow, The frequency of a tower]
+      explanation: An AIC explains, advises or announces. It replaces neither the AIP nor a NOTAM.
+  - key: maj-graphique
+    text: Une fermeture prévue de deux jours demande un plan détaillé. Quel document convient ?
+    correct: [AIP SUP]
+    wrong: [AIC, AIP AMDT]
+    explanation: Un changement court est aussi publié par supplément s’il demande un long texte ou des graphiques.
+    en:
+      text: A planned two-day closure needs a detailed plan. Which document is suitable?
+      correct: [AIP SUP]
+      wrong: [AIC, AIP AMDT]
+      explanation: A short change is also published as a supplement when it needs long text or graphics.
+  - key: maj-integration
+    text: 'Dans quel délai l’information d’un NOTAM permanent doit-elle entrer dans l’AIP ?'
+    correct: [Trois mois]
+    wrong: [Sept jours, Un an, Deux ans]
+    explanation: L’information permanente publiée par NOTAM est intégrée dans les trois mois.
+    en:
+      text: 'Within what time must the information of a permanent NOTAM enter the AIP?'
+      correct: [Three months]
+      wrong: [Seven days, One year, Two years]
+      explanation: Permanent information published by NOTAM is incorporated within three months.
+  - key: maj-page
+    text: Comment vérifier qu’une page d’AIP est la dernière ?
+    correct: [Comparer sa date avec la liste récapitulative des pages]
+    wrong: [Regarder la couleur du papier, Vérifier qu’elle est en anglais, Compter les cartes]
+    explanation: GEN 0.4 donne la date en vigueur de chaque page.
+    en:
+      text: How do you check that an AIP page is the latest?
+      correct: [Compare its date with the checklist of pages]
+      wrong: [Look at the colour of the paper, Check that it is in English, Count the charts]
+      explanation: GEN 0.4 gives the current date of each page.

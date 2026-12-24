@@ -4,18 +4,23 @@ import { createStudent, expect, nextCode, openMenuItem, PASSWORD, test } from '.
 const LESSON = 'lecons';
 
 /** Year, subject and lesson of the real content that have both a lesson and a quiz. */
-const content = loadContent('content/fr');
+const content = loadContent('content');
+/** The totals of the dashboard leave out the documentation module (year 0). */
+const moduleTopics = content.structure.years
+  .filter((year) => year.number === 0)
+  .flatMap((year) => year.subjects.flatMap((s) => s.topics.map((topic) => topic.slug)));
+const yearLessons = content.lessons.filter((l) => !moduleTopics.includes(l.topic));
 
 test('a lesson is found, read, bookmarked and completed', async ({ page, student }) => {
   expect(student.email).toBeTruthy();
   await page.goto('/tableau-de-bord');
   await expect(page.getByText('0 leçon terminée', { exact: true })).toBeVisible();
-  await expect(page.getByText(`${content.lessons.length} leçons restantes`)).toBeVisible();
+  await expect(page.getByText(`${yearLessons.length} leçons restantes`)).toBeVisible();
 
   await openMenuItem(page, 'Leçons');
   await page.getByLabel('Chercher dans les titres').fill('zzzz');
   await expect(page.getByText('Aucune leçon ne correspond')).toBeVisible();
-  const title = content.lessons[0]?.title ?? '';
+  const title = yearLessons[0]?.title ?? '';
   await page.getByLabel('Chercher dans les titres').fill(title);
   await expect(page).toHaveURL(new RegExp(`/${LESSON}\\?recherche=`));
   await page.getByRole('link', { name: title }).click();

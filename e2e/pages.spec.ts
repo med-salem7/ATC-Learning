@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { loadContent } from '../apps/backend/src/content/load.js';
 import { expect, test } from './student.js';
 
-const { lessons, quizzes } = loadContent('content/fr');
+const { lessons, quizzes } = loadContent('content');
 
 async function expectSound(page: Page, path: string): Promise<void> {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -44,6 +44,8 @@ test('student pages are accessible and fit the screen', async ({ page, student }
     '/tableau-de-bord',
     `/matieres/1/${quiz?.subject}`,
     '/lecons',
+    '/documentation-tunisienne',
+    '/matieres/0/aip-gen',
     '/signets',
     '/quiz',
     '/compte',

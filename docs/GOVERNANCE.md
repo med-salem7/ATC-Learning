@@ -13,7 +13,7 @@ From the owner's second brief ("Independent Air Traffic Control Educational Plat
 | Stage | State |
 |---|---|
 | 1. Independent development | In progress |
-| 2. Comparison and review by qualified ATC teachers | Prepared in part: sign-off (name, date) per lesson, revisions in Git. Missing: a record of teacher feedback and of differences from the applicable courses |
+| 2. Comparison and review by qualified ATC teachers | Ready to start: sign-off per lesson, review log (`content/reviews.yaml`), revisions in Git. No review has taken place |
 | 3. Legal and institutional evaluation | Not started |
 
 ## Access model: undecided
@@ -21,6 +21,13 @@ A (public, free) or B (eligible OACA students only). The choice waits for the co
 Today anyone with a valid email address can register, and content needs a full login. Nothing checks student status. Do not open registration to the public before the choice is made.
 - Towards A: the login requirement may need to be lifted, which the first specification forbids today.
 - Towards B: an eligibility check is needed at registration, collecting as little personal data as possible.
+
+## Tunisian documentation module
+From the owner's third brief, whose section 8 (legal and institutional requirements) arrived empty: the rules above apply until it is supplied.
+- Citing the Tunisian AIP never means that OACA approved a lesson.
+- Official documents are neither copied nor redistributed. A link or a copy needs the publisher's terms (`permission` in the register).
+- Charts and NOTAM drawn by the project are marked fictional or simulated, on the picture itself for charts.
+- Tunisian information nobody read in the source is marked NON VÉRIFIÉ.
 
 ## Curriculum
 The second brief proposes 24 disciplines, as an adaptable starting point. The three-year outline of the first specification is kept, because that specification forbids reorganising it. Comparison by topic title only:

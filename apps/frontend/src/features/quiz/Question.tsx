@@ -1,25 +1,33 @@
 import type { AttemptQuestion } from '@atc/shared';
 import { useTranslation } from 'react-i18next';
+import type { ContentLanguage } from '../../services/content-language';
 
 /** One question. With a correction, the options are read-only and say which are right. */
 export function Question({
   question,
   selected,
+  language,
   onSelect,
 }: {
   question: AttemptQuestion;
+  language: ContentLanguage;
   selected: string[];
   onSelect?: (optionIds: string[]) => void;
 }) {
   const { t } = useTranslation();
   const { correction, kind } = question;
   const multiple = kind === 'MULTIPLE';
+  // A question without an English version stays in French.
+  const english = language === 'en' && question.textEn !== null;
+  const lang = english ? 'en' : 'fr';
 
   return (
     <fieldset className="space-y-3">
-      <legend className="mb-3 max-w-[72ch] text-xl font-bold">{question.text}</legend>
+      <legend className="mb-3 max-w-[72ch] text-xl font-bold" lang={lang}>
+        {english ? question.textEn : question.text}
+      </legend>
       {multiple && <p className="text-navy-700">{t('quiz.multiple')}</p>}
-      {question.options.map(({ id, text }) => {
+      {question.options.map(({ id, text, textEn }) => {
         const checked = selected.includes(id);
         const isRight = correction?.correctOptionIds.includes(id);
         const mark = correction && (isRight ? 'right' : checked ? 'wrong' : undefined);
@@ -50,7 +58,9 @@ export function Question({
               }
               className="mt-1 size-5 shrink-0 accent-aviation-600"
             />
-            <span className="flex-1">{text}</span>
+            <span className="flex-1" lang={lang}>
+              {english ? textEn : text}
+            </span>
             {mark && (
               <strong className={mark === 'right' ? 'text-emerald-800' : 'text-red-700'}>
                 {t(`quiz.mark.${mark}`)}
@@ -71,7 +81,7 @@ export function Question({
                 ? t('quiz.unanswered')
                 : t('quiz.incorrect')}
           </p>
-          <p>{correction.explanation}</p>
+          <p lang={lang}>{english ? correction.explanationEn : correction.explanation}</p>
           {question.requiresVerification && (
             <p className="text-sm">
               <strong className="me-2 bg-sign px-2 py-0.5">{t('lesson.verify')}</strong>

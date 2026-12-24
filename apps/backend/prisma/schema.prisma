@@ -270,8 +270,8 @@ model LessonSection {
 }
 
 model LearningResource {
-  id         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  lessonId   String        @map("lesson_id") @db.Uuid
+  id         String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId   String             @map("lesson_id") @db.Uuid
   position   Int
   kind       ResourceKind
   scope      ResourceScope
@@ -279,11 +279,57 @@ model LearningResource {
   /// Edition or amendment actually consulted. Null means not checked.
   edition    String?
   url        String?
-  verifiedOn DateTime?     @map("verified_on") @db.Date
-  lesson     Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  verifiedOn DateTime?          @map("verified_on") @db.Date
+  documentId String?            @map("document_id") @db.Uuid
+  lesson     Lesson             @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  document   ReferenceDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
 
   @@unique([lessonId, position])
+  @@index([documentId])
   @@map("learning_resources")
+}
+
+enum DocumentPart {
+  GEN
+  ENR
+  AD
+  AMDT
+  SUP
+  AIC
+  NOTAM
+  REGULATION
+  ICAO
+}
+
+enum DocumentPermission {
+  UNKNOWN
+  LINK
+  REDISTRIBUTE
+}
+
+/// Register of the publications behind the lessons. Holds no copy of any document.
+model ReferenceDocument {
+  id                  String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key                 String             @unique @db.VarChar(80)
+  position            Int
+  title               String
+  source              String
+  scope               ResourceScope
+  part                DocumentPart
+  publishedOn         DateTime?          @map("published_on") @db.Date
+  revision            String?
+  /// AIRAC effective date of the revision that was read.
+  effectiveOn         DateTime?          @map("effective_on") @db.Date
+  /// Updated at AIRAC dates: a verification lapses at the next one.
+  followsAirac        Boolean            @map("follows_airac")
+  verifiedOn          DateTime?          @map("verified_on") @db.Date
+  withdrawnOn         DateTime?          @map("withdrawn_on") @db.Date
+  url                 String?
+  permission          DocumentPermission
+  permissionReference String?            @map("permission_reference")
+  resources           LearningResource[]
+
+  @@map("reference_documents")
 }
 
 // ───────────── Assessment content ─────────────
