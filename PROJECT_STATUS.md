@@ -11,9 +11,10 @@
 - Backend tests 96/96 against PostgreSQL, frontend 7/7, Playwright 6/6; build, typecheck, lint pass; `npm audit`: 0.
 - Four protections were removed on purpose (2FA guard, replay, CSRF, single-use recovery code): tests failed each time.
 - The built server completed register → email over SMTP → verify → 2FA → access → logout, with DNS stubbed.
+- The breached-password check works against the live service: two breached passwords refused, one random one accepted.
 
 ## Not verified (impossible from the build environment)
-- Live breached-password service, live MX lookups, delivery through a real email provider.
+- Live MX lookups, delivery through a real email provider.
 - `infra/docker-compose.dev.yml` (no Docker daemon).
 - Tunisian national provisions, official syllabus, current Annex 11 edition.
 

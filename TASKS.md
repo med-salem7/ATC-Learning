@@ -9,7 +9,7 @@
 - [ ] Phase 5: 3D modules
 - [ ] Phase 6: testing and security audit
 - [ ] Phase 7: deployment preparation
-- [ ] Before launch: check breached-password lookup, MX lookup and real email delivery from the production network
+- [ ] Before launch: check MX lookup and real email delivery from the production network
 ## Needed from the project owner
 - [x] Git repository
 - [ ] Qualified ATC reviewer; Tunisian AIP extracts and official syllabus
