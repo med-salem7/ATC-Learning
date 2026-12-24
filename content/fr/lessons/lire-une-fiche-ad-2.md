@@ -4,6 +4,7 @@ title: 'AD 2 : lire la fiche d’un aérodrome'
 minutes: 30
 resources:
   - { document: oaci-doc-10066, detail: 'appendice 2, AD 1 et AD 2' }
+  - { document: site-sia-oaca, detail: 'page « Contacts »' }
   - { document: aip-tunisie-ad }
 ---
 
@@ -54,11 +55,25 @@ Attention : l'orientation de piste donnée en AD 2.12 est **vraie**, au centièm
 Un seuil décalé réduit la LDA sans réduire la TORA. Les valeurs sont données pour chaque sens d'utilisation.
 
 ## [EXPLANATION verify] Tunisie : ce qu'il faut encore vérifier
-Les aérodromes tunisiens seront ajoutés un par un, après lecture de leur fiche en vigueur. Aucune piste, fréquence ou coordonnée n'est donnée de mémoire.
+Le SIA cite ces aérodromes, où il a un bureau d'information aéronautique (site consulté le 24 décembre 2026) :
+
+| Aérodrome | Indicateur OACI |
+| --- | --- |
+| Djerba-Zarzis | DTTJ |
+| Gabès-Matmata | DTTG |
+| Gafsa-Ksar | DTTF |
+| Monastir Habib Bourguiba | DTMB |
+| Sfax-Thyna | DTTX |
+| Tabarka-Aïn Draham | DTKA |
+| Tozeur-Nefta | DTTZ |
+| Tunis-Carthage | DTTA |
+| Borj El Amri | DTTI |
+
+Ce n'est pas la liste complète des aérodromes : celle-ci se trouve en AD 1.3. Les fiches seront ajoutées une par une, après lecture du texte en vigueur. Aucune piste, fréquence ou coordonnée n'est donnée de mémoire.
 
 | Information | Rubrique | Statut |
 | --- | --- | --- |
-| Liste des aérodromes civils et indicateurs | AD 1.3 | NON VÉRIFIÉ |
+| Liste complète des aérodromes civils | AD 1.3 | NON VÉRIFIÉ |
 | Pistes et distances déclarées | AD 2.12, AD 2.13 | NON VÉRIFIÉ |
 | Voies de circulation et aires de trafic | AD 2.8 | NON VÉRIFIÉ |
 | Balisage lumineux | AD 2.14, AD 2.15 | NON VÉRIFIÉ |

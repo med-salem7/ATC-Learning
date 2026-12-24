@@ -36,13 +36,16 @@ describe('published content', () => {
     expect(cited.filter((r) => r.verifiedOn && !r.edition)).toEqual([]);
   });
 
-  it('never presents a Tunisian document as verified or reproducible', () => {
+  it('presents no part of the Tunisian AIP as verified, and no Tunisian document as reproducible', () => {
     const national = content.documents.filter((d) => d.scope === 'NATIONAL');
     expect(national.map((d) => d.part)).toEqual(
       expect.arrayContaining(['GEN', 'ENR', 'AD', 'AMDT', 'SUP', 'AIC', 'REGULATION']),
     );
     // Remove these lines, document by document, once someone has read the text itself.
-    expect(national.filter((d) => d.verifiedOn || d.permission !== 'UNKNOWN')).toEqual([]);
+    const aip = national.filter((d) => /^(aip|aic)-tunisie/.test(d.key));
+    expect(aip).toHaveLength(6);
+    expect(aip.filter((d) => d.verifiedOn || d.permission !== 'UNKNOWN')).toEqual([]);
+    expect(national.filter((d) => d.permission === 'REDISTRIBUTE')).toEqual([]);
     const cited = content.lessons.flatMap((l) => l.resources).filter((r) => 'citation' in r);
     expect(cited.filter((r) => r.scope === 'NATIONAL' && r.verifiedOn)).toEqual([]);
   });

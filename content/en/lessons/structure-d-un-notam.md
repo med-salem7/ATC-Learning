@@ -64,9 +64,10 @@ Dates are written with ten figures: year, month, day, hour, minutes, in **UTC**.
 - **PERM**: permanent information. It goes into the AIP within three months.
 
 ## [EXPLANATION verify] Tunisia: still to be verified
+The international NOTAM office (**NOF**) is at the head office of OACA's aeronautical information service, in Tunis (SIA website, read on 24 December 2026).
+
 | Information | Item | Status |
 | --- | --- | --- |
-| International NOTAM office | GEN 3.1 | UNVERIFIED |
 | Series in use and their content | GEN 3.1.3 | UNVERIFIED |
 | Publication in French in addition to English | GEN 3.1.3 | UNVERIFIED |
 

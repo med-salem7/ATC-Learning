@@ -33,9 +33,11 @@ Before a flight, the crew consults the information relevant to the route. The **
 Meteorology is another service: a PIB replaces neither a METAR nor a TAF.
 
 ## [EXPLANATION verify] Tunisia: still to be verified
+The SIA website, read on 24 December 2026, says that the Service d'Information Aéronautique belongs to **OACA**. Its head office is at the Centre de la Navigation Aérienne, in Tunis. It distributes the information needed for international and national air navigation. The rest has to be read in the AIP.
+
 | Information | Item | Status |
 | --- | --- | --- |
-| Name and contact details of the AIS | GEN 3.1.1 | UNVERIFIED |
+| Hours of service and area covered by the AIS | GEN 3.1.1 | UNVERIFIED |
 | NOTAM series and their content | GEN 3.1.3 | UNVERIFIED |
 | Aerodromes with pre-flight information | GEN 3.1.5 | UNVERIFIED |
 | ATS units and areas | GEN 3.3 | UNVERIFIED |

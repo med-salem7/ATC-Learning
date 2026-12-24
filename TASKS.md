@@ -11,7 +11,7 @@
 - [ ] Content: lessons for the 34 topics without one (`npm run content:check` lists them)
 - [ ] Content: expert review of every lesson and quiz; compare with Doc 4444 Amendment 14 and Annex 2 Amendment 49
 - [ ] Content: read PANS-MET (Doc 10157) for the METAR and TAF lessons, Doc 8400 for the NOTAM codes
-- [ ] Documentation module: read the current Tunisian AIP and its terms of use, then update the register and the lessons
+- [ ] Documentation module: read the current Tunisian AIP (needs an account) and its terms of use, then update the register and the lessons
 - [ ] Documentation module: review of the Arabic texts
 - [ ] Content: expert review of the 3D modules' texts and scenarios
 - [ ] Phase 6: testing and security audit
@@ -22,6 +22,7 @@
 - [ ] Qualified ATC reviewer; Tunisian AIP extracts and official syllabus
 - [ ] Complete copy of the second brief (it stops in section 2.2)
 - [ ] Section 8 of the documentation brief (legal and institutional requirements): it arrived empty
+- [ ] An OACA account for the AIP, with terms of use that allow this work, or written permission
 - [ ] Topics for flight planning and introduction to ATC: add them to the outline?
 - [ ] Access model A or B, after consulting the Tunisian authorities (before public launch)
 - [ ] Footer organisation/author name

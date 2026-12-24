@@ -7,6 +7,8 @@ resources:
   - { document: oaci-annexe-15, detail: '§ 5.2.2' }
   - { document: aip-tunisie-gen }
   - { document: reglementation-tunisie }
+  - { document: site-sia-oaca, detail: 'accès aux publications' }
+  - { document: portail-ministere-transport, detail: 'pages « Rôles et attributions », « Les entreprises sous tutelle » et « BEA »' }
 ---
 
 ## [OBJECTIVES] Objectifs
@@ -43,7 +45,15 @@ L'OACI publie des normes et des pratiques recommandées. Un État peut s'en éca
 Conséquence pour l'étudiant : une règle apprise dans une Annexe n'est applicable dans un pays qu'après lecture de GEN 1.7 et des règlements nationaux.
 
 ## [EXPLANATION verify] Tunisie : ce qu'il faut encore vérifier
-Aucune page de l'AIP Tunisie n'a été consultée pour cette leçon. Voici où chercher.
+Le portail du ministère du Transport, consulté le 24 décembre 2026, indique :
+
+- l'Office de l'Aviation Civile et des Aéroports (**OACA**) et l'Institut National de la Météorologie (**INM**) sont sous la tutelle du ministère ;
+- le décret n° 2014-409 du 16 janvier 2014 fixe les attributions du ministère ;
+- le décret n° 2014-410 du même jour crée le Bureau des Enquêtes et Accidents (**BEA**) au sein du ministère.
+
+Ces textes ont pu être modifiés depuis.
+
+L'AIP est publiée par le Service d'Information Aéronautique (**SIA**) de l'OACA. Son site demande un compte pour ouvrir l'AIP, les suppléments, les AIC et les dates AIRAC. Aucune page de l'AIP Tunisie n'a été consultée pour cette leçon. Voici où chercher.
 
 | Information | Rubrique | Statut |
 | --- | --- | --- |

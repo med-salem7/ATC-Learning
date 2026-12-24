@@ -49,11 +49,25 @@ Beware: the runway bearing given in AD 2.12 is **true**, to one hundredth of a d
 A displaced threshold reduces the LDA without reducing the TORA. Values are given for each direction of use.
 
 ## [EXPLANATION verify] Tunisia: still to be verified
-Tunisian aerodromes will be added one by one, once their current entry has been read. No runway, frequency or coordinate is given from memory.
+The SIA names these aerodromes, where it has an aeronautical information office (website read on 24 December 2026):
+
+| Aerodrome | ICAO indicator |
+| --- | --- |
+| Djerba-Zarzis | DTTJ |
+| Gabès-Matmata | DTTG |
+| Gafsa-Ksar | DTTF |
+| Monastir Habib Bourguiba | DTMB |
+| Sfax-Thyna | DTTX |
+| Tabarka-Aïn Draham | DTKA |
+| Tozeur-Nefta | DTTZ |
+| Tunis-Carthage | DTTA |
+| Borj El Amri | DTTI |
+
+This is not the complete list of aerodromes: that one is in AD 1.3. Entries will be added one by one, once the text in force has been read. No runway, frequency or coordinate is given from memory.
 
 | Information | Item | Status |
 | --- | --- | --- |
-| List of civil aerodromes and indicators | AD 1.3 | UNVERIFIED |
+| Complete list of civil aerodromes | AD 1.3 | UNVERIFIED |
 | Runways and declared distances | AD 2.12, AD 2.13 | UNVERIFIED |
 | Taxiways and aprons | AD 2.8 | UNVERIFIED |
 | Lighting | AD 2.14, AD 2.15 | UNVERIFIED |

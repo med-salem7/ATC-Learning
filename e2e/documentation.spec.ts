@@ -21,14 +21,14 @@ test('the module leads from the menu to a lesson and back', async ({ page, stude
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeFocused();
   await expect(page.locator('.strip')).toHaveCount(6);
 
-  // Nothing Tunisian is presented as checked.
+  // No part of the Tunisian AIP is presented as checked; only two public websites are.
   const national = page.locator('section', {
     has: page.getByRole('heading', { level: 3, name: 'Tunisie' }),
   });
   const rows = national.last().getByRole('listitem');
-  await expect(rows).toHaveCount(7);
+  await expect(rows).toHaveCount(9);
   await expect(national.last().getByText('Non vérifié')).toHaveCount(7);
-  await expect(national.last().getByRole('link')).toHaveCount(0);
+  await expect(national.last().getByRole('link')).toHaveCount(2);
 
   await page.getByRole('link', { name: 'AIRAC', exact: true }).click();
   await expect(page).toHaveURL('/matieres/0/aip-airac');
@@ -65,7 +65,7 @@ test('a lesson switches to English and the choice is kept', async ({ page, stude
   ).toBeVisible();
   // References show what was read, and what nobody has read.
   const references = page.locator('section', { hasText: 'Références' }).last();
-  await expect(references.getByText('Texte consulté')).toHaveCount(2);
+  await expect(references.getByText('Texte consulté')).toHaveCount(4);
   await expect(references.getByText('Non vérifié')).toHaveCount(2);
   // A lesson without an English version stays in French, without a switch.
   await page.goto('/lecons/occupation-de-la-piste');

@@ -6,6 +6,7 @@ resources:
   - { document: oaci-doc-10066, detail: '§ 5.2.5, § 6.1.4 et appendice 3' }
   - { document: oaci-annexe-15, detail: '§ 6.3.2 et définitions' }
   - { document: oaci-doc-8400 }
+  - { document: site-sia-oaca, detail: 'page « Contacts »' }
   - { document: aip-tunisie-gen }
 ---
 
@@ -71,9 +72,10 @@ Les dates s'écrivent en dix chiffres : année, mois, jour, heure, minutes, en *
 - **PERM** : information permanente. Elle passe dans l'AIP dans les trois mois.
 
 ## [EXPLANATION verify] Tunisie : ce qu'il faut encore vérifier
+Le bureau NOTAM international (**NOF**) se trouve au siège du service d'information aéronautique de l'OACA, à Tunis (site du SIA, consulté le 24 décembre 2026).
+
 | Information | Rubrique | Statut |
 | --- | --- | --- |
-| Bureau NOTAM international | GEN 3.1 | NON VÉRIFIÉ |
 | Séries utilisées et leur contenu | GEN 3.1.3 | NON VÉRIFIÉ |
 | Publication en français en plus de l'anglais | GEN 3.1.3 | NON VÉRIFIÉ |
 

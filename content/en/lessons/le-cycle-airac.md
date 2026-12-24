@@ -42,6 +42,8 @@ An amendment or supplement published under this system carries the word **AIRAC*
 When there is nothing to publish for a date, a **NIL** notification is distributed at least one cycle before.
 
 ## [EXPLANATION verify] Tunisia: still to be verified
+A real but **old** example: the SIA website announces AIRAC amendment 7/22, dated 30 May 2022 and effective on 11 August 2022. 11 August 2022 is indeed an AIRAC date, and 73 days separate the two dates.
+
 | Information | Item | Status |
 | --- | --- | --- |
 | Table of published AIRAC dates | GEN 3.1.4 | UNVERIFIED |

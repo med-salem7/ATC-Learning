@@ -5,6 +5,7 @@ minutes: 25
 resources:
   - { document: oaci-doc-10066, detail: 'appendice 2, GEN 3.1 à GEN 3.7, et § 5.5' }
   - { document: oaci-annexe-15, detail: 'chapitre 2' }
+  - { document: site-sia-oaca, detail: 'page « Contacts »' }
   - { document: aip-tunisie-gen }
 ---
 
@@ -39,9 +40,11 @@ Avant un vol, l'équipage consulte les informations utiles à sa route. Le **bul
 La météorologie est un autre service : un PIB ne remplace ni un METAR ni un TAF.
 
 ## [EXPLANATION verify] Tunisie : ce qu'il faut encore vérifier
+Le site du SIA, consulté le 24 décembre 2026, indique que le Service d'Information Aéronautique relève de l'**OACA**. Son siège se trouve au Centre de la Navigation Aérienne, à Tunis. Il diffuse l'information nécessaire à la navigation aérienne internationale et nationale. Le reste est à lire dans l'AIP.
+
 | Information | Rubrique | Statut |
 | --- | --- | --- |
-| Nom et coordonnées du service AIS | GEN 3.1.1 | NON VÉRIFIÉ |
+| Heures de service et zone couverte par l'AIS | GEN 3.1.1 | NON VÉRIFIÉ |
 | Séries de NOTAM et leur contenu | GEN 3.1.3 | NON VÉRIFIÉ |
 | Aérodromes avec information prévol | GEN 3.1.5 | NON VÉRIFIÉ |
 | Organismes ATS et zones | GEN 3.3 | NON VÉRIFIÉ |

@@ -5,6 +5,7 @@ minutes: 25
 resources:
   - { document: oaci-annexe-15, detail: '§ 5.2.3, § 5.2.4 et § 6.3.1' }
   - { document: oaci-doc-10066, detail: '§ 5.2.1.3, § 5.2.1.4, § 5.2.2 et § 6.1' }
+  - { document: site-sia-oaca, detail: 'page « Publications »' }
   - { document: aip-tunisie-amdt }
   - { document: aip-tunisie-sup }
   - { document: aic-tunisie }
@@ -48,6 +49,8 @@ Une AIC ne contient jamais une information qui doit figurer dans l'AIP ou dans u
 - Sa validité est réexaminée au moins une fois par an.
 
 ## [EXPLANATION verify] Tunisie : ce qu'il faut encore vérifier
+La page publique du SIA, consultée le 24 décembre 2026, cite trois publications de 2022 : l'AIC 4/22, l'AMDT 3/22 et l'AMDT AIRAC 7/22. Les amendements ordinaires et AIRAC y portent des numéros séparés. Rien n'indique que ce sont les derniers : la liste complète demande un compte.
+
 | Information | Rubrique | Statut |
 | --- | --- | --- |
 | Amendements reçus et en vigueur | GEN 0.2 | NON VÉRIFIÉ |

@@ -4,37 +4,37 @@
 
 - key: aip-tunisie-gen
   title: AIP Tunisie — Partie 1, Généralités (GEN)
-  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  source: Service d’Information Aéronautique (SIA) de l’OACA
   scope: NATIONAL
   part: GEN
   followsAirac: true
 - key: aip-tunisie-enr
   title: AIP Tunisie — Partie 2, En route (ENR)
-  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  source: Service d’Information Aéronautique (SIA) de l’OACA
   scope: NATIONAL
   part: ENR
   followsAirac: true
 - key: aip-tunisie-ad
   title: AIP Tunisie — Partie 3, Aérodromes (AD)
-  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  source: Service d’Information Aéronautique (SIA) de l’OACA
   scope: NATIONAL
   part: AD
   followsAirac: true
 - key: aip-tunisie-amdt
   title: AIP Tunisie — amendements (AIP AMDT)
-  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  source: Service d’Information Aéronautique (SIA) de l’OACA
   scope: NATIONAL
   part: AMDT
   followsAirac: true
 - key: aip-tunisie-sup
   title: AIP Tunisie — suppléments (AIP SUP)
-  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  source: Service d’Information Aéronautique (SIA) de l’OACA
   scope: NATIONAL
   part: SUP
   followsAirac: true
 - key: aic-tunisie
   title: Circulaires d’information aéronautique tunisiennes (AIC)
-  source: Service d’information aéronautique tunisien (éditeur à confirmer en GEN 3.1)
+  source: Service d’Information Aéronautique (SIA) de l’OACA
   scope: NATIONAL
   part: AIC
 - key: reglementation-tunisie
@@ -42,6 +42,24 @@
   source: Autorité et références à confirmer en GEN 1.1 et GEN 1.6
   scope: NATIONAL
   part: REGULATION
+- key: site-sia-oaca
+  title: Site du Service d’Information Aéronautique — publications et contacts
+  source: Service d’Information Aéronautique (SIA) de l’OACA
+  scope: NATIONAL
+  part: GEN
+  revision: Pages publiques en ligne le 24 décembre 2026
+  verifiedOn: '2026-12-24'
+  url: https://www.oaca.nat.tn/fr/web/sia/publications
+  permission: LINK
+- key: portail-ministere-transport
+  title: Portail du ministère du Transport — attributions, entreprises sous tutelle, enquêtes
+  source: Ministère du Transport (Tunisie)
+  scope: NATIONAL
+  part: REGULATION
+  revision: Pages en ligne le 24 décembre 2026
+  verifiedOn: '2026-12-24'
+  url: https://www.transport.tn/fr/role
+  permission: LINK
 - key: oaci-annexe-15
   title: Annexe 15 — Services d’information aéronautique
   source: OACI, copie publiée par l’Office fédéral suisse de l’aviation civile

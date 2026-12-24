@@ -32,7 +32,7 @@ Cite a registered document in a lesson with `- { document: key, detail: '§ 6.2'
 ## Sources
 - Give `edition` and `verifiedOn` only when that text was actually opened. A source nobody read says « non consulté ».
 - Paraphrase ICAO texts; do not copy them.
-- National rules go under `scope: NATIONAL`. No Tunisian source has been read so far.
+- National rules go under `scope: NATIONAL`. So far only public pages of the OACA AIS and of the Ministry of Transport have been read; never the AIP itself.
 
 ## Expert review
 Every lesson is a draft until a qualified person signs it by adding this to the header:

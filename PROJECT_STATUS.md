@@ -16,11 +16,13 @@
 
 ## Content
 - 24 subjects as specified, 62 topics. 28 lessons and 24 quizzes (148 questions): every subject has at least one of each.
-- Documentation module: 10 lessons and 6 quizzes (37 questions), all in both languages. 12 registered documents: 3 ICAO texts read, 9 never read.
-- **Nothing Tunisian has been read**: the module teaches how to find and check the information, and gives no Tunisian value. Official sites were blocked from the build environment.
+- Documentation module: 10 lessons and 6 quizzes (37 questions), all in both languages. 14 registered documents: 3 ICAO texts and 2 Tunisian public websites read, 9 never read.
+- **The Tunisian AIP has not been read.** OACA's AIS website asks for an account to open the AIP, supplements, AIC and AIRAC dates; none was created. The module gives no Tunisian frequency, limit, route or runway.
+  Read on 24 December 2026: public pages of the OACA AIS (publisher, NOTAM office, nine aerodromes with an AIS office, three 2022 publications) and of the Ministry of Transport.
+- `www.aviation.tn` and `www.ais.oaca.nat.tn` did not answer. `www.oaca.nat.tn` sends an incomplete certificate chain; it was read with the missing Sectigo certificate, verified against a trusted root.
 - Arabic terms and explanations were not reviewed by an Arabic-speaking specialist. NOTAM Q codes were not checked in Doc 8400.
 - 34 topics have no lesson yet. 20 topics are proposals, because the specification names none for their subjects.
-- **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not consulted.
+- **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not read.
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
 
 ## Verified with the documentation module

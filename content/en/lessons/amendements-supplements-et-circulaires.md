@@ -40,6 +40,8 @@ An AIC never contains information that belongs in the AIP or in a NOTAM.
 - Its validity is reviewed at least once a year.
 
 ## [EXPLANATION verify] Tunisia: still to be verified
+The public SIA page, read on 24 December 2026, mentions three publications from 2022: AIC 4/22, AMDT 3/22 and AIRAC AMDT 7/22. Ordinary and AIRAC amendments carry separate numbers there. Nothing says that these are the latest: the full list requires an account.
+
 | Information | Item | Status |
 | --- | --- | --- |
 | Amendments received and in force | GEN 0.2 | UNVERIFIED |

@@ -5,6 +5,7 @@ minutes: 25
 resources:
   - { document: oaci-annexe-15, detail: '§ 6.2 et § 6.3' }
   - { document: oaci-doc-10066, detail: '§ 5.2.1.3 et § 6.1.4.7' }
+  - { document: site-sia-oaca, detail: 'annonce de l’AMDT AIRAC 7/22' }
   - { document: aip-tunisie-gen }
 ---
 
@@ -48,6 +49,8 @@ Un amendement ou un supplément publié selon ce système porte la mention **AIR
 S'il n'y a rien à publier pour une date, une notification **NIL** est diffusée au plus tard un cycle avant.
 
 ## [EXPLANATION verify] Tunisie : ce qu'il faut encore vérifier
+Exemple réel, mais **ancien** : le site du SIA annonce l'amendement AIRAC 7/22, daté du 30 mai 2022 et en vigueur le 11 août 2022. Le 11 août 2022 est bien une date AIRAC, et 73 jours séparent les deux dates.
+
 | Information | Rubrique | Statut |
 | --- | --- | --- |
 | Tableau des dates AIRAC publiées | GEN 3.1.4 | NON VÉRIFIÉ |

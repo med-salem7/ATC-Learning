@@ -36,7 +36,15 @@ ICAO publishes standards and recommended practices. A State may depart from them
 What this means for a student: a rule learned from an Annex applies in a country only once GEN 1.7 and the national regulations have been read.
 
 ## [EXPLANATION verify] Tunisia: still to be verified
-No page of the Tunisian AIP was consulted for this lesson. This is where to look.
+The website of the Ministry of Transport, read on 24 December 2026, states that:
+
+- the Office de l'Aviation Civile et des Aéroports (**OACA**) and the Institut National de la Météorologie (**INM**) are under the authority of the ministry;
+- decree No. 2014-409 of 16 January 2014 sets the ministry's responsibilities;
+- decree No. 2014-410 of the same day creates the accident investigation bureau, the Bureau des Enquêtes et Accidents (**BEA**), within the ministry.
+
+These texts may have been amended since.
+
+The AIP is published by OACA's aeronautical information service, the Service d'Information Aéronautique (**SIA**). Its website requires an account to open the AIP, supplements, AIC and AIRAC dates. No page of the Tunisian AIP was consulted for this lesson. This is where to look.
 
 | Information | Item | Status |
 | --- | --- | --- |
