@@ -1,5 +1,5 @@
 # Project status
-- Phase: 7 done; all planned phases are done. Report: docs/FINAL_REPORT.md. Next: owner decisions, expert review, missing lessons.
+- Phase: 7 done; all planned phases are done. Report: docs/FINAL_REPORT.md. Next: Blender videos (in progress), owner decisions, expert review.
 - Repository: med-salem7/ATC-Learning (private), default branch `main`.
 
 ## Implemented
@@ -17,15 +17,20 @@
 - Phase 7: production stack (`infra/production`), encrypted backup, restore, outside check, docs/DEPLOYMENT.md, final report.
 
 ## Content
-- 24 subjects as specified, 62 topics. 28 lessons and 24 quizzes (148 questions): every subject has at least one of each.
+- 24 subjects as specified, 62 topics. 62 lessons, one or more per topic, and 24 quizzes (148 questions): every subject has at least one. The 34 lessons added after Phase 7 are in French only and have no questions of their own yet.
 - Documentation module: 10 lessons and 6 quizzes (37 questions), all in both languages. 14 registered documents: 3 ICAO texts and 2 Tunisian public websites read, 9 never read.
 - **The Tunisian AIP has not been read.** OACA's AIS website asks for an account to open the AIP, supplements, AIC and AIRAC dates; none was created. The module gives no Tunisian frequency, limit, route or runway.
   Read on 24 December 2026: public pages of the OACA AIS (publisher, NOTAM office, nine aerodromes with an AIS office, three 2022 publications) and of the Ministry of Transport.
 - `www.aviation.tn` and `www.ais.oaca.nat.tn` did not answer. `www.oaca.nat.tn` sends an incomplete certificate chain; it was read with the missing Sectigo certificate, verified against a trusted root.
 - Arabic terms and explanations were not reviewed by an Arabic-speaking specialist. NOTAM Q codes were not checked in Doc 8400.
-- 34 topics have no lesson yet. 20 topics are proposals, because the specification names none for their subjects.
+- 20 topics are proposals, because the specification names none for their subjects.
 - **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not read.
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
+
+## Verified after Phase 7
+- Backend tests 202/202, frontend 50/50; build, typecheck, lint and content check pass. The browser tests have not been run again with the new lessons.
+- The worked examples of the new lessons were recalculated by script.
+- The video player is in the code, but no lesson shows it: the clips are being rendered.
 
 ## Verified in Phase 7
 - The production stack ran with Docker on `localhost`: installation from nothing, student journey, backup, restore, redeployment, restart after a crash. Details and limits: docs/FINAL_REPORT.md.

@@ -13,6 +13,7 @@ Workflow: edit → `npm run content:check` → commit → `npm run db:seed` on t
 ## Lessons
 YAML header (topic, title, minutes, resources), then sections headed `## [KIND] Title`. Add `verify` after the kind (`## [EXPLANATION verify] …`) when a figure or rule still has to be confirmed.
 Add `3d=key` to show an interactive module under the section. **Its texts are in the interface file `fr.json`, under `viz`: the expert must review them with the lesson.**
+`3d=video-…` shows a clip made in Blender (`circuit`, `holding`, `vertical`, `wake`, `approach`): same rule, texts under `viz.video`. How to make them: [media/blender](../media/blender/README.md).
 `tool=key` shows a documentation tool (`notam`, `airac`, `chart-en-route`, `chart-aerodrome`). Their texts, in both languages, are in `apps/frontend/src/features/documentation`: review them too.
 Required kinds: OBJECTIVES, INTRODUCTION, EXPLANATION, TERMINOLOGY, EXAMPLE, SUMMARY, REVISION_QUESTIONS, and at least one resource. Raw HTML, images and non-https links are refused.
 

@@ -51,3 +51,6 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 48. Backups are encrypted with a public key; the private key stays off the server, so a stolen server does not give away past backups. The application's own keys are saved separately.
 49. A restore loads into a new database, then swaps names. A bad backup never destroys the running one.
 50. The production site listens on IPv4 only: Docker hides the address of IPv6 visitors on such a network, which would merge them in the rate limits.
+51. Videos are modelled and rendered with Blender from scripts kept in the repository (`media/blender`): no outside model, and a mistake found by a reviewer is corrected in the script. They add to the interactive 3D modules and replace none.
+52. A video never starts alone and downloads nothing but its poster first. It has no sound, so its written steps carry all the information; they also work as buttons.
+53. Videos, like the 3D code, are ordinary files of the web application: they carry no lesson text and open without an account by whoever knows the address. Lessons stay behind the full login.

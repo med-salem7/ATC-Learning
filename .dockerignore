@@ -10,3 +10,4 @@ playwright-report
 **/test
 apps/backend/src/generated
 backups
+media

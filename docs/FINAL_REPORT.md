@@ -7,7 +7,7 @@ Phases 0 to 7 are done. The software can be installed for a trial. **It is not r
 |---|---|
 | Frontend, backend, shared code | `apps/frontend`, `apps/backend`, `packages/shared` |
 | Database schema and migrations | `apps/backend/prisma`, [DATABASE.md](DATABASE.md) |
-| Academic structure, lessons, quizzes | `content/`: 24 subjects and the documentation module, 38 lessons, 30 quizzes, 185 questions |
+| Academic structure, lessons, quizzes | `content/`: 24 subjects and the documentation module, 72 lessons, 30 quizzes, 185 questions |
 | Authentication and security | [SECURITY.md](SECURITY.md) |
 | Learning, quizzes, progress, 3D modules | In the application; [ARCHITECTURE.md](ARCHITECTURE.md), [API.md](API.md) |
 | Automated tests | `apps/*/test`, `e2e/` |
@@ -50,7 +50,7 @@ The production setup was built and started with Docker in the development enviro
 - Independent security review.
 
 ## Remaining risks
-1. **Content accuracy.** Everything is a draft. 34 topics have no lesson. The Tunisian AIP was not read; no Tunisian frequency, airspace limit, route or runway is given.
+1. **Content accuracy.** Everything is a draft. The Tunisian AIP was not read; no Tunisian frequency, airspace limit, route or runway is given.
 2. **Legal and institutional.** Access model and data protection are undecided, and two briefs from the owner arrived incomplete. The platform has no affiliation with OACA or the École and claims none.
 3. **One server.** A failure stops the site until it is repaired or restored; changes since the last backup are lost.
 4. **Keys.** Losing `TOTP_ENCRYPTION_KEYS` locks every student out.

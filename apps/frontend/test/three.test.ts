@@ -16,6 +16,8 @@ import { forcesIn } from '../src/three/forces/model';
 import { flightPose, PATH, phaseAt, PHASES, STARTS } from '../src/three/phases/model';
 import { createClock } from '../src/three/playback';
 import { buildScenario, closestApproach, gapAt } from '../src/three/radar/model';
+import { stepAt as videoStepAt, type VideoName, VIDEOS } from '../src/three/video/model';
+import fr from '../src/i18n/locales/fr.json';
 
 const lesson = (slug: string) =>
   readFileSync(new URL(`../../../content/fr/lessons/${slug}.md`, `file://${__filename}`), 'utf8');
@@ -153,4 +155,18 @@ it('a clock stays within its duration and tells its listeners', () => {
   stop();
   clock.set(1);
   expect(listener).toHaveBeenCalledOnce();
+});
+
+describe('videos', () => {
+  it('has one text per step, and finds the step under way', () => {
+    for (const [name, { steps }] of Object.entries(VIDEOS)) {
+      expect(fr.viz.video[name as VideoName].steps).toHaveLength(steps.length);
+      expect(steps.toSorted((a, b) => a - b)).toEqual(steps);
+      expect(videoStepAt(steps, 0)).toBe(0);
+      steps.forEach((start, index) => {
+        expect(videoStepAt(steps, start)).toBe(index);
+        if (index > 0) expect(videoStepAt(steps, start - 0.2)).toBe(index - 1);
+      });
+    }
+  });
 });

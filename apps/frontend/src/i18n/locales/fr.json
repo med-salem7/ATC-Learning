@@ -475,6 +475,62 @@
         "approach": "L’avion s’aligne sur la piste, règle sa vitesse et sa configuration, et descend vers le seuil. Une remise des gaz reste possible.",
         "landing": "L’avion touche la piste, ralentit, puis la dégage."
       }
+    },
+    "video": {
+      "steps": "Étapes (choisissez-en une pour y aller)",
+      "failed": "La vidéo n’a pas pu être chargée. Les étapes ci-dessous disent ce qu’elle montre.",
+      "notice": "Animation pédagogique sans son. Aérodrome et avions fictifs, distances et tailles non respectées.",
+      "circuit": {
+        "label": "Vidéo : un avion léger effectue un circuit d’aérodrome à gauche, piste 09",
+        "steps": [
+          "Décollage face à l’est, piste 09, puis montée dans l’axe.",
+          "Vent traversier : premier virage à gauche.",
+          "Vent arrière : parallèle à la piste, en sens inverse de l’atterrissage.",
+          "Le vent arrière se prolonge au-delà du seuil.",
+          "Étape de base : virage à gauche, en descente.",
+          "Finale dans l’axe de la piste, puis atterrissage."
+        ],
+        "notice": "Le sens et la hauteur du circuit sont propres à chaque aérodrome."
+      },
+      "holding": {
+        "label": "Vidéo : un avion attend au point d’attente pendant un atterrissage, puis s’aligne",
+        "steps": [
+          "L’avion bleu roule sur la voie A vers la piste 09.",
+          "Il s’arrête avant la barre d’arrêt rouge et les marques du point d’attente.",
+          "L’avion rouge atterrit et occupe la piste. L’avion bleu attend.",
+          "La piste est dégagée. La barre s’éteint : l’avion bleu, autorisé, s’aligne."
+        ],
+        "notice": "L’extinction de la barre accompagne l’autorisation ; elle ne la remplace pas."
+      },
+      "vertical": {
+        "label": "Vidéo : deux avions se croisent avec 1 000 pieds de séparation verticale",
+        "steps": [
+          "Les deux routes se croisent. L’avion rouge descend du FL 110 vers le FL 100.",
+          "L’avion rouge est stable au FL 100 : 1 000 ft séparent les deux avions.",
+          "Croisement : les positions se superposent, mais pas les niveaux.",
+          "Les avions s’éloignent."
+        ],
+        "notice": "Pendant la descente, une autre séparation doit être assurée jusqu’à ce que les 1 000 ft soient acquis."
+      },
+      "wake": {
+        "label": "Vidéo : deux tourbillons de sillage derrière un avion lourd",
+        "steps": [
+          "Un tourbillon naît à chaque extrémité d’aile de l’avion lourd.",
+          "Vus de l’arrière, ils tournent en sens opposés : l’air monte à l’extérieur et descend entre eux.",
+          "Ils s’enfoncent derrière l’avion. Un avion léger qui suit reste au-dessus de cette trajectoire."
+        ],
+        "notice": "Les tourbillons sont dessinés pour être visibles : en réalité, ils ne le sont presque jamais. La distance entre les avions est très réduite et ne montre pas un espacement réglementaire."
+      },
+      "approach": {
+        "label": "Vidéo : approche au crépuscule, vue par le pilote, avec les feux et le PAPI",
+        "steps": [
+          "PAPI : trois unités blanches et une rouge. L’avion est un peu au-dessus de la pente.",
+          "L’avion rejoint la pente : une unité de plus passe au rouge.",
+          "PAPI : deux blanches et deux rouges. L’avion est sur la pente.",
+          "Les feux blancs donnent l’axe, la barre transversale l’horizon ; le seuil est vert."
+        ],
+        "notice": "La pente et la taille des feux sont exagérées."
+      }
     }
   }
 }

@@ -33,4 +33,4 @@ From the owner's third brief, whose section 8 (legal and institutional requireme
 The second brief proposes 24 disciplines, as an adaptable starting point. The three-year outline of the first specification is kept, because that specification forbids reorganising it. Comparison by topic title only:
 - No topic of their own: introduction to ATC as a whole, flight planning.
 - Partly covered: aircraft general knowledge (aircraft types, performance), meteorology (no topic on the atmosphere itself).
-- The other disciplines have at least one topic, though 34 topics still have no lesson.
+- The other disciplines have at least one topic, and every topic now has a draft lesson.
