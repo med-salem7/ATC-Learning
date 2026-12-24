@@ -1,13 +1,14 @@
 import { healthResponseSchema } from '@atc/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ApiError, apiGet } from '../../services/api-client';
+import { Button } from '../../components/Button';
+import { api, ApiError } from '../../services/api-client';
 
 export function ServiceStatus() {
   const { t } = useTranslation();
   const { isPending, isFetching, error, refetch } = useQuery({
     queryKey: ['health', 'ready'],
-    queryFn: ({ signal }) => apiGet('/health/ready', healthResponseSchema, signal),
+    queryFn: ({ signal }) => api('/health/ready', healthResponseSchema, { signal }),
   });
 
   const code = error instanceof ApiError ? error.code : 'INTERNAL_ERROR';
@@ -23,14 +24,9 @@ export function ServiceStatus() {
       <span aria-hidden="true" className={`size-2.5 rounded-full ${dot}`} />
       <p role="status">{message}</p>
       {error && (
-        <button
-          type="button"
-          disabled={isFetching}
-          onClick={() => void refetch()}
-          className="rounded bg-aviation-600 px-3 py-1 text-white hover:bg-aviation-700 disabled:opacity-60"
-        >
+        <Button variant="secondary" disabled={isFetching} onClick={() => void refetch()}>
           {t('status.retry')}
-        </button>
+        </Button>
       )}
     </section>
   );

@@ -1,5 +1,5 @@
 import { errorResponseSchema, type ErrorCode } from '@atc/shared';
-import type { z } from 'zod';
+import { z } from 'zod';
 
 export type ApiErrorCode = ErrorCode | 'NETWORK_ERROR' | 'INVALID_RESPONSE';
 
@@ -14,17 +14,43 @@ export class ApiError extends Error {
   }
 }
 
+export const errorCodeOf = (error: unknown): ApiErrorCode =>
+  error instanceof ApiError ? error.code : 'INTERNAL_ERROR';
+
+/** For answers without a body (202, 204). */
+export const noContent = z.undefined();
+
+let csrfToken: string | null = null;
+/** Kept in memory only; the session feature updates it. */
+export const setCsrfToken = (token: string | null) => {
+  csrfToken = token;
+};
+
+interface RequestOptions {
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  /** Sent as JSON, or unchanged when it is a file. */
+  body?: unknown;
+  signal?: AbortSignal;
+}
+
 /** Single entry point to the API: every failure surfaces as an ApiError. */
-export async function apiGet<T extends z.ZodType>(
+export async function api<T extends z.ZodType>(
   path: string,
   schema: T,
-  signal?: AbortSignal,
+  { method = 'GET', body, signal }: RequestOptions = {},
 ): Promise<z.output<T>> {
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (method !== 'GET' && csrfToken) headers['X-CSRF-Token'] = csrfToken;
+  const isFile = body instanceof Blob;
+  if (body !== undefined && !isFile) headers['Content-Type'] = 'application/json';
+
   let response: Response;
   try {
     response = await fetch(`/api/v1${path}`, {
+      method,
       credentials: 'same-origin',
-      headers: { Accept: 'application/json' },
+      headers,
+      ...(body !== undefined && { body: isFile ? body : JSON.stringify(body) }),
       ...(signal && { signal }),
     });
   } catch (error) {
@@ -32,9 +58,9 @@ export async function apiGet<T extends z.ZodType>(
     throw new ApiError('NETWORK_ERROR');
   }
 
-  const body: unknown = await response.json().catch(() => undefined);
+  const answer: unknown = await response.json().catch(() => undefined);
   if (!response.ok) {
-    const parsed = errorResponseSchema.safeParse(body);
+    const parsed = errorResponseSchema.safeParse(answer);
     if (parsed.success) {
       throw new ApiError(parsed.data.error.code, response.status, parsed.data.error.fields);
     }
@@ -44,7 +70,7 @@ export async function apiGet<T extends z.ZodType>(
       response.status,
     );
   }
-  const parsed = schema.safeParse(body);
+  const parsed = schema.safeParse(answer);
   if (!parsed.success) throw new ApiError('INVALID_RESPONSE', response.status);
   return parsed.data;
 }

@@ -19,7 +19,12 @@ const notFound = () => new AppError(404, 'NOT_FOUND', 'Resource not found.');
 const conflict = (message: string) => new AppError(409, 'CONFLICT', message);
 
 const summaryInclude = {
-  quiz: { include: { translations: { where: { locale } } } },
+  quiz: {
+    include: {
+      translations: { where: { locale } },
+      subject: { select: { slug: true, year: { select: { number: true } } } },
+    },
+  },
 } satisfies Prisma.QuizAttemptInclude;
 
 const attemptInclude = {
@@ -55,6 +60,8 @@ export const toAttemptSummary = (
   id: attempt.id,
   quizSlug: attempt.quiz.slug,
   quizTitle: titleOf(attempt.quiz),
+  subjectSlug: attempt.quiz.subject.slug,
+  yearNumber: attempt.quiz.subject.year.number,
   status: attempt.status,
   feedbackMode: attempt.feedbackMode,
   score: attempt.score,

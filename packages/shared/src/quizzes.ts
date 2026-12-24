@@ -49,6 +49,8 @@ export const attemptSummarySchema = z.object({
   id: z.uuid(),
   quizSlug: z.string(),
   quizTitle: z.string(),
+  subjectSlug: z.string(),
+  yearNumber: z.number().int(),
   status: z.enum(['IN_PROGRESS', 'SUBMITTED']),
   feedbackMode: feedbackModeSchema,
   score: z.number().int().nullable(),

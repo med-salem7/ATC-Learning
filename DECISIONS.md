@@ -28,3 +28,8 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 25. One open attempt per quiz, enforced by a partial unique index. Starting again returns it, so questions cannot be redrawn by reloading.
 26. Topics invented by the authors (10 subjects have none in the specification) are marked `PROPOSED` in the database and the API.
 27. ICAO texts were read from the copies published by the Swiss civil aviation office. They are paraphrased and cited by paragraph, never stored in the repository.
+28. Typeface B612, drawn for cockpit displays, served from our own origin. Lessons and subjects look like flight progress strips; yellow is reserved for "you are here" and "to be checked".
+29. Routes are in French and hold the state worth sharing (year, search text). Emails depend on `/verification-email` and `/reinitialisation`.
+30. A refused CSRF token means another tab changed the session, maybe to another student: the page reloads its data and asks to retry, and never repeats the request by itself.
+31. Recovery codes stay in one component's memory. The full session is adopted only after the student confirms having saved them.
+32. Browser tests use a third database (`_e2e_test`) and a test-only port for the inbox. Neither exists in the production code.

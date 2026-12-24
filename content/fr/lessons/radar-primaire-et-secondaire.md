@@ -37,7 +37,7 @@ distance = c × t / 2
 Un NM aller-retour prend environ 12,4 microsecondes. Un écho reçu après 1 240 µs vient donc d'environ 100 NM.
 
 ## [EXPLANATION] Trois sources de surveillance
-| | Radar primaire (PSR) | Radar secondaire (SSR) | ADS-B |
+| Critère | Radar primaire (PSR) | Radar secondaire (SSR) | ADS-B |
 | --- | --- | --- | --- |
 | Principe | Écho sur l'aéronef | Interrogation du transpondeur | Position émise par l'aéronef |
 | Équipement de bord | Aucun | Transpondeur | Émetteur et source de position |

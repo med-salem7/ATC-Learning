@@ -32,14 +32,21 @@ Le numéro est le nombre entier le plus proche du dixième de l'azimut magnétiq
 Le champ magnétique évolue : une piste peut changer de numéro sans avoir bougé.
 
 ## [EXPLANATION verify] Le code de référence
-| Chiffre | Distance de référence de l'avion | | Lettre | Envergure |
-| --- | --- | --- | --- | --- |
-| 1 | moins de 800 m | | A | moins de 15 m |
-| 2 | 800 m à moins de 1 200 m | | B | 15 à moins de 24 m |
-| 3 | 1 200 m à moins de 1 800 m | | C | 24 à moins de 36 m |
-| 4 | 1 800 m et plus | | D | 36 à moins de 52 m |
-| | | | E | 52 à moins de 65 m |
-| | | | F | 65 à moins de 80 m |
+| Chiffre | Distance de référence de l'avion |
+| --- | --- |
+| 1 | moins de 800 m |
+| 2 | 800 m à moins de 1 200 m |
+| 3 | 1 200 m à moins de 1 800 m |
+| 4 | 1 800 m et plus |
+
+| Lettre | Envergure |
+| --- | --- |
+| A | moins de 15 m |
+| B | 15 à moins de 24 m |
+| C | 24 à moins de 36 m |
+| D | 36 à moins de 52 m |
+| E | 52 à moins de 65 m |
+| F | 65 à moins de 80 m |
 
 ## [EXPLANATION verify] Les couleurs
 | Feu | Couleur |

@@ -1,9 +1,7 @@
 {
-  "app": { "name": "ATC-Learning", "skipToContent": "Aller au contenu" },
-  "home": {
-    "title": "Révision en contrôle de la circulation aérienne",
-    "intro": "Plateforme indépendante et gratuite destinée aux étudiants de la Licence Nationale en Circulation Aérienne.",
-    "construction": "La plateforme est en cours de construction. Les comptes et les cours ne sont pas encore disponibles."
+  "app": {
+    "name": "ATC-Learning",
+    "skipToContent": "Aller au contenu"
   },
   "status": {
     "label": "État du service",
@@ -12,9 +10,13 @@
     "retry": "Réessayer"
   },
   "footer": {
-    "disclaimer": "Plateforme de révision pédagogique indépendante. Elle n’est ni affiliée officiellement à l’OACA ou à l’École de l’Aviation de Borj El Amri, ni approuvée ou exploitée par ces organismes."
+    "disclaimer": "Plateforme de révision pédagogique indépendante. Elle n’est ni affiliée officiellement à l’OACA ou à l’École de l’Aviation de Borj El Amri, ni approuvée ou exploitée par ces organismes.",
+    "usage": "Pour la révision uniquement. Ne jamais utiliser pour le contrôle réel de la circulation aérienne."
   },
-  "notFound": { "title": "Page introuvable", "back": "Retour à l’accueil" },
+  "notFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l’accueil"
+  },
   "errors": {
     "NETWORK_ERROR": "Impossible de joindre le service. Vérifiez votre connexion.",
     "INVALID_RESPONSE": "Le service a renvoyé une réponse inattendue.",
@@ -25,7 +27,7 @@
     "UNAUTHENTICATED": "Vous devez vous connecter.",
     "TWO_FACTOR_REQUIRED": "Terminez la vérification en deux étapes pour continuer.",
     "FORBIDDEN": "Cette action n’est pas possible à cette étape.",
-    "CSRF_REJECTED": "Votre session a changé. Rechargez la page et réessayez.",
+    "CSRF_REJECTED": "Votre session a changé. Vérifiez la page, puis réessayez.",
     "INVALID_CREDENTIALS": "Adresse e-mail ou mot de passe incorrect.",
     "EMAIL_NOT_VERIFIED": "Confirmez votre adresse e-mail avant de vous connecter.",
     "TOTP_INVALID": "Code incorrect, expiré ou déjà utilisé.",
@@ -36,5 +38,269 @@
     "INTERNAL_ERROR": "Une erreur inattendue s’est produite.",
     "unexpectedTitle": "Un problème est survenu",
     "reload": "Recharger la page"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "sending": "Envoi…",
+    "more": "Afficher la suite"
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "account": "Accès au compte",
+    "menu": "Menu",
+    "close": "Fermer",
+    "logout": "Se déconnecter",
+    "cancelLogin": "Annuler la connexion"
+  },
+  "years": {
+    "1": "Première année",
+    "2": "Deuxième année",
+    "3": "Troisième année"
+  },
+  "home": {
+    "title": "Révisez vos trois années de contrôle aérien",
+    "intro": "Des leçons et des quiz gratuits, sans publicité, pour les étudiants de la Licence Nationale en Circulation Aérienne.",
+    "open": "Ouvrir mon tableau de bord",
+    "programme": "Le programme",
+    "year": {
+      "1": "Mathématiques, physique, informatique, télécommunications, réglementation, mécanique du vol et anglais.",
+      "2": "Espaces aériens, contrôle d’aérodrome, navigation, radar, météorologie, information aéronautique et phraséologie.",
+      "3": "Contrôle d’approche et régional, gestion de la sécurité, sûreté, enquêtes et facteurs humains."
+    },
+    "draft": "Les leçons sont des brouillons : aucun spécialiste qualifié ne les a encore relues. Les règles tunisiennes restent à vérifier.",
+    "chartAlt": "Plan simplifié d’un aérodrome fictif : une piste 09/27, une voie de circulation parallèle, trois points d’attente A, B et C, une aire de trafic et une tour de contrôle.",
+    "chartCaption": "Aérodrome fictif, schéma simplifié.",
+    "apron": "Aire de trafic"
+  },
+  "auth": {
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "passwordRules": "Au moins 12 caractères, avec une majuscule, une minuscule, un chiffre et un caractère spécial. Les mots de passe courants ou déjà divulgués sont refusés.",
+    "code": "Code à six chiffres",
+    "codeHint": "Affiché par votre application d’authentification. Chaque code ne sert qu’une fois."
+  },
+  "fieldErrors": {
+    "email": "Saisissez une adresse e-mail valide, capable de recevoir des messages.",
+    "password": "Mot de passe absent, trop simple ou trop courant.",
+    "newPassword": "Ce mot de passe ne respecte pas les règles, ou il est trop courant.",
+    "code": "Saisissez les six chiffres du code.",
+    "recoveryCode": "Saisissez un code de secours complet.",
+    "displayName": "Utilisez au plus 80 caractères, sans les signes < et >."
+  },
+  "register": {
+    "title": "Créer un compte",
+    "intro": "Un compte est nécessaire pour enregistrer votre progression. Il vous faudra aussi une application d’authentification, comme Google Authenticator ou Authy. La photo de profil est facultative : vous pourrez l’ajouter depuis la page Compte.",
+    "submit": "Créer mon compte",
+    "haveAccount": "Déjà inscrit ?",
+    "sentTitle": "Consultez votre messagerie",
+    "sent": "Si l’adresse {{email}} peut être utilisée, un message vient d’y être envoyé. Ouvrez le lien qu’il contient dans les 24 heures.",
+    "notReceived": "Rien reçu ? Regardez dans les courriers indésirables."
+  },
+  "login": {
+    "title": "Connexion",
+    "submit": "Se connecter",
+    "noAccount": "Pas encore de compte ?"
+  },
+  "verifyEmail": {
+    "title": "Confirmer votre adresse",
+    "intro": "Saisissez le mot de passe choisi lors de l’inscription.",
+    "submit": "Confirmer mon adresse",
+    "doneTitle": "Adresse confirmée",
+    "done": "Connectez-vous pour configurer la vérification en deux étapes.",
+    "resend": "Recevoir un nouveau lien",
+    "resendIntro": "Indiquez l’adresse utilisée lors de l’inscription.",
+    "resent": "Si un compte attend une confirmation à cette adresse, un nouveau lien vient d’être envoyé."
+  },
+  "forgot": {
+    "title": "Mot de passe oublié",
+    "intro": "Vous recevrez un lien valable une heure.",
+    "submit": "Recevoir un lien",
+    "sent": "Si un compte existe à cette adresse, un lien vient d’être envoyé."
+  },
+  "reset": {
+    "title": "Choisir un nouveau mot de passe",
+    "submit": "Enregistrer le mot de passe",
+    "doneTitle": "Mot de passe enregistré",
+    "done": "Toutes vos sessions ont été fermées. Votre vérification en deux étapes n’a pas changé."
+  },
+  "setup": {
+    "title": "Activer la vérification en deux étapes",
+    "intro": "Elle est obligatoire. À chaque connexion, votre téléphone fournira un code.",
+    "scan": "Scannez ce code avec votre application d’authentification.",
+    "qrAlt": "Code QR à scanner. La clé à saisir se trouve juste en dessous.",
+    "manual": "Impossible de scanner ? Saisir la clé",
+    "enter": "Saisissez le code affiché par l’application.",
+    "submit": "Activer"
+  },
+  "twoFactor": {
+    "title": "Vérification en deux étapes",
+    "intro": "Ouvrez votre application d’authentification.",
+    "recoveryIntro": "Saisissez l’un de vos codes de secours. Il ne pourra plus servir ensuite.",
+    "recoveryCode": "Code de secours",
+    "useRecovery": "Utiliser un code de secours",
+    "useApp": "Utiliser l’application d’authentification"
+  },
+  "recovery": {
+    "title": "Codes de secours",
+    "once": "Conservez ces codes maintenant : ils ne seront plus affichés. Chacun permet une connexion si vous perdez votre téléphone.",
+    "listLabel": "Vos codes de secours",
+    "download": "Télécharger",
+    "copy": "Copier",
+    "copied": "Codes copiés",
+    "fileName": "atc-learning-codes-de-secours.txt",
+    "confirm": "J’ai conservé mes codes en lieu sûr.",
+    "usedTitle": "Code de secours accepté",
+    "remaining_one": "Il vous reste un seul code de secours.",
+    "remaining_other": "Il vous reste {{count}} codes de secours.",
+    "renewAdvice": "Vous pouvez en créer de nouveaux depuis la page Compte."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "overall": "Progression générale",
+    "completed_one": "{{count}} leçon terminée",
+    "completed_other": "{{count}} leçons terminées",
+    "pending_one": "{{count}} leçon restante",
+    "pending_other": "{{count}} leçons restantes",
+    "noQuiz": "Aucun quiz terminé pour l’instant.",
+    "quizAverage_one": "{{percent}} % de réussite sur un quiz terminé",
+    "quizAverage_other": "{{percent}} % de réussite en moyenne sur {{count}} quiz terminés",
+    "continueWith": "Reprendre votre lecture",
+    "continue": "Reprendre la leçon",
+    "chooseSubject": "Choisissez une matière ci-dessous pour commencer une leçon.",
+    "subjects": "Matières",
+    "years": "Année d’études",
+    "lessonsOf": "{{done}} / {{total}} leçons terminées",
+    "recentLessons": "Leçons consultées récemment",
+    "recentQuizzes": "Derniers quiz",
+    "noQuizHint": "Vos résultats apparaîtront ici. Les quiz se trouvent dans la page de chaque matière.",
+    "activity": "Activité des 30 derniers jours",
+    "noActivity": "Aucune activité pour l’instant. Terminez une leçon ou un quiz pour la voir ici.",
+    "activityHint": "Leçons et quiz terminés par jour. Maximum : {{count}}.",
+    "activityTable": "Voir les chiffres",
+    "lessonCount_one": "{{count}} leçon",
+    "lessonCount_other": "{{count}} leçons",
+    "quizCount": "{{count}} quiz"
+  },
+  "subject": {
+    "topicCount_one": "{{count}} sujet",
+    "topicCount_other": "{{count}} sujets",
+    "proposed": "Sujet proposé par ATC-Learning, à comparer avec le programme officiel.",
+    "noLesson": "Leçon en préparation.",
+    "quizzes": "Quiz de la matière"
+  },
+  "lessons": {
+    "title": "Leçons",
+    "search": "Chercher dans les titres",
+    "none": "Aucune leçon ne correspond. Essayez un autre mot.",
+    "count_one": "{{count}} leçon",
+    "count_other": "{{count}} leçons",
+    "firstCount": "{{count}} premières leçons"
+  },
+  "bookmarks": {
+    "title": "Signets",
+    "empty": "Aucun signet. Ajoutez-en depuis une leçon pour la retrouver ici."
+  },
+  "lesson": {
+    "minutes": "{{count}} min",
+    "percentRead": "Lue à {{percent}} %",
+    "state": {
+      "todo": "À lire",
+      "done": "Terminée"
+    },
+    "bookmarkedShort": "Signet",
+    "contents": "Sommaire",
+    "draftTitle": "Brouillon non relu.",
+    "draft": "Aucun spécialiste qualifié n’a encore vérifié cette leçon. Comparez toujours avec vos cours et les textes en vigueur.",
+    "reviewed": "Relue par {{by}}, le {{on}}.",
+    "verify": "À vérifier",
+    "verifyDetail": "Ces valeurs doivent être confirmées dans les textes en vigueur en Tunisie.",
+    "resume": "Reprendre à « {{section}} »",
+    "addBookmark": "Ajouter un signet",
+    "removeBookmark": "Retirer le signet",
+    "references": "Références",
+    "scope": {
+      "ICAO": "OACI.",
+      "NATIONAL": "Tunisie.",
+      "OTHER": "Autre source."
+    },
+    "consultedOn": "Texte consulté le {{date}}",
+    "openSource": "Ouvrir la source",
+    "finishPrompt": "Vous avez fini cette leçon ?",
+    "completed": "Leçon terminée",
+    "markCompleted": "Marquer comme terminée",
+    "undoCompletion": "Marquer comme non terminée",
+    "next": "Suivante : {{title}}",
+    "backToSubject": "Retour à la matière"
+  },
+  "quiz": {
+    "start": "Commencer le quiz",
+    "questionCount": "{{count}} questions tirées au hasard",
+    "mode": {
+      "IMMEDIATE": "La correction s’affiche après chaque réponse.",
+      "AFTER_SUBMIT": "Les corrections s’affichent à la fin."
+    },
+    "best": "Meilleur résultat : {{percent}} %",
+    "inProgress": "En cours",
+    "scoreShort": "{{score}} / {{max}} ({{percent}} %)",
+    "questions": "Questions",
+    "goTo": "Question {{position}}, sans réponse",
+    "goToAnswered": "Question {{position}}, réponse enregistrée",
+    "position": "Question {{position}} sur {{total}}",
+    "multiple": "Plusieurs réponses sont correctes. Il faut toutes les trouver.",
+    "answer": {
+      "IMMEDIATE": "Valider ma réponse",
+      "AFTER_SUBMIT": "Enregistrer et continuer"
+    },
+    "finish": "Terminer",
+    "finishTitle": "Terminer le quiz",
+    "allAnswered": "Toutes les questions ont une réponse.",
+    "missing_one": "Une question est sans réponse. Elle comptera comme fausse.",
+    "missing_other": "{{count}} questions sont sans réponse. Elles compteront comme fausses.",
+    "unsaved_one": "Une réponse choisie n’a pas été enregistrée.",
+    "unsaved_other": "{{count}} réponses choisies n’ont pas été enregistrées.",
+    "submit": "Terminer et voir mon résultat",
+    "mark": {
+      "right": "Bonne réponse",
+      "wrong": "Votre réponse"
+    },
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "unanswered": "Sans réponse",
+    "resultTitle": "Résultat : {{title}}",
+    "score": "{{score}} sur {{max}}, soit {{percent}} %",
+    "restart": "Refaire ce quiz",
+    "corrections": "Corrections"
+  },
+  "history": {
+    "title": "Mes quiz",
+    "intro": "Pour commencer un quiz, ouvrez une matière depuis le tableau de bord.",
+    "empty": "Aucun quiz commencé."
+  },
+  "account": {
+    "title": "Compte",
+    "profile": "Profil",
+    "displayName": "Nom affiché (facultatif)",
+    "saveName": "Enregistrer le nom",
+    "nameSaved": "Nom enregistré",
+    "picture": "Photo de profil",
+    "pictureAlt": "Votre photo de profil",
+    "noPicture": "Aucune photo.",
+    "choosePicture": "Choisir une photo",
+    "pictureHint": "JPEG, PNG ou WebP, 2 Mo au plus. Elle est recadrée en carré et visible par vous seul.",
+    "badPicture": "Ce fichier n’est pas une image JPEG, PNG ou WebP valide.",
+    "removePicture": "Supprimer la photo",
+    "password": "Mot de passe",
+    "changePassword": "Changer le mot de passe",
+    "passwordChanged": "Mot de passe changé. Vos autres sessions ont été fermées.",
+    "renewIntro": "De nouveaux codes remplacent tous les anciens.",
+    "renewCodes": "Créer de nouveaux codes",
+    "delete": "Supprimer le compte",
+    "deleteIntro": "Votre progression, vos signets, vos résultats et votre photo seront effacés. Cette action est définitive.",
+    "deleteForever": "Supprimer définitivement"
   }
 }

@@ -8,7 +8,7 @@ const translated = { where: { locale: CONTENT_LOCALE }, select: { title: true } 
 export const lessonSummaryInclude = (userId: string) =>
   ({
     translations: translated,
-    topic: { include: { subject: { include: { translations: translated } } } },
+    topic: { include: { subject: { include: { translations: translated, year: true } } } },
     progress: { where: { userId } },
     completions: { where: { userId } },
     bookmarks: { where: { userId } },
@@ -26,6 +26,7 @@ export function toLessonSummary(lesson: LessonRow): LessonSummary {
     title: titleOf(lesson),
     subjectSlug: lesson.topic.subject.slug,
     subjectTitle: titleOf(lesson.topic.subject),
+    yearNumber: lesson.topic.subject.year.number,
     topicSlug: lesson.topic.slug,
     estimatedMinutes: lesson.estimatedMinutes,
     reviewStatus: lesson.reviewStatus,

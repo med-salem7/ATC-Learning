@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
       ATC_APP_PASSWORD: ${ATC_APP_PASSWORD:?}
       ATC_MIGRATOR_PASSWORD: ${ATC_MIGRATOR_PASSWORD:?}
-      ATC_DATABASES: atc_learning atc_learning_test
+      ATC_DATABASES: atc_learning atc_learning_test atc_learning_e2e_test
       ATC_ALLOW_SHADOW_DB: 'true'
     volumes:
       - pgdata:/var/lib/postgresql/data

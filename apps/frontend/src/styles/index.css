@@ -1,21 +1,110 @@
+@import '@fontsource/b612/latin-400.css';
+@import '@fontsource/b612/latin-700.css';
+@import '@fontsource/b612/latin-400-italic.css';
 @import 'tailwindcss';
 
+/* `aria-current:` would only match the value "true", not "step" or "location". */
+@custom-variant current (&[aria-current]);
+
 @theme {
-  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  /* B612: drawn for Airbus cockpit displays, with ENAC. */
+  --font-sans: 'B612', 'Segoe UI', system-ui, Arial, sans-serif;
   --color-navy-950: #071426;
   --color-navy-900: #0b1f3a;
+  --color-navy-800: #132c50;
   --color-navy-700: #1b3a63;
+  --color-navy-500: #51647e;
   --color-aviation-600: #1769aa;
   --color-aviation-700: #12558b;
+  --color-aviation-100: #dcebf7;
   --color-mist-50: #f5f7fa;
   --color-mist-200: #dde4ec;
+  --color-mist-400: #9fb0c3;
+  /* Taxiway signs. The only accent: "you are here" and "to be checked". */
+  --color-sign: #f5c400;
+  --color-sign-soft: #fff6cf;
 }
 
 @layer base {
   body {
     @apply bg-mist-50 text-navy-900 antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-balance;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-aviation-600;
+  }
+  .on-dark :focus-visible {
+    @apply outline-sign;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .link {
+    @apply text-aviation-700 underline underline-offset-2 hover:text-navy-900;
+  }
+
+  /* Flight progress strips in their bay. The holder colour tells the state. */
+  .bay {
+    @apply grid gap-1 bg-navy-900 p-1.5;
+  }
+  .strip {
+    @apply relative flex flex-col bg-white sm:flex-row sm:items-stretch;
+    border-inline-start: 0.75rem solid var(--color-mist-400);
+  }
+  .strip[data-state='started'] {
+    border-inline-start-color: var(--color-aviation-600);
+  }
+  .strip[data-state='done'] {
+    border-inline-start-color: #0f7a55;
+  }
+  .strip-cell {
+    @apply border-mist-200 px-4 py-1 text-sm text-navy-700 sm:flex sm:items-center sm:border-s sm:py-3;
+  }
+
+  /* Lesson text, rendered from Markdown. */
+  .prose {
+    @apply max-w-[72ch] space-y-4 leading-7;
+  }
+  .prose h3 {
+    @apply pt-2 text-lg;
+  }
+  .prose ul {
+    @apply list-disc space-y-1 ps-6;
+  }
+  .prose ol {
+    @apply list-decimal space-y-1 ps-6;
+  }
+  .prose table {
+    @apply w-full border-collapse bg-white text-sm;
+  }
+  .prose th,
+  .prose td {
+    @apply border border-mist-200 px-3 py-2 text-start align-top;
+  }
+  .prose th {
+    @apply bg-mist-200;
+  }
+  .prose :not(pre) > code {
+    @apply bg-mist-200 px-1;
+  }
+  .prose pre {
+    @apply overflow-x-auto bg-navy-900 p-4 text-sm text-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

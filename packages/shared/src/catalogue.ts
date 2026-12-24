@@ -40,6 +40,7 @@ export const lessonSummarySchema = z.object({
   title: z.string(),
   subjectSlug: z.string(),
   subjectTitle: z.string(),
+  yearNumber: z.number().int(),
   topicSlug: z.string(),
   estimatedMinutes: z.number().int(),
   reviewStatus: reviewStatusSchema,

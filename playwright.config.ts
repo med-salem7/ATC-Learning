@@ -1,8 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Runs the production builds: `npm run build` first. The API reads apps/backend/.env.
+// Runs the production builds: `npm run build` first. The API uses its own database, given by
+// E2E_DATABASE_URL and E2E_MIGRATION_DATABASE_URL in apps/backend/.env.
 export default defineConfig({
   testDir: 'e2e',
+  fullyParallel: true,
+  workers: 4,
   forbidOnly: !!process.env.CI,
   use: { baseURL: 'http://localhost:4173', locale: 'fr-FR' },
   projects: [
@@ -11,10 +14,15 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'node --env-file-if-exists=.env dist/server.js',
-      cwd: 'apps/backend',
-      url: 'http://127.0.0.1:4000/api/v1/health/ready',
+      command: 'node --env-file-if-exists=apps/backend/.env e2e/api-server.mjs',
+      url: 'http://127.0.0.1:4010/api/v1/health/ready',
+      gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 },
     },
-    { command: 'npm run preview', cwd: 'apps/frontend', url: 'http://localhost:4173' },
+    {
+      command: 'npm run preview',
+      cwd: 'apps/frontend',
+      env: { API_PROXY_TARGET: 'http://127.0.0.1:4010' },
+      url: 'http://localhost:4173',
+    },
   ],
 });

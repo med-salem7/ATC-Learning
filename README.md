@@ -4,7 +4,7 @@ Independent, free revision platform for students of the Licence Nationale en Cir
 
 > Independent educational revision platform. Not officially affiliated with, endorsed by, or operated by OACA or École de l'Aviation de Borj El Amri. For academic revision only, never for live ATC operations.
 
-**Status:** accounts, draft lessons, quizzes and progress work through the API; no pages for them yet; see [PROJECT_STATUS.md](PROJECT_STATUS.md).
+**Status:** accounts, draft lessons, quizzes and progress work in the browser. Lessons have not been reviewed by an expert; see [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Requirements
 Node.js 22.22 or later, npm 10, PostgreSQL 16 (or Docker).
@@ -18,7 +18,7 @@ Node.js 22.22 or later, npm 10, PostgreSQL 16 (or Docker).
 
    ```bash
    PGHOST=127.0.0.1 ATC_APP_PASSWORD=... ATC_MIGRATOR_PASSWORD=... \
-     ATC_DATABASES="atc_learning atc_learning_test" ATC_ALLOW_SHADOW_DB=true \
+     ATC_DATABASES="atc_learning atc_learning_test atc_learning_e2e_test" ATC_ALLOW_SHADOW_DB=true \
      infra/postgres/bootstrap.sh
    ```
 
@@ -40,7 +40,7 @@ Node.js 22.22 or later, npm 10, PostgreSQL 16 (or Docker).
 | `npm run build` | Production build of all packages |
 | `npm run typecheck` / `npm run lint` | Static checks |
 | `npm test` | Unit and integration tests (needs the `_test` database) |
-| `npm run test:e2e` | Browser tests against the production build (run `build` first; first time: `npx playwright install chromium`) |
+| `npm run test:e2e` | Browser tests against the production build (run `build` first; needs the `_e2e_test` database; first time: `npx playwright install chromium`) |
 | `npm run content:check` | Validate lessons and quizzes, list what is missing |
 | `npm run db:seed` | Load `content/` into the database (after `build`; repeat after every content change) |
 | `npm run db:migrate:dev -w @atc/backend -- --name <name>` | Create a migration. Add `GRANT`s for new tables to it |

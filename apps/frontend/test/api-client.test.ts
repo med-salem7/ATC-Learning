@@ -1,15 +1,15 @@
 import { healthResponseSchema } from '@atc/shared';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, apiGet } from '../src/services/api-client';
+import { api, ApiError, noContent, setCsrfToken } from '../src/services/api-client';
 import { shouldRetry } from '../src/services/query-client';
 
 const respond = (body: BodyInit, status = 200) =>
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(body, { status })));
-const call = () => apiGet('/health', healthResponseSchema);
+const call = () => api('/health', healthResponseSchema);
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe('apiGet', () => {
+describe('api', () => {
   it('returns the validated body', async () => {
     respond('{"status":"ok"}');
     await expect(call()).resolves.toEqual({ status: 'ok' });
@@ -40,6 +40,36 @@ describe('apiGet', () => {
   it('maps a network failure', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('failed')));
     await expect(call()).rejects.toMatchObject({ code: 'NETWORK_ERROR' });
+  });
+});
+
+describe('requests that change data', () => {
+  const sent = () => vi.mocked(fetch).mock.calls[0]?.[1];
+
+  it('carry the CSRF token and a JSON body, and accept an empty answer', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 204 })));
+    setCsrfToken('jeton');
+    await expect(api('/x', noContent, { method: 'PUT', body: { a: 1 } })).resolves.toBeUndefined();
+    expect(sent()).toMatchObject({
+      method: 'PUT',
+      body: '{"a":1}',
+      headers: { 'X-CSRF-Token': 'jeton', 'Content-Type': 'application/json' },
+    });
+  });
+
+  it('send a file unchanged', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 204 })));
+    const file = new Blob(['x'], { type: 'image/png' });
+    await api('/x', noContent, { method: 'POST', body: file });
+    expect(sent()?.body).toBe(file);
+    expect(sent()?.headers).not.toHaveProperty('Content-Type');
+  });
+
+  it('reads never carry the token', async () => {
+    setCsrfToken('jeton');
+    respond('{"status":"ok"}');
+    await call();
+    expect(sent()?.headers).not.toHaveProperty('X-CSRF-Token');
   });
 });
 
