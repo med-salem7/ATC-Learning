@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sectionKindSchema, slugSchema } from '@atc/shared';
+import { sectionKindSchema, slugSchema, visualizationKeySchema } from '@atc/shared';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table';
 import { gfmTable } from 'micromark-extension-gfm-table';
@@ -86,7 +86,7 @@ export function parseLesson(slug: string, source: string): LessonSource {
       title: title.trim(),
       body,
       requiresVerification: options.includes('verify'),
-      visualizationKey: visualization?.slice(3) ?? null,
+      visualizationKey: visualization ? visualizationKeySchema.parse(visualization.slice(3)) : null,
     };
   });
   const missing = REQUIRED_KINDS.filter((kind) => !sections.some((s) => s.kind === kind));

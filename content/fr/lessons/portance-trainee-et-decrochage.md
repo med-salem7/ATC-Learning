@@ -20,7 +20,7 @@ resources:
 ## [INTRODUCTION] Introduction
 Demander « réduisez la vitesse » à un avion lourd en virage n'est pas anodin. Pour savoir ce qu'un équipage peut accepter, il faut comprendre ce qui maintient un avion en l'air.
 
-## [EXPLANATION] Les quatre forces
+## [EXPLANATION 3d=forces] Les quatre forces
 En palier stabilisé, la portance équilibre le poids et la traction équilibre la traînée.
 
 Portance = ½ · ρ · V² · S · Cz

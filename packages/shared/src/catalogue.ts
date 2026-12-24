@@ -74,6 +74,17 @@ export const sectionKindSchema = z.enum([
   'SUMMARY',
   'REVISION_QUESTIONS',
 ]);
+/** Interactive modules a lesson section can show (`3d=` in the content files). */
+export const visualizationKeySchema = z.enum([
+  'airspace',
+  'aerodrome',
+  'tower',
+  'forces',
+  'radar-en-route',
+  'radar-approach',
+  'flight-phases',
+]);
+export type VisualizationKey = z.infer<typeof visualizationKeySchema>;
 export const lessonResponseSchema = lessonSummarySchema.extend({
   reviewedBy: z.string().nullable(),
   reviewedOn: z.iso.date().nullable(),

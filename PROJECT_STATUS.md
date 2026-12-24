@@ -1,5 +1,5 @@
 # Project status
-- Phase: 4 complete. Next: Phase 5 (3D modules).
+- Phase: 5 complete. Next: Phase 6 (testing and security audit).
 - Repository: med-salem7/ATC-Learning (private), default branch `main`.
 
 ## Implemented
@@ -9,6 +9,7 @@
 - Phase 3 (API only): catalogue, search, reading progress, completion, bookmarks, quizzes with history, dashboard figures, profile pictures, content seed.
 - Phase 4: all pages in French, for desktop and mobile: registration, email confirmation, 2FA setup, login, recovery codes, password reset, dashboard,
   subjects, title search, lessons with saved reading position, bookmarks, quizzes in both feedback modes, history, account.
+- Phase 5: 3D aerodrome on the home page; airspace classes, aerodrome, tower exercise, four forces, radar (en route, final approach) and flight phases in seven lessons. Each has a 2D version.
 
 ## Content
 - 24 subjects as specified, 62 topics. 28 lessons and 24 quizzes (148 questions): every subject has at least one of each.
@@ -16,10 +17,12 @@
 - **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not consulted.
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET and PANS-AIM have not been read.
 
-## Verified in Phase 4
-- Backend tests 160/160, frontend 19/19, Playwright 40/40 (20 tests, on desktop and mobile sizes); build, typecheck, lint pass; `npm audit`: 0.
-- Every page, including all 28 lessons, passes axe without a violation and has no horizontal overflow, at both sizes.
-- Two protections were removed on purpose (access by session stage, cache reset when the student changes): tests failed each time.
+## Verified in Phase 5
+- Backend tests 160/160, frontend 35/35, Playwright 68/68 (34 tests, on desktop and mobile sizes); build, typecheck, lint pass; `npm audit`: 0.
+- Every page and 3D module passes axe without a violation; every page fits the screen at both sizes.
+- 3D models are tested against the lessons: service table by class, worked separation example, load factor in a turn, runway rule.
+- Without WebGL the lesson keeps its drawing, texts and controls, and the 3D library is not downloaded. Closing a scene releases its graphics context (test proven by breaking it on purpose).
+- Compressed sizes: 156 kB of JavaScript for the first page, then 249 kB for the 3D library when a scene comes on screen.
 
 ## Not verified (impossible from the build environment)
 - Live MX lookups, delivery through a real email provider.
@@ -28,10 +31,12 @@
 
 ## Known limits
 - Automated accessibility checks do not replace a test with a screen reader; none was done. Only Chromium was tested.
+- 3D was tested with Chromium's software renderer only: speed on real phones and graphics cards is unknown.
+- `@react-three/fiber` prints a deprecation notice about `THREE.Clock`. Harmless with three 0.188.
 - `pg` prints a deprecation warning caused by Prisma's own adapter. Harmless with pg 8; check it before moving to pg 9.
 - A crash between saving a picture and updating the user leaves an unused file in `UPLOAD_DIR`.
 
 ## Not implemented (later phases)
-3D, English and Arabic, HTTPS enforcement and frontend security headers.
+English and Arabic, HTTPS enforcement and frontend security headers.
 
 After a context reset read this file, TASKS.md, DECISIONS.md and docs/ (docs/GOVERNANCE.md applies to every phase), then check the actual code.

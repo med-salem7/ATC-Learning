@@ -63,7 +63,7 @@ Il suffit qu'**une** séparation réglementaire soit assurée : verticale **ou**
 - **RVSM** : minimum de séparation verticale réduit.
 - **Coordination** : accord entre deux organismes ou secteurs.
 
-## [EXAMPLE] Exemple résolu
+## [EXAMPLE 3d=radar-en-route] Exemple résolu
 Deux avions au FL 350 convergent à angle droit vers un même point. A est à 40 NM, B à 48 NM. Tous deux volent à 480 kt de vitesse sol, soit 8 NM/min.
 
 A arrive au point dans 5 min. B est alors à 48 − 40 = **8 NM** du point.

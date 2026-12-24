@@ -29,7 +29,7 @@ resources:
 - Distinguer altitude de décision et altitude minimale de descente.
 - Expliquer le rôle de l'approche interrompue.
 
-## [INTRODUCTION] Introduction
+## [INTRODUCTION 3d=flight-phases] Introduction
 Une approche aux instruments conduit un aéronef de la croisière jusqu'à un point d'où l'atterrissage est possible. Chaque segment protège l'avion des obstacles. Un contrôleur qui connaît cette structure sait ce qu'il interrompt lorsqu'il modifie une trajectoire.
 
 ## [EXPLANATION] Les segments

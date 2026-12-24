@@ -34,3 +34,7 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 31. Recovery codes stay in one component's memory. The full session is adopted only after the student confirms having saved them.
 32. Browser tests use a third database (`_e2e_test`) and a test-only port for the inbox. Neither exists in the production code.
 33. The owner's second brief is recorded in docs/GOVERNANCE.md. Where it proposes another subject list, the three-year outline stays until the owner decides. The access model (public or OACA students) is left open on purpose.
+34. Airspace classes are shown as seven identical volumes in a row, not as stacked layers: ICAO ties no class to a height, and a stack would suggest one.
+35. The radar screen view leaves out height; the relief view shows it. The same scenario then explains why two targets can overlap on the screen and still be separated.
+36. `@react-three/drei` is not used: orbit, labels and rods take less code than its dependencies.
+37. Software rendering counts as slow: the 2D version comes first, with a button for 3D.

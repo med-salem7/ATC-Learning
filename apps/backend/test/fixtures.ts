@@ -18,7 +18,7 @@ Texte.
 | 1 | 2 |
 ## [TERMINOLOGY] Vocabulaire
 Texte.
-## [EXAMPLE 3d=tour] Exemple
+## [EXAMPLE 3d=tower] Exemple
 Texte.
 ## [SUMMARY] Résumé
 Texte.

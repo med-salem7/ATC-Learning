@@ -71,8 +71,8 @@
       "3": "Contrôle d’approche et régional, gestion de la sécurité, sûreté, enquêtes et facteurs humains."
     },
     "draft": "Les leçons sont des brouillons : aucun spécialiste qualifié ne les a encore relues. Les règles tunisiennes restent à vérifier.",
-    "chartAlt": "Plan simplifié d’un aérodrome fictif : une piste 09/27, une voie de circulation parallèle, trois points d’attente A, B et C, une aire de trafic et une tour de contrôle.",
-    "chartCaption": "Aérodrome fictif, schéma simplifié.",
+    "chartAlt": "Aérodrome fictif : une piste 09/27, une voie de circulation parallèle, trois points d’attente A, B et C, une aire de trafic et une tour de contrôle.",
+    "chartCaption": "Aérodrome fictif et simplifié. Faites glisser l’image pour tourner autour.",
     "apron": "Aire de trafic"
   },
   "auth": {
@@ -302,5 +302,152 @@
     "delete": "Supprimer le compte",
     "deleteIntro": "Votre progression, vos signets, vos résultats et votre photo seront effacés. Cette action est définitive.",
     "deleteForever": "Supprimer définitivement"
+  },
+  "viz": {
+    "play": "Lecture",
+    "pause": "Pause",
+    "show2d": "Voir en 2D",
+    "show3d": "Voir en 3D",
+    "unsupported": "La 3D n’est pas disponible sur cet appareil.",
+    "view": {
+      "angle": "De trois quarts",
+      "side": "De côté",
+      "behind": "De derrière",
+      "overview": "Vue d’ensemble",
+      "top": "De dessus",
+      "tower": "Depuis la tour"
+    },
+    "airspace": {
+      "label": "Sept volumes de même taille, un par classe d’espace aérien, de A à G. Le volume choisi montre des vols IFR et VFR et le service entre eux.",
+      "notice": "Schéma pour comparer les services. La forme, la taille et la position des volumes ne représentent aucun espace réel.",
+      "all": "Toutes les classes",
+      "one": "Classe choisie",
+      "choose": "Classe d’espace",
+      "class": "Classe {{name}} :",
+      "controlled": "espace contrôlé.",
+      "uncontrolled": "espace non contrôlé.",
+      "pair": {
+        "ifrIfr": "Entre IFR",
+        "ifrVfr": "Entre IFR et VFR",
+        "vfrVfr": "Entre VFR"
+      },
+      "service": {
+        "separated": "Séparation assurée.",
+        "limited": "Séparation assurée autant que possible.",
+        "traffic": "Information de trafic, sans séparation.",
+        "limitedTraffic": "Information de trafic autant que possible, sans séparation.",
+        "none": "Ni séparation ni information de trafic prévues par ce tableau.",
+        "excluded": "Les vols VFR ne sont pas admis."
+      },
+      "radio": {
+        "ifrOnly": "Radio obligatoire.",
+        "all": "Radio obligatoire pour tous les vols.",
+        "ifr": "Radio obligatoire pour les IFR seulement."
+      },
+      "legend": "Trait vert : séparation. Trait jaune : information de trafic. Pointillés verts : séparation autant que possible."
+    },
+    "aerodrome": {
+      "label": "Aérodrome fictif vu en relief. ABC 123 atterrit piste 09 et dégage au point C. XYZ 456 attend au point A, s’aligne, puis décolle.",
+      "notice": "Aérodrome fictif. Les durées et les distances sont raccourcies.",
+      "time": "Moment de la scène",
+      "step": {
+        "final": "ABC 123 est en finale piste 09. XYZ 456 attend au point A.",
+        "landed": "ABC 123 a franchi le seuil : il occupe la piste jusqu’à ce qu’il l’ait entièrement dégagée. Derrière lui, XYZ 456 peut s’aligner et attendre.",
+        "vacated": "ABC 123 a dégagé la piste. XYZ 456 peut être autorisé à décoller, si rien d’autre ne l’empêche.",
+        "departing": "XYZ 456 décolle. Le départ suivant attend qu’il ait franchi l’extrémité de la piste ou amorcé un virage.",
+        "done": "XYZ 456 a franchi l’extrémité de la piste. Selon la règle générale, le vol suivant peut l’utiliser. Le sillage peut imposer un délai plus long."
+      }
+    },
+    "tower": {
+      "label": "Vue depuis la tour d’un aérodrome fictif. ABC 123 arrive piste 09 et XYZ 456 attend au point A.",
+      "notice": "Exercice simplifié, avec la règle générale seulement : ni sillage, ni minimums réduits, ni procédure locale. Il ne remplace pas une formation sur simulateur.",
+      "goal": "But : faire décoller XYZ 456 après l’atterrissage d’ABC 123, sans autorisation prématurée. Regardez la piste avant chaque décision.",
+      "start": "Commencer l’exercice",
+      "restart": "Recommencer",
+      "lineUp": "« XYZ 456, alignez-vous piste 09 et attendez »",
+      "takeOff": "« XYZ 456, piste 09, autorisé à décoller »",
+      "answer": {
+        "lineUpOk": "Bien vu : ABC 123 est passé devant le point A. XYZ 456 s’aligne derrière lui et attend.",
+        "lineUpEarly": "Trop tôt : ABC 123 est en finale ou vient de toucher. XYZ 456 entrerait sur la piste devant lui. Il reste au point d’attente.",
+        "takeOffOk": "Bien vu : ABC 123 a entièrement dégagé la piste. XYZ 456 décolle.",
+        "takeOffEarly": "Trop tôt : ABC 123 n’a pas encore dégagé la piste. XYZ 456 garde sa position."
+      },
+      "result_zero": "Exercice réussi, sans autorisation prématurée.",
+      "result_one": "Exercice terminé, avec une autorisation prématurée. Recommencez pour l’éviter.",
+      "result_other": "Exercice terminé, avec {{count}} autorisations prématurées. Recommencez pour les éviter."
+    },
+    "forces": {
+      "label": "Un avion et quatre flèches : portance, poids, traction et traînée.",
+      "notice": "La longueur des flèches suit les proportions du schéma. Sur un avion de ligne, la traction et la traînée sont bien plus petites par rapport au poids.",
+      "lift": "Portance",
+      "weight": "Poids",
+      "thrust": "Traction",
+      "drag": "Traînée",
+      "choose": "Situation",
+      "name": {
+        "level": "Palier stabilisé",
+        "accelerating": "Accélération en palier",
+        "climb": "Montée stabilisée",
+        "turn": "Virage à 45°"
+      },
+      "text": {
+        "level": "La portance équilibre le poids et la traction équilibre la traînée : la vitesse et l’altitude restent constantes.",
+        "accelerating": "La traction dépasse la traînée : l’avion accélère. La portance reste égale au poids, donc l’altitude ne change pas.",
+        "climb": "La traction équilibre la traînée et une partie du poids. La portance est un peu plus petite que le poids.",
+        "turn": "La portance s’incline avec l’avion. Pour rester en palier, elle doit valoir 1,41 fois le poids. Sa partie horizontale fait tourner l’avion."
+      }
+    },
+    "radar": {
+      "label": {
+        "crossing": "Écran radar : deux avions au même niveau convergent à angle droit.",
+        "opposite": "Écran radar : deux avions face à face, à 1 000 ft d’écart vertical.",
+        "final": "Écran radar : un avion en finale piste 09, un second rejoint l’axe au cap 060."
+      },
+      "notice": "Exemples simplifiés. 5 NM et 1 000 ft sont les repères du cours, pas les minimums à appliquer dans un organisme. Les hauteurs sont agrandies.",
+      "time": "Moment du scénario",
+      "screen": "Écran",
+      "relief": "En relief",
+      "choose": "Scénario",
+      "name": {
+        "crossing": "Convergence à angle droit",
+        "opposite": "Face à face",
+        "final": "Interception de la finale"
+      },
+      "lateral": "Distance horizontale",
+      "vertical": "Écart vertical",
+      "closest": "Plus petite distance horizontale du scénario : {{distance}} NM, à {{time}} min.",
+      "distance": "Distance de XYZ 456 au croisement, au départ : {{distance}} NM",
+      "close": "Moins de 5 NM et moins de 1 000 ft : il fallait agir plus tôt.",
+      "apart": "Au moins un des deux repères est respecté.",
+      "text": {
+        "crossing": "Les deux avions sont au FL 350, à 480 kt. ABC 123 part à 40 NM du croisement. Déplacez le point de départ de XYZ 456 pour voir comment la plus petite distance change. Deux cercles qui se touchent signifient 5 NM.",
+        "opposite": "ABC 123 est au FL 350 et XYZ 456 au FL 340, en espace RVSM. À l’écran, les deux cercles se superposent. En relief, on voit que la séparation est verticale.",
+        "final": "XYZ 456 rejoint l’axe avec un angle de 30°, à 3 000 ft, avant de rencontrer la pente : il l’intercepte par le dessous. Les deux avions volent à 180 kt."
+      }
+    },
+    "phases": {
+      "label": "Un avion suit un vol complet, d’un aérodrome à un autre, avec sept phases.",
+      "notice": "Trajectoire fictive. La hauteur est agrandie, et les distances et les durées ne sont pas à l’échelle.",
+      "time": "Moment du vol",
+      "choose": "Phase de vol",
+      "name": {
+        "taxi": "Roulage",
+        "takeoff": "Décollage",
+        "climb": "Montée",
+        "cruise": "Croisière",
+        "descent": "Descente",
+        "approach": "Approche",
+        "landing": "Atterrissage"
+      },
+      "text": {
+        "taxi": "L’avion roule du poste de stationnement à la piste. Il s’arrête au point d’attente, sauf autorisation contraire.",
+        "takeoff": "L’avion accélère sur la piste, puis la quitte.",
+        "climb": "L’avion gagne de l’altitude vers son niveau de croisière.",
+        "cruise": "L’avion garde son niveau. C’est en général la phase la plus longue.",
+        "descent": "L’avion quitte son niveau et rejoint la région de sa destination.",
+        "approach": "L’avion s’aligne sur la piste, règle sa vitesse et sa configuration, et descend vers le seuil. Une remise des gaz reste possible.",
+        "landing": "L’avion touche la piste, ralentit, puis la dégage."
+      }
+    }
   }
 }

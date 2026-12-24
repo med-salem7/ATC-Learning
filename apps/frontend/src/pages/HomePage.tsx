@@ -2,15 +2,15 @@ import { useTranslation } from 'react-i18next';
 import { ButtonLink } from '../components/Button';
 import { PageHeading } from '../components/PageHeading';
 import { useSession } from '../features/auth/session';
-import { AerodromeChart } from '../features/home/AerodromeChart';
 import { ServiceStatus } from '../features/status/ServiceStatus';
+import { HeroModule } from '../three/HeroModule';
 
 export function HomePage() {
   const { t } = useTranslation();
   const { data: session } = useSession();
   return (
     <div className="space-y-14">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr]">
         <div>
           <PageHeading title={t('home.title')}>
             <p className="text-lg">{t('home.intro')}</p>
@@ -26,7 +26,7 @@ export function HomePage() {
             </div>
           )}
         </div>
-        <AerodromeChart />
+        <HeroModule />
       </div>
       <section aria-labelledby="content-title" className="space-y-4">
         <h2 id="content-title" className="text-2xl">

@@ -51,7 +51,7 @@ describe('catalogue', () => {
       resources: [{ scope: 'ICAO', edition: '1re édition', verifiedOn: '2026-01-02' }],
     });
     expect(body.sections.filter((s) => s.requiresVerification).map((s) => s.position)).toEqual([3]);
-    expect(body.sections[4]!.visualizationKey).toBe('tour');
+    expect(body.sections[4]!.visualizationKey).toBe('tower');
   });
 
   it.each([

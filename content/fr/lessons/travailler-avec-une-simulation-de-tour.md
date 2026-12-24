@@ -21,9 +21,9 @@ resources:
 - Analyser une séance sans jugement.
 
 ## [INTRODUCTION] Introduction
-Une simulation n'apprend rien toute seule. Sans objectif, on « joue ». Avec un objectif et un bilan, on progresse. Cette leçon prépare aux exercices 3D de la plateforme, qui seront ajoutés dans une étape ultérieure du projet.
+Une simulation n'apprend rien toute seule. Sans objectif, on « joue ». Avec un objectif et un bilan, on progresse. Cette leçon prépare à l'exercice 3D qui suit la routine ci-dessous.
 
-**Limite importante :** ces exercices sont pédagogiques. Ils simplifient la réalité et ne remplacent ni un simulateur agréé, ni la formation sur position.
+**Limite importante :** cet exercice est pédagogique. Il simplifie la réalité et ne remplace ni un simulateur agréé, ni la formation sur position.
 
 ## [EXPLANATION] Avant : un but et des critères
 Choisissez un seul point à travailler et un critère observable.
@@ -33,7 +33,7 @@ Choisissez un seul point à travailler et un critère observable.
 | « Être meilleur » | « Vérifier la piste avant chaque autorisation » |
 | « Aller plus vite » | « Annoncer la séquence avant le deuxième contact radio » |
 
-## [EXPLANATION] Pendant : la routine
+## [EXPLANATION 3d=tower] Pendant : la routine
 1. **Regarder** : piste, finale, points d'attente.
 2. **Projeter** : que se passe-t-il dans deux minutes ?
 3. **Décider** : qui passe en premier, et pourquoi ?

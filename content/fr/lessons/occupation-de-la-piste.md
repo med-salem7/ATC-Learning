@@ -39,7 +39,7 @@ Selon le trafic, les tâches sont réparties entre plusieurs positions :
 
 Sur un petit aérodrome, un seul contrôleur peut tout assurer. La répartition exacte dépend du manuel de l'organisme.
 
-## [EXPLANATION verify] La règle générale (Doc 4444)
+## [EXPLANATION verify 3d=aerodrome] La règle générale (Doc 4444)
 **Au départ** (§ 7.9.2), un aéronef n'est pas autorisé à commencer le décollage tant que :
 - l'aéronef au départ qui le précède n'a pas franchi l'extrémité de la piste en service ou n'a pas amorcé un virage ;
 - tous les aéronefs à l'arrivée qui le précèdent n'ont pas dégagé la piste.

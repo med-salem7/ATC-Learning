@@ -23,7 +23,7 @@ resources:
 ## [INTRODUCTION] Introduction
 Pour un même conflit entre un IFR et un VFR, le contrôleur assure une séparation en classe C, mais donne une information de trafic en classe D. La classe de l'espace fixe le service dû.
 
-## [EXPLANATION verify] Services par classe (Annexe 11, appendice 4)
+## [EXPLANATION verify 3d=airspace] Services par classe (Annexe 11, appendice 4)
 | Classe | Vols admis | Séparation assurée | Autorisation |
 | --- | --- | --- | --- |
 | A | IFR | Tous les aéronefs | Oui |

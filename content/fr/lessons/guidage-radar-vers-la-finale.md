@@ -59,7 +59,7 @@ Le contrôleur n'utilise que les minimums **approuvés pour son organisme**. Les
 - **Vent arrière, base, finale** : étapes habituelles d'une séquence de guidage.
 - **Altitude minimale de guidage** : altitude la plus basse assurant la marge d'obstacles.
 
-## [EXAMPLE] Exemple d'application
+## [EXAMPLE 3d=radar-approach] Exemple d'application
 Piste 09, axe final 090°. Un avion vient du sud-ouest de l'axe, cap 360.
 
 - Le cap 360 couperait l'axe à 90° : trop fort.

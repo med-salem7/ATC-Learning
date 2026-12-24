@@ -1,14 +1,16 @@
-import type { LessonResponse } from '@atc/shared';
-import { useState } from 'react';
+import { type LessonResponse, visualizationKeySchema } from '@atc/shared';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { Button, ButtonLink } from '../components/Button';
-import { ErrorNotice, Notice, QueryView } from '../components/feedback';
+import { ErrorNotice, Loading, Notice, QueryView } from '../components/feedback';
 import { Markdown } from '../components/Markdown';
 import { PageHeading } from '../components/PageHeading';
 import { useLesson, useLessonFlag, useSubjectLessons } from '../features/learning/queries';
 import { sectionId, useReadingProgress } from '../features/learning/useReadingProgress';
 import { formatDate } from '../services/format';
+
+const Visualization = lazy(() => import('../three/Visualization'));
 
 export function LessonPage() {
   const { slug = '' } = useParams();
@@ -108,6 +110,7 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
                 </p>
               )}
               <Markdown>{section.bodyMarkdown}</Markdown>
+              <SectionVisualization name={section.visualizationKey} />
             </section>
           ))}
           <References resources={lesson.resources} />
@@ -115,6 +118,17 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
         </div>
       </div>
     </article>
+  );
+}
+
+function SectionVisualization({ name }: { name: string | null }) {
+  // A page opened before an update may not know a new module: the text stands on its own.
+  const { data } = visualizationKeySchema.safeParse(name);
+  if (!data) return null;
+  return (
+    <Suspense fallback={<Loading />}>
+      <Visualization name={data} />
+    </Suspense>
   );
 }
 
