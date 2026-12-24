@@ -9,6 +9,7 @@
 - [ ] Content: lessons for the 34 topics without one (`npm run content:check` lists them)
 - [ ] Content: expert review of every lesson and quiz; compare with Doc 4444 Amendment 14 and Annex 2 Amendment 49
 - [ ] Content: read PANS-MET (Doc 10157) and PANS-AIM (Doc 10066) for the METAR, TAF and NOTAM lessons
+- [ ] Content: record of teacher feedback and differences from the applicable courses (stage 2, docs/GOVERNANCE.md)
 - [ ] Phase 5: 3D modules
 - [ ] Phase 6: testing and security audit
 - [ ] Phase 7: deployment preparation
@@ -16,6 +17,9 @@
 ## Needed from the project owner
 - [x] Git repository
 - [ ] Qualified ATC reviewer; Tunisian AIP extracts and official syllabus
+- [ ] Complete copy of the second brief (it stops in section 2.2)
+- [ ] Topics for flight planning and introduction to ATC: add them to the outline?
+- [ ] Access model A or B, after consulting the Tunisian authorities (before public launch)
 - [ ] Footer organisation/author name
 - [ ] Email provider and hosting (before Phase 7)
 - [ ] INPDP data-protection obligations (before public launch)

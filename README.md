@@ -54,4 +54,4 @@ npm run operator:reset-2fa -w @atc/backend -- student@example.org
 ```
 
 ## Documentation
-[Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Security](docs/SECURITY.md) · [Content](docs/CONTENT.md) · [Decisions](DECISIONS.md) · [Tasks](TASKS.md)
+[Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Security](docs/SECURITY.md) · [Content](docs/CONTENT.md) · [Governance](docs/GOVERNANCE.md) · [Decisions](DECISIONS.md) · [Tasks](TASKS.md)

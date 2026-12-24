@@ -34,4 +34,4 @@
 ## Not implemented (later phases)
 3D, English and Arabic, HTTPS enforcement and frontend security headers.
 
-After a context reset read this file, TASKS.md, DECISIONS.md and docs/, then check the actual code.
+After a context reset read this file, TASKS.md, DECISIONS.md and docs/ (docs/GOVERNANCE.md applies to every phase), then check the actual code.

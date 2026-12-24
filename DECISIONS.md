@@ -33,3 +33,4 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 30. A refused CSRF token means another tab changed the session, maybe to another student: the page reloads its data and asks to retry, and never repeats the request by itself.
 31. Recovery codes stay in one component's memory. The full session is adopted only after the student confirms having saved them.
 32. Browser tests use a third database (`_e2e_test`) and a test-only port for the inbox. Neither exists in the production code.
+33. The owner's second brief is recorded in docs/GOVERNANCE.md. Where it proposes another subject list, the three-year outline stays until the owner decides. The access model (public or OACA students) is left open on purpose.
