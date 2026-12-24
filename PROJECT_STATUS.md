@@ -1,5 +1,5 @@
 # Project status
-- Phase: 7 done; all planned phases are done. Report: docs/FINAL_REPORT.md. Next: Blender videos (in progress), owner decisions, expert review.
+- Phase: 7 done; all planned phases are done. Report: docs/FINAL_REPORT.md. Next: owner decisions, expert review.
 - Repository: med-salem7/ATC-Learning (private), default branch `main`.
 
 ## Implemented
@@ -28,9 +28,11 @@
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
 
 ## Verified after Phase 7
-- Backend tests 202/202, frontend 50/50; build, typecheck, lint and content check pass. Browser tests: 86 of 86 pass, 8 wait for the videos still being rendered. The first run failed on empty table headings in four new lessons; they were corrected and those tests run again.
+- Backend tests 202/202, frontend 50/50, Playwright 94/94 (47 tests, on desktop and mobile sizes, in two parts); build, typecheck, lint and content check pass; `npm audit`: 0.
+- The first browser run failed on empty table headings in four new lessons; they were corrected.
 - The worked examples of the new lessons were recalculated by script.
-- Four of five videos are in their lessons and pass their browser tests. The approach clip is being rendered again: its red PAPI lights looked almost white.
+- Five videos, 10 to 14 seconds and 0.3 to 1.1 MB each. Every clip was looked at and compared with the ICAO texts cited in its lesson; the approach clip was rendered twice because its red PAPI lights looked almost white. No expert has reviewed them.
+- The production stack was not run again: the videos add `media-src 'self'` to the shared security headers, tested with the preview server only.
 
 ## Verified in Phase 7
 - The production stack ran with Docker on `localhost`: installation from nothing, student journey, backup, restore, redeployment, restart after a crash. Details and limits: docs/FINAL_REPORT.md.

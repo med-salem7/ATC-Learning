@@ -24,7 +24,7 @@ resources:
 ## [INTRODUCTION] Introduction
 En quelques secondes, à la sortie des nuages, l'équipage doit reconnaître l'axe, l'inclinaison, la distance et la pente. Le balisage est conçu pour cela.
 
-## [EXPLANATION verify] La ligne d'approche (Annexe 14, § 5.3.4)
+## [EXPLANATION verify 3d=video-approach] La ligne d'approche (Annexe 14, § 5.3.4)
 Pour une approche de précision de catégorie I :
 - une ligne de feux **blancs** dans l'axe, sur 900 m avant le seuil lorsque c'est possible ;
 - une **barre transversale** de 30 m, à 300 m du seuil.
@@ -62,7 +62,7 @@ Il règle l'intensité selon la visibilité et les demandes. Trop faible, le bal
 - **PAPI** : indicateur de trajectoire d'approche de précision.
 
 ## [EXAMPLE] Exemple d'application
-Au début de l'approche, le pilote voit trois blanches et une rouge : il est un peu haut. Il augmente légèrement son taux de descente. Une deuxième unité passe au rouge : il est sur la pente.
+Au début de la vidéo, le pilote voit trois blanches et une rouge : il est un peu haut. Il augmente légèrement son taux de descente. Une deuxième unité passe au rouge : il est sur la pente.
 
 S'il voyait quatre rouges, il serait nettement trop bas. La correction de trajectoire lui appartient. Si le PAPI est en panne, le contrôleur le signale avant l'approche.
 
