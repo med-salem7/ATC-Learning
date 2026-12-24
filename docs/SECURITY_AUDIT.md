@@ -41,5 +41,5 @@ Each has a test that fails on the previous code, except number 9.
 - The security journal has no retention period. The runtime account cannot delete it, on purpose. The period depends on data-protection obligations (INPDP): owner's decision.
 - The operator command that resets 2FA does not notify the student by email.
 - The signatures of npm packages were not verified: the service needed is blocked in the build environment. Checksums in `package-lock.json` are enforced.
-- For Phase 7: the proxy must redirect http to https, send `infra/security-headers.json`, and limit connections. If the database is on another machine, its connection needs TLS.
+- Done in Phase 7 (`infra/production`): redirection to https, the shared headers, limits on slow requests. If the database is on another machine, its connection needs TLS.
 - Not done: independent penetration test, load test, review of a real server.

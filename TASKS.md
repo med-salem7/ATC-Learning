@@ -8,6 +8,7 @@
 - [x] Phase 5: 3D home page, six lesson modules (airspace, aerodrome, tower exercise, forces, radar, flight phases) with 2D versions
 - [x] Documentation module: 10 bilingual lessons, 6 quizzes, 4 tools, document register, review log
 - [x] Phase 6: testing and security audit
+- [x] Phase 7: production stack, backup and restore, deployment guide, final report
 ## Pending
 - [ ] Content: lessons for the 34 topics without one (`npm run content:check` lists them)
 - [ ] Content: expert review of every lesson and quiz; compare with Doc 4444 Amendment 14 and Annex 2 Amendment 49
@@ -15,7 +16,6 @@
 - [ ] Documentation module: read the current Tunisian AIP (needs an account) and its terms of use, then update the register and the lessons
 - [ ] Documentation module: review of the Arabic texts
 - [ ] Content: expert review of the 3D modules' texts and scenarios
-- [ ] Phase 7: deployment preparation
 - [ ] Before launch: independent security review
 - [ ] Before launch: check MX lookup and real email delivery from the production network
 ## Needed from the project owner
@@ -27,6 +27,6 @@
 - [ ] Topics for flight planning and introduction to ATC: add them to the outline?
 - [ ] Access model A or B, after consulting the Tunisian authorities (before public launch)
 - [ ] Footer organisation/author name
-- [ ] Email provider and hosting (before Phase 7)
+- [ ] Email provider, domain and server
 - [ ] How long to keep the security journal (docs/SECURITY_AUDIT.md)
 - [ ] INPDP data-protection obligations (before public launch)

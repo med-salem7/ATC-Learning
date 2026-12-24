@@ -1,5 +1,5 @@
 # Project status
-- Phase: 6 complete (testing and security audit). Next: Phase 7 (deployment preparation).
+- Phase: 7 done; all planned phases are done. Report: docs/FINAL_REPORT.md. Next: owner decisions, expert review, missing lessons.
 - Repository: med-salem7/ATC-Learning (private), default branch `main`.
 
 ## Implemented
@@ -14,6 +14,7 @@
 - Documentation module (`/documentation-tunisienne`): GEN, ENR, AD, NOTAM, AIRAC, AMDT/SUP/AIC. Lessons and quizzes in French and English with Arabic terms,
   NOTAM reader, AIRAC calendar, two fictional charts, document register with status, review log.
 - Phase 6: audit of the whole application, 12 defects fixed, report in docs/SECURITY_AUDIT.md.
+- Phase 7: production stack (`infra/production`), encrypted backup, restore, outside check, docs/DEPLOYMENT.md, final report.
 
 ## Content
 - 24 subjects as specified, 62 topics. 28 lessons and 24 quizzes (148 questions): every subject has at least one of each.
@@ -25,6 +26,10 @@
 - 34 topics have no lesson yet. 20 topics are proposals, because the specification names none for their subjects.
 - **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not read.
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
+
+## Verified in Phase 7
+- The production stack ran with Docker on `localhost`: installation from nothing, student journey, backup, restore, redeployment, restart after a crash. Details and limits: docs/FINAL_REPORT.md.
+- All test suites run again: 202, 49 and 84 pass.
 
 ## Verified in Phase 6
 - Backend tests 202/202, frontend 49/49, Playwright 84/84 (42 tests, on desktop and mobile sizes; run in two parts), all under the production security headers; build, typecheck, lint pass; `npm audit`: 0.
@@ -44,7 +49,7 @@
 
 ## Not verified (impossible from the build environment)
 - Live MX lookups, delivery through a real email provider.
-- `infra/docker-compose.dev.yml` (no Docker daemon).
+- `infra/docker-compose.dev.yml` was never run. No public domain or certificate was tried.
 - Tunisian national provisions, official syllabus.
 
 ## Known limits
@@ -55,6 +60,6 @@
 - A crash of the server between saving a picture and updating the user leaves an unused file in `UPLOAD_DIR`.
 
 ## Not implemented (later phases)
-English and Arabic interface, English versions of the 28 other lessons, upload of authorised documents, http to https redirection and the production server that sends `infra/security-headers.json`.
+English and Arabic interface, English versions of the 28 other lessons, upload of authorised documents.
 
 After a context reset read this file, TASKS.md, DECISIONS.md and docs/ (docs/GOVERNANCE.md applies to every phase), then check the actual code.

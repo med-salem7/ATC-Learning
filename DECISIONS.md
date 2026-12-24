@@ -47,3 +47,7 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 44. The page security headers live in one file, `infra/security-headers.json`. The browser tests run under them and fail on any violation; Phase 7 must serve the same file.
 45. In production the server refuses to start without a proxy hop or with unencrypted email, instead of logging a warning nobody reads.
 46. Private routes are tested from Express's own list, not from a list kept by hand.
+47. Production is one server with Docker Compose. Enough for a free student platform, and one person can operate it. Caddy handles certificates without extra tools.
+48. Backups are encrypted with a public key; the private key stays off the server, so a stolen server does not give away past backups. The application's own keys are saved separately.
+49. A restore loads into a new database, then swaps names. A bad backup never destroys the running one.
+50. The production site listens on IPv4 only: Docker hides the address of IPv6 visitors on such a network, which would merge them in the rate limits.

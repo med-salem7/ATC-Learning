@@ -45,6 +45,9 @@ Node.js 22.22 or later, npm 10, PostgreSQL 16 (or Docker).
 | `npm run db:seed` | Load `content/` into the database (after `build`; repeat after every content change) |
 | `npm run db:migrate:dev -w @atc/backend -- --name <name>` | Create a migration. Add `GRANT`s for new tables to it |
 
+## Production
+Installation, updates, backups and recovery: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Do not open the site to the public before finishing the list at its end.
+
 ## Operator tasks
 
 A student who lost both their authenticator and all recovery codes cannot log in. After checking their identity outside the platform (after `npm run build`):
@@ -54,4 +57,4 @@ npm run operator:reset-2fa -w @atc/backend -- student@example.org
 ```
 
 ## Documentation
-[Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Security](docs/SECURITY.md) · [Content](docs/CONTENT.md) · [Governance](docs/GOVERNANCE.md) · [Decisions](DECISIONS.md) · [Tasks](TASKS.md)
+[Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Security](docs/SECURITY.md) · [Content](docs/CONTENT.md) · [Governance](docs/GOVERNANCE.md) · [Deployment](docs/DEPLOYMENT.md) · [Security audit](docs/SECURITY_AUDIT.md) · [Final report](docs/FINAL_REPORT.md) · [Decisions](DECISIONS.md) · [Tasks](TASKS.md)

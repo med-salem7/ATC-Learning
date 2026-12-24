@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/*.log
+.git
+e2e
+test-results
+playwright-report
+**/test
+apps/backend/src/generated
+backups
