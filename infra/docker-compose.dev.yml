@@ -1,0 +1,16 @@
+# Development database only. Usage: see README.md
+services:
+  postgres:
+    image: postgres:16
+    ports: ['127.0.0.1:5432:5432']
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      ATC_APP_PASSWORD: ${ATC_APP_PASSWORD:?}
+      ATC_MIGRATOR_PASSWORD: ${ATC_MIGRATOR_PASSWORD:?}
+      ATC_DATABASES: atc_learning atc_learning_test
+      ATC_ALLOW_SHADOW_DB: 'true'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/bootstrap.sh:/docker-entrypoint-initdb.d/bootstrap.sh:ro
+volumes:
+  pgdata:

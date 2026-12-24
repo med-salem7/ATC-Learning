@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --color-navy-950: #071426;
+  --color-navy-900: #0b1f3a;
+  --color-navy-700: #1b3a63;
+  --color-aviation-600: #1769aa;
+  --color-aviation-700: #12558b;
+  --color-mist-50: #f5f7fa;
+  --color-mist-200: #dde4ec;
+}
+
+@layer base {
+  body {
+    @apply bg-mist-50 text-navy-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-aviation-600;
+  }
+}

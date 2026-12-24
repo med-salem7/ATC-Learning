@@ -1,0 +1,50 @@
+# API design (approved design; see PROJECT_STATUS.md for what is implemented)
+
+Base `/api/v1`. JSON. Zod schemas in `packages/shared` validate requests and type responses.
+Error body: `{ "error": { "code", "message", "fields?", "requestId" } }`. Never a stack or database detail.
+Lists that grow use cursor pagination: `?cursor=&limit=` (max 50) → `{ items, nextCursor }`.
+All mutations require an allowed `Origin` and, when a session exists, `X-CSRF-Token`.
+
+Access: P public · S session at the named stage · F fully authenticated (2FA validated)
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | /health | P | Liveness only, no version or DB detail (implemented) |
+| GET | /health/ready | P | 200 when the database answers, otherwise 503 (implemented) |
+| POST | /auth/register | P | Always the same 202 response, whether or not the email exists |
+| POST | /auth/verify-email | P | Consume token |
+| POST | /auth/resend-verification | P | Generic 202 |
+| POST | /auth/login | P | Password step → pending session, returns next stage |
+| GET | /auth/session | P | Current stage + CSRF token |
+| POST | /auth/2fa/setup | S: PENDING_2FA_SETUP | QR + manual key, never retrievable after activation |
+| POST | /auth/2fa/verify | S: pending stages | Activate (returns recovery codes once) or complete login |
+| POST | /auth/recovery | S: PENDING_2FA | Complete login with a recovery code |
+| POST | /auth/logout | S: any | Revoke session |
+| POST | /auth/password/forgot* | P | Generic 202 |
+| POST | /auth/password/reset* | P | Reset, revoke sessions; 2FA still required |
+| POST | /auth/password/change* | F | Requires current password + TOTP |
+| POST | /auth/recovery-codes/regenerate* | F | Requires password + TOTP; shown once |
+| GET, PATCH | /users/me | F | Own profile |
+| DELETE | /users/me* | F | Delete account; requires password + TOTP |
+| POST, GET, DELETE | /users/me/avatar | F | Own avatar |
+| GET | /years | F | Years |
+| GET | /years/:yearId/subjects | F | Subjects with topics |
+| GET | /subjects/:subjectId/lessons | F | Lessons of a subject |
+| GET | /lessons?search= | F | Title search, paginated |
+| GET | /lessons/:lessonId | F | Full lesson |
+| PUT | /lessons/:lessonId/progress | F | Reading position |
+| PUT, DELETE | /lessons/:lessonId/completion | F | Completion |
+| PUT, DELETE | /lessons/:lessonId/bookmark | F | Bookmark |
+| GET | /bookmarks | F | Own bookmarks |
+| GET | /subjects/:subjectId/quizzes | F | Quizzes, without answers |
+| POST | /quiz-attempts | F | Start attempt; shuffled questions, no correctness data |
+| PUT | /quiz-attempts/:id/answers/:questionId | F, owner | Save answer; in IMMEDIATE mode locks it and returns the correction |
+| POST | /quiz-attempts/:id/submit | F, owner | Score; returns explanations |
+| GET | /quiz-attempts, /quiz-attempts/:id | F, owner | History, detail |
+| GET | /progress | F | Dashboard aggregates |
+
+`*` = addition to the specification. Another user's resource returns 404, not 403.
+
+## Deviations from the specified routes
+`GET /lessons/:subjectId` and `GET /lessons/:lessonId` are the same route to Express and cannot coexist.
+Lists are therefore nested under their parent; `/subjects/:yearId` and `/quizzes/:subjectId` change the same way for consistency.

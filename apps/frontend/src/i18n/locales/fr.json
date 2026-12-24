@@ -1,0 +1,30 @@
+{
+  "app": { "name": "ATC-Learning", "skipToContent": "Aller au contenu" },
+  "home": {
+    "title": "Révision en contrôle de la circulation aérienne",
+    "intro": "Plateforme indépendante et gratuite destinée aux étudiants de la Licence Nationale en Circulation Aérienne.",
+    "construction": "La plateforme est en cours de construction. Les comptes et les cours ne sont pas encore disponibles."
+  },
+  "status": {
+    "label": "État du service",
+    "checking": "Vérification en cours…",
+    "ready": "Service opérationnel",
+    "retry": "Réessayer"
+  },
+  "footer": {
+    "disclaimer": "Plateforme de révision pédagogique indépendante. Elle n’est ni affiliée officiellement à l’OACA ou à l’École de l’Aviation de Borj El Amri, ni approuvée ou exploitée par ces organismes."
+  },
+  "notFound": { "title": "Page introuvable", "back": "Retour à l’accueil" },
+  "errors": {
+    "NETWORK_ERROR": "Impossible de joindre le service. Vérifiez votre connexion.",
+    "INVALID_RESPONSE": "Le service a renvoyé une réponse inattendue.",
+    "VALIDATION_FAILED": "Certaines informations saisies ne sont pas valides.",
+    "MALFORMED_REQUEST": "La demande n’a pas pu être lue.",
+    "PAYLOAD_TOO_LARGE": "Les données envoyées sont trop volumineuses.",
+    "NOT_FOUND": "L’élément demandé est introuvable.",
+    "SERVICE_UNAVAILABLE": "Le service est momentanément indisponible.",
+    "INTERNAL_ERROR": "Une erreur inattendue s’est produite.",
+    "unexpectedTitle": "Un problème est survenu",
+    "reload": "Recharger la page"
+  }
+}
