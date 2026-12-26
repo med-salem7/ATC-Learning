@@ -3,6 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,22 @@ function run(title, command, args, hint) {
   if (status !== 0) stop(`Failed: ${title}.${hint ? ` ${hint}` : ''}`);
 }
 
+/** Also false for ports that Windows reserves for itself, although nothing uses them. */
+function available(port) {
+  return new Promise((resolve) => {
+    const server = createServer();
+    server.once('error', () => resolve(false));
+    server.listen({ port, host: '127.0.0.1', exclusive: true }, () =>
+      server.close(() => resolve(true)),
+    );
+  });
+}
+
+async function firstAvailable(ports) {
+  for (const port of ports) if (await available(port)) return port;
+  return stop(`None of these ports can be used on this computer: ${ports.join(', ')}.`);
+}
+
 const [major, minor] = process.versions.node.split('.').map(Number);
 if (major < 22 || (major === 22 && minor < 22)) {
   stop(
@@ -43,7 +60,8 @@ if (!existsSync(envFile)) {
   // Forward slashes also work on Windows, where "\n" in a path would be read as a line break.
   const uploads = join(homedir(), '.atc-learning', 'uploads').replaceAll('\\', '/');
   mkdirSync(uploads, { recursive: true });
-  const database = '127.0.0.1:55433/atc_learning';
+  // The ports are chosen below, at every start.
+  const database = '127.0.0.1:0/atc_learning';
   writeFileSync(
     envFile,
     `# Written by \`npm run local\`. For this computer only; never share or commit.
@@ -60,7 +78,7 @@ DATABASE_URL=postgresql://atc_app:${app}@${database}
 MIGRATION_DATABASE_URL=postgresql://atc_migrator:${migrator}@${database}
 TOTP_ENCRYPTION_KEYS=k1:${key()}
 HMAC_KEY=${key()}
-SMTP_URL=smtp://127.0.0.1:1025
+SMTP_URL=smtp://127.0.0.1:0
 MAIL_FROM="ATC-Learning <no-reply@example.org>"
 UPLOAD_DIR="${uploads}"
 `,
@@ -76,13 +94,34 @@ const installed = join(root, 'node_modules/.package-lock.json');
 if (!existsSync(installed) || statSync(installed).mtimeMs < statSync(lock).mtimeMs) {
   run('Installing dependencies', 'npm', ['ci']);
 }
-const compose = [
-  'compose',
-  '--env-file',
-  envFile,
-  '-f',
-  join(root, 'infra/docker-compose.local.yml'),
-];
+
+const composeFile = join(root, 'infra/docker-compose.local.yml');
+for (const port of [5173, 4000]) {
+  if (!(await available(port))) {
+    stop(
+      `Port ${port} is in use or reserved. Close the other program (perhaps an earlier start of this one), or restart the computer, then repeat.`,
+    );
+  }
+}
+// Frees the ports of an earlier run. The data stays in its volume.
+spawnSync('docker', ['compose', '-p', 'atc-learning-local', 'down'], { stdio: 'ignore' });
+const ports = {
+  LOCAL_DB_PORT: await firstAvailable([15433, 25433, 35433, 5433, 5432, 45433]),
+  LOCAL_SMTP_PORT: await firstAvailable([1025, 11025, 21025, 31025]),
+  LOCAL_MAILBOX_PORT: await firstAvailable([8025, 18025, 28025, 38025]),
+};
+const settings = readFileSync(envFile, 'utf8')
+  .split(/\r?\n/)
+  .filter((line) => line && !line.startsWith('LOCAL_'))
+  .map((line) =>
+    line
+      .replace(/^((?:MIGRATION_)?DATABASE_URL=.*@127\.0\.0\.1:)\d+/, `$1${ports.LOCAL_DB_PORT}`)
+      .replace(/^(SMTP_URL=smtp:\/\/127\.0\.0\.1:)\d+/, `$1${ports.LOCAL_SMTP_PORT}`),
+  );
+for (const [name, port] of Object.entries(ports)) settings.push(`${name}=${port}`);
+writeFileSync(envFile, `${settings.join('\n')}\n`);
+
+const compose = ['compose', '--env-file', envFile, '-f', composeFile];
 run('Starting the database and the mailbox', 'docker', [...compose, 'up', '-d', '--wait']);
 run(
   'Preparing the database',
@@ -96,7 +135,7 @@ run('Loading the lessons', 'npm', ['run', 'db:seed']);
 console.log(`
 Ready in a few seconds:
   Platform   http://localhost:5173
-  Mailbox    http://localhost:8025   (sign-up emails arrive here)
+  Mailbox    http://localhost:${ports.LOCAL_MAILBOX_PORT}   (sign-up emails arrive here)
 Ctrl+C stops the platform.
 `);
 run('Starting', 'npm', ['run', 'dev']);

@@ -3,7 +3,7 @@ name: atc-learning-local
 services:
   postgres:
     image: postgres:16
-    ports: ['127.0.0.1:55433:5432']
+    ports: ['127.0.0.1:${LOCAL_DB_PORT:?}:5432']
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
       ATC_APP_PASSWORD: ${ATC_APP_PASSWORD:?}
@@ -19,6 +19,6 @@ services:
       retries: 60
   mail:
     image: axllent/mailpit:v1.27
-    ports: ['127.0.0.1:1025:1025', '127.0.0.1:8025:8025']
+    ports: ['127.0.0.1:${LOCAL_SMTP_PORT:?}:1025', '127.0.0.1:${LOCAL_MAILBOX_PORT:?}:8025']
 volumes:
   pgdata:
