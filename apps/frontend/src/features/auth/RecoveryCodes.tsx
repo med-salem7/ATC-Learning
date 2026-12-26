@@ -25,7 +25,7 @@ export function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () =
       </Notice>
       <ul
         aria-label={t('recovery.listLabel')}
-        className="grid max-w-xl gap-x-8 gap-y-2 bg-navy-900 p-5 text-lg text-white sm:grid-cols-2"
+        className="grid max-w-xl gap-x-8 gap-y-2 rounded-lg bg-navy-900 p-5 text-lg text-white sm:grid-cols-2"
       >
         {codes.map((code) => (
           <li key={code}>{code}</li>

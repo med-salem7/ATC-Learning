@@ -19,7 +19,7 @@ export function Field({ name, label, hint, invalid, ...props }: FieldProps) {
   const id = useId();
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block font-bold">
+      <label htmlFor={id} className="block font-semibold">
         {label}
       </label>
       <input
@@ -27,7 +27,7 @@ export function Field({ name, label, hint, invalid, ...props }: FieldProps) {
         name={name}
         aria-invalid={invalid}
         aria-describedby={`${id}-error ${id}-hint`}
-        className="block min-h-11 w-full border-2 border-navy-500 bg-white px-3 py-2 aria-invalid:border-red-700"
+        className="input"
         {...props}
       />
       <p id={`${id}-error`} className="font-bold text-red-700">

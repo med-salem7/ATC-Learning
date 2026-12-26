@@ -21,13 +21,13 @@ export function Strip({
 }) {
   return (
     <li className="strip" data-state={state}>
-      <div className="flex-1 px-4 py-3">
-        <Link to={to} className="font-bold hover:underline">
+      <div className="min-w-0 flex-1 px-5 py-3">
+        <Link to={to} className="text-lg leading-snug font-semibold hover:underline">
           {/* The whole strip is the target. */}
           <span className="absolute inset-0" aria-hidden="true" />
           {title}
         </Link>
-        {detail && <div className="mt-0.5 text-sm text-navy-700">{detail}</div>}
+        {detail && <div className="mt-0.5 text-base text-navy-700">{detail}</div>}
       </div>
       {children}
     </li>
@@ -35,7 +35,7 @@ export function Strip({
 }
 
 export const StripCell = ({ width, children }: { width: string; children: ReactNode }) => (
-  <div className={`strip-cell last:pb-3 ${width}`}>{children}</div>
+  <div className={`strip-cell last:pb-3 sm:last:pe-5 ${width}`}>{children}</div>
 );
 
 export const lessonState = ({ completed, percentRead }: LessonSummary): StripState =>

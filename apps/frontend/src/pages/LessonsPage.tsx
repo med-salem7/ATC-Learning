@@ -39,7 +39,7 @@ export function LessonsPage() {
           maxLength={100}
           value={text}
           onChange={(event) => setText(event.target.value)}
-          className="min-h-11 w-full border-2 border-navy-500 bg-white px-3 py-2"
+          className="input"
         />
       </form>
       {query.error && <ErrorNotice error={query.error} onRetry={() => void query.refetch()} />}

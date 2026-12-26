@@ -48,9 +48,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-4 border-t-2 border-mist-400 pt-6 md:grid-cols-[16rem_1fr] md:gap-10"
+      className="grid gap-4 border-t border-mist-200 pt-8 md:grid-cols-[16rem_1fr] md:gap-10"
     >
-      <h2 id={id} className="text-xl">
+      <h2 id={id} className="text-2xl">
         {title}
       </h2>
       <div className="space-y-5">{children}</div>
@@ -119,7 +119,13 @@ function Picture({ user }: { user: UserResponse }) {
   return (
     <Section title={t('account.picture')}>
       {user.avatarUrl ? (
-        <img src={user.avatarUrl} alt={t('account.pictureAlt')} width={128} height={128} />
+        <img
+          src={user.avatarUrl}
+          alt={t('account.pictureAlt')}
+          width={128}
+          height={128}
+          className="rounded-lg"
+        />
       ) : (
         <p>{t('account.noPicture')}</p>
       )}
@@ -132,7 +138,7 @@ function Picture({ user }: { user: UserResponse }) {
           type="file"
           accept={AVATAR_TYPES.join()}
           disabled={upload.isPending}
-          className="max-w-full file:me-3 file:min-h-11 file:border-2 file:border-navy-700 file:bg-white file:px-4 file:font-bold"
+          className="max-w-full file:me-3 file:min-h-11 file:rounded-md file:border file:border-navy-500 file:bg-white file:px-4 file:font-semibold"
           onChange={(event) => {
             const [file] = event.target.files ?? [];
             remove.reset();

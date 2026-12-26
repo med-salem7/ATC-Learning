@@ -64,6 +64,8 @@ test('the home page shows the 3D aerodrome and the wheel still scrolls', async (
   isMobile,
 }) => {
   await page.goto('/');
+  // It is below the first screen, and drawn only when the visitor gets there.
+  await page.locator('figure').scrollIntoViewIfNeeded();
   const canvas = page.locator('canvas');
   await expect(canvas).toBeVisible();
   await expect(canvas).toHaveCSS('touch-action', 'pan-y');

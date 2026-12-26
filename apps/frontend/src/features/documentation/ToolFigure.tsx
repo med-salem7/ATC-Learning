@@ -11,7 +11,10 @@ export const ToolFigure = ({
   notice: string;
   children: ReactNode;
 }) => (
-  <figure lang={language} className="on-dark space-y-5 bg-navy-900 p-4 text-white sm:p-5">
+  <figure
+    lang={language}
+    className="on-dark space-y-5 rounded-lg bg-navy-900 p-4 text-white sm:p-5"
+  >
     {children}
     <figcaption className="text-sm">{notice}</figcaption>
   </figure>

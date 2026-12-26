@@ -36,10 +36,27 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
     <div className="space-y-12">
       <section
         aria-label={t('dashboard.overall')}
-        className="on-dark grid gap-8 bg-navy-900 p-6 text-white md:grid-cols-2 md:p-8"
+        className="on-dark grid overflow-hidden rounded-lg bg-navy-900 text-white md:grid-cols-[3fr_2fr]"
       >
-        <div className="space-y-4">
-          <p className="text-2xl font-bold">
+        <div className="flex flex-col items-start justify-center gap-4 p-6 md:p-8">
+          {next ? (
+            <>
+              <p>{t('dashboard.continueWith')}</p>
+              <p className="font-display text-3xl leading-tight font-semibold text-balance">
+                {next.title}
+              </p>
+              <ButtonLink variant="sign" to={`/lecons/${next.slug}`}>
+                {t('dashboard.continue')}
+              </ButtonLink>
+            </>
+          ) : (
+            <p className="font-display text-3xl leading-tight font-semibold text-balance">
+              {t('dashboard.chooseSubject')}
+            </p>
+          )}
+        </div>
+        <div className="space-y-3 bg-navy-800 p-6 md:p-8">
+          <p className="font-display text-2xl font-semibold">
             {t('dashboard.completed', { count: overall.completedLessons })}
           </p>
           <ProgressBar
@@ -60,26 +77,13 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
                 })}
           </p>
         </div>
-        <div className="space-y-4 md:border-s md:border-navy-700 md:ps-8">
-          {next ? (
-            <>
-              <p>{t('dashboard.continueWith')}</p>
-              <p className="text-xl font-bold">{next.title}</p>
-              <ButtonLink variant="sign" to={`/lecons/${next.slug}`}>
-                {t('dashboard.continue')}
-              </ButtonLink>
-            </>
-          ) : (
-            <p>{t('dashboard.chooseSubject')}</p>
-          )}
-        </div>
       </section>
 
       <section aria-labelledby="years-title" className="space-y-5">
-        <h2 id="years-title" className="text-2xl">
+        <h2 id="years-title" className="text-3xl">
           {t('dashboard.subjects')}
         </h2>
-        <nav aria-label={t('dashboard.years')} className="grid gap-2 sm:grid-cols-3">
+        <nav aria-label={t('dashboard.years')} className="grid gap-3 md:grid-cols-3">
           {years.map(({ number, title, completedLessons, totalLessons }) => (
             <Link
               key={number}
@@ -87,12 +91,15 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
               replace
               preventScrollReset
               aria-current={number === year ? 'true' : undefined}
-              className="space-y-2 border-2 border-mist-400 bg-white p-4 hover:border-aviation-600 current:border-navy-900 current:bg-sign"
+              className="panel relative flex flex-col gap-2 overflow-hidden p-4 pt-5 before:absolute before:inset-x-0 before:top-0 before:h-1 hover:border-aviation-600 current:border-navy-900 current:before:bg-sign"
             >
-              <span className="block font-bold">{title}</span>
-              <span className="block text-sm">
+              <span className="flex-1 font-display text-xl leading-snug font-semibold">
+                {title}
+              </span>
+              <span className="text-base text-navy-700">
                 {t('dashboard.lessonsOf', { done: completedLessons, total: totalLessons })}
               </span>
+              <ProgressBar value={completedLessons} max={totalLessons} />
             </Link>
           ))}
         </nav>
@@ -101,7 +108,7 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
 
       {recentLessons.length > 0 && (
         <section aria-labelledby="recent-title" className="space-y-5">
-          <h2 id="recent-title" className="text-2xl">
+          <h2 id="recent-title" className="text-3xl">
             {t('dashboard.recentLessons')}
           </h2>
           <LessonStrips lessons={recentLessons} showSubject />
@@ -110,7 +117,7 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
 
       <div className="grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="quiz-title" className="space-y-5">
-          <h2 id="quiz-title" className="text-2xl">
+          <h2 id="quiz-title" className="text-3xl">
             {t('dashboard.recentQuizzes')}
           </h2>
           {recentAttempts.length > 0 ? (
@@ -120,7 +127,7 @@ function Dashboard({ progress }: { progress: ProgressResponse }) {
           )}
         </section>
         <section aria-labelledby="activity-title" className="space-y-5">
-          <h2 id="activity-title" className="text-2xl">
+          <h2 id="activity-title" className="text-3xl">
             {t('dashboard.activity')}
           </h2>
           <ActivityChart activity={activity} />

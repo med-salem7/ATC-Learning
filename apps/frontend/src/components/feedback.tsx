@@ -29,7 +29,10 @@ export function Notice({
   children: ReactNode;
 }) {
   return (
-    <div role={role} className={`max-w-[72ch] space-y-3 border-s-8 px-4 py-3 ${TONES[tone]}`}>
+    <div
+      role={role}
+      className={`max-w-[72ch] space-y-3 rounded-md border-s-4 px-4 py-3 ${TONES[tone]}`}
+    >
       {children}
     </div>
   );

@@ -78,7 +78,7 @@ export function QuizPlayer({
                 aria-current={index === step ? 'step' : undefined}
                 aria-label={t(isAnswered(index) ? 'quiz.goToAnswered' : 'quiz.goTo', { position })}
                 onClick={() => goTo(index)}
-                className={`size-11 border-2 border-navy-900 font-bold current:bg-sign current:text-navy-950 ${isAnswered(index) ? 'bg-navy-900 text-white' : 'bg-white'}`}
+                className={`size-11 rounded-md border border-navy-500 font-semibold current:border-navy-900 current:bg-sign current:text-navy-950 ${isAnswered(index) ? 'bg-navy-900 text-white' : 'bg-white'}`}
               >
                 {position}
               </button>
@@ -89,7 +89,7 @@ export function QuizPlayer({
               type="button"
               aria-current={question ? undefined : 'step'}
               onClick={() => goTo(questions.length)}
-              className="min-h-11 border-2 border-navy-900 bg-white px-4 font-bold current:bg-sign"
+              className="min-h-11 rounded-md border border-navy-500 bg-white px-4 font-semibold current:bg-sign"
             >
               {t('quiz.finish')}
             </button>

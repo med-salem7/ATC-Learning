@@ -38,7 +38,7 @@ export function createTotpService(db: Database, box: SecretBox, keyedHash: Keyed
         data: { totpSecretEncrypted: box.encrypt(secret, userId), totpLastUsedStep: null },
       });
       if (count !== 1) return undefined;
-      const uri = generateURI({ issuer: 'ATC-Learning', label: email, secret });
+      const uri = generateURI({ issuer: 'Tunatis', label: email, secret });
       return { qrCodeDataUrl: await QRCode.toDataURL(uri), manualKey: secret };
     },
 

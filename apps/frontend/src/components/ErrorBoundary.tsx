@@ -16,7 +16,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-6 rounded bg-aviation-600 px-4 py-2 text-white hover:bg-aviation-700"
+          className="mt-6 rounded-md bg-aviation-600 px-4 py-2 text-white hover:bg-aviation-700"
         >
           {i18n.t('errors.reload')}
         </button>

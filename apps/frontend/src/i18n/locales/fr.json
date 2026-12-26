@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "ATC-Learning",
+    "name": "Tunatis",
     "skipToContent": "Aller au contenu"
   },
   "status": {
@@ -66,6 +66,8 @@
     "intro": "Des leçons et des quiz gratuits, sans publicité, pour les étudiants de la Licence Nationale en Circulation Aérienne.",
     "open": "Ouvrir mon tableau de bord",
     "programme": "Le programme",
+    "scenesTitle": "Voir la scène avant d’apprendre la règle",
+    "scenes": "Des scènes en 3D et de courtes vidéos accompagnent les leçons : circuit d’aérodrome, points d’attente, espaces aériens, radar, turbulence de sillage.",
     "year": {
       "1": "Mathématiques, physique, informatique, télécommunications, réglementation, mécanique du vol et anglais.",
       "2": "Espaces aériens, contrôle d’aérodrome, navigation, radar, météorologie, information aéronautique et phraséologie.",
@@ -154,7 +156,7 @@
     "download": "Télécharger",
     "copy": "Copier",
     "copied": "Codes copiés",
-    "fileName": "atc-learning-codes-de-secours.txt",
+    "fileName": "tunatis-codes-de-secours.txt",
     "confirm": "J’ai conservé mes codes en lieu sûr.",
     "usedTitle": "Code de secours accepté",
     "remaining_one": "Il vous reste un seul code de secours.",
@@ -191,7 +193,7 @@
   "subject": {
     "topicCount_one": "{{count}} sujet",
     "topicCount_other": "{{count}} sujets",
-    "proposed": "Sujet proposé par ATC-Learning, à comparer avec le programme officiel.",
+    "proposed": "Sujet proposé par Tunatis, à comparer avec le programme officiel.",
     "noLesson": "Leçon en préparation.",
     "quizzes": "Quiz de la matière"
   },

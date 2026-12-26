@@ -79,7 +79,7 @@ MIGRATION_DATABASE_URL=postgresql://atc_migrator:${migrator}@${database}
 TOTP_ENCRYPTION_KEYS=k1:${key()}
 HMAC_KEY=${key()}
 SMTP_URL=smtp://127.0.0.1:0
-MAIL_FROM="ATC-Learning <no-reply@example.org>"
+MAIL_FROM="Tunatis <no-reply@example.org>"
 UPLOAD_DIR="${uploads}"
 `,
     { mode: 0o600 },
@@ -116,6 +116,8 @@ const settings = readFileSync(envFile, 'utf8')
   .map((line) =>
     line
       .replace(/^((?:MIGRATION_)?DATABASE_URL=.*@127\.0\.0\.1:)\d+/, `$1${ports.LOCAL_DB_PORT}`)
+      // The name of the platform before December 2026.
+      .replace(/^(MAIL_FROM=")ATC-Learning /, '$1Tunatis ')
       .replace(/^(SMTP_URL=smtp:\/\/127\.0\.0\.1:)\d+/, `$1${ports.LOCAL_SMTP_PORT}`),
   );
 for (const [name, port] of Object.entries(ports)) settings.push(`${name}=${port}`);

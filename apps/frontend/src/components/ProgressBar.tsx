@@ -7,21 +7,26 @@ export function ProgressBar({
 }: {
   value: number;
   max: number;
-  label: string;
+  /** Without a label, the bar only repeats the text beside it and is not announced. */
+  label?: string;
   onDark?: boolean;
 }) {
   const percent = max > 0 ? (value / max) * 100 : 0;
   return (
     <div
-      role="progressbar"
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={max}
-      aria-valuenow={value}
-      className={`h-2 w-full ${onDark ? 'bg-navy-700' : 'bg-mist-200'}`}
+      {...(label
+        ? {
+            role: 'progressbar',
+            'aria-label': label,
+            'aria-valuemin': 0,
+            'aria-valuemax': max,
+            'aria-valuenow': value,
+          }
+        : { 'aria-hidden': true })}
+      className={`h-1.5 w-full overflow-hidden rounded-full ${onDark ? 'bg-navy-500' : 'bg-mist-200'}`}
     >
       <div
-        className={`h-full ${onDark ? 'bg-white' : 'bg-aviation-600'}`}
+        className={`h-full rounded-full ${onDark ? 'bg-white' : 'bg-aviation-600'}`}
         style={{ width: `${percent}%` }}
       />
     </div>

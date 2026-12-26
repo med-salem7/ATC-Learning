@@ -101,7 +101,7 @@ export function Label({
   const { texture, ratio } = useMemo(() => {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d')!;
-    const font = "700 48px 'B612', sans-serif";
+    const font = "600 50px 'Barlow Semi Condensed', sans-serif";
     context.font = font;
     canvas.width = Math.ceil(context.measureText(text).width) + 32;
     canvas.height = 72;

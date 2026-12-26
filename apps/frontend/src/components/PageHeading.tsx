@@ -35,7 +35,7 @@ export function PageHeading({
         ref={heading}
         lang={lang}
         tabIndex={-1}
-        className="text-3xl leading-tight outline-none sm:text-4xl"
+        className="text-4xl leading-tight outline-none sm:text-5xl"
       >
         {title}
       </h1>

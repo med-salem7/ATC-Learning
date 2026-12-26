@@ -1,14 +1,16 @@
-@import '@fontsource/b612/latin-400.css';
-@import '@fontsource/b612/latin-700.css';
-@import '@fontsource/b612/latin-400-italic.css';
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/source-sans-3/wght-italic.css';
 @import 'tailwindcss';
 
 /* `aria-current:` would only match the value "true", not "step" or "location". */
 @custom-variant current (&[aria-current]);
 
 @theme {
-  /* B612: drawn for Airbus cockpit displays, with ENAC. */
-  --font-sans: 'B612', 'Segoe UI', system-ui, Arial, sans-serif;
+  /* Headings: drawn after road signs and number plates. Text: made for reading on screen. */
+  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-sans: 'Source Sans 3 Variable', 'Segoe UI', system-ui, Arial, sans-serif;
   --color-navy-950: #071426;
   --color-navy-900: #0b1f3a;
   --color-navy-800: #132c50;
@@ -17,7 +19,8 @@
   --color-aviation-600: #1769aa;
   --color-aviation-700: #12558b;
   --color-aviation-100: #dcebf7;
-  --color-mist-50: #f5f7fa;
+  --color-aviation-50: #f0f6fb;
+  --color-mist-50: #f4f7fb;
   --color-mist-200: #dde4ec;
   --color-mist-400: #9fb0c3;
   /* Taxiway signs. The only accent: "you are here" and "to be checked". */
@@ -27,15 +30,15 @@
 
 @layer base {
   body {
-    @apply bg-mist-50 text-navy-900 antialiased;
+    @apply bg-mist-50 text-[1.0625rem] text-navy-900 antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-bold text-balance;
+    @apply font-display font-semibold text-balance;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-aviation-600;
+    @apply rounded-sm outline-2 outline-offset-2 outline-aviation-600;
   }
   .on-dark :focus-visible {
     @apply outline-sign;
@@ -50,34 +53,49 @@
     @apply text-aviation-700 underline underline-offset-2 hover:text-navy-900;
   }
 
+  /* White surface for lists, forms and figures. */
+  .panel {
+    @apply rounded-lg border border-mist-200 bg-white;
+  }
+  .input {
+    @apply block min-h-11 w-full rounded-md border border-navy-500 bg-white px-3 py-2 aria-invalid:border-2 aria-invalid:border-red-700;
+  }
+  /* "To be checked", in the yellow of taxiway signs. */
+  .tag {
+    @apply me-2 rounded-sm bg-sign px-2 py-0.5 text-navy-950;
+  }
+
   /* Flight progress strips in their bay. The holder colour tells the state. */
   .bay {
-    @apply grid gap-1 bg-navy-900 p-1.5;
+    @apply divide-y divide-mist-200 overflow-hidden rounded-lg border border-mist-200 bg-white;
   }
   .strip {
-    @apply relative flex flex-col bg-white sm:flex-row sm:items-stretch;
-    border-inline-start: 0.75rem solid var(--color-mist-400);
+    @apply relative flex flex-col py-1 hover:bg-aviation-50 sm:flex-row sm:items-center;
   }
-  .strip[data-state='started'] {
-    border-inline-start-color: var(--color-aviation-600);
+  .strip::before {
+    @apply absolute inset-y-0 start-0 w-1 bg-mist-200;
+    content: '';
   }
-  .strip[data-state='done'] {
-    border-inline-start-color: #0f7a55;
+  .strip[data-state='started']::before {
+    @apply bg-aviation-600;
+  }
+  .strip[data-state='done']::before {
+    background: #0f7a55;
   }
   .strip-cell {
-    @apply border-mist-200 px-4 py-1 text-sm text-navy-700 sm:flex sm:items-center sm:border-s sm:py-3;
+    @apply px-5 pb-2 text-base text-navy-700 sm:px-4 sm:py-3;
   }
 
   /* Lesson text, rendered from Markdown. */
   .prose {
-    @apply max-w-[72ch] space-y-4 leading-7;
+    @apply max-w-[72ch] space-y-4 text-lg leading-8;
   }
   /* The cockpit font has no Arabic letters; the system font looks smaller. */
   .prose [lang='ar'] {
     @apply text-[1.15em] leading-8;
   }
   .prose h3 {
-    @apply pt-2 text-lg;
+    @apply pt-3 text-xl;
   }
   .prose ul {
     @apply list-disc space-y-1 ps-6;
@@ -86,20 +104,20 @@
     @apply list-decimal space-y-1 ps-6;
   }
   .prose table {
-    @apply w-full border-collapse bg-white text-sm;
+    @apply w-full border-collapse bg-white text-base leading-6;
   }
   .prose th,
   .prose td {
     @apply border border-mist-200 px-3 py-2 text-start align-top;
   }
   .prose th {
-    @apply bg-mist-200;
+    @apply bg-aviation-100 font-semibold;
   }
   .prose :not(pre) > code {
-    @apply bg-mist-200 px-1;
+    @apply rounded-sm bg-mist-200 px-1;
   }
   .prose pre {
-    @apply overflow-x-auto bg-navy-900 p-4 text-sm text-white;
+    @apply overflow-x-auto rounded-lg bg-navy-900 p-4 text-base text-white;
   }
 }
 

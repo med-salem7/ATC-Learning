@@ -54,10 +54,10 @@ function Register({ title, documents }: { title: string; documents: ReferenceDoc
   return (
     <section className="space-y-3">
       <h3 className="text-lg">{title}</h3>
-      <ul className="grid gap-x-10 border-t-2 border-navy-900 lg:grid-cols-2">
+      <ul className="grid gap-x-10 border-t border-mist-400 lg:grid-cols-2">
         {documents.map((document) => (
           <li key={document.key} className="space-y-2 border-b border-mist-400 py-4">
-            <h4 className="font-bold">{document.title}</h4>
+            <h4 className="font-semibold">{document.title}</h4>
             <DocumentDetails document={document} />
           </li>
         ))}

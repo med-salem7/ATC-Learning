@@ -26,7 +26,7 @@ class SceneBoundary extends Component<
 }
 
 export const controlClass =
-  'min-h-11 border border-mist-400 px-3 py-1.5 text-white hover:bg-navy-700 current:border-sign current:bg-sign current:font-bold current:text-navy-950';
+  'min-h-11 rounded-md border border-mist-400 px-3 py-1.5 text-white hover:bg-navy-700 current:border-sign current:bg-sign current:font-bold current:text-navy-950';
 
 /**
  * Frame of a 3D module. `flat` is the 2D version: shown while loading, without WebGL, or when
@@ -73,7 +73,7 @@ export function Viewport({
   const show3d = wants3d && near;
   const view = views[viewIndex]?.view ?? views[0]!.view;
   return (
-    <figure className="on-dark bg-navy-900 text-white">
+    <figure className="on-dark overflow-hidden rounded-lg bg-navy-900 text-white">
       <div
         ref={box}
         role="img"
@@ -181,7 +181,7 @@ export function Choices<T extends string>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-mist-400 px-3 py-1.5 hover:bg-navy-700 has-checked:border-sign has-checked:bg-sign has-checked:font-bold has-checked:text-navy-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sign"
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-mist-400 px-3 py-1.5 hover:bg-navy-700 has-checked:border-sign has-checked:bg-sign has-checked:font-bold has-checked:text-navy-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sign"
           >
             <input
               type="radio"

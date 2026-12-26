@@ -20,7 +20,7 @@ export function LanguageSwitch({
           lang={code}
           aria-pressed={language === code}
           onClick={() => onChange(code)}
-          className="min-h-11 border-2 border-navy-900 bg-white px-4 not-first:border-s-0 hover:bg-mist-200 aria-pressed:bg-navy-900 aria-pressed:font-bold aria-pressed:text-white"
+          className="min-h-11 border border-navy-500 bg-white px-4 not-first:border-s-0 first:rounded-s-md last:rounded-e-md hover:bg-aviation-50 aria-pressed:bg-navy-900 aria-pressed:font-bold aria-pressed:text-white"
         >
           {NAMES[code]}
         </button>

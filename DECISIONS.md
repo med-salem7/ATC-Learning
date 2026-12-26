@@ -28,7 +28,7 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 25. One open attempt per quiz, enforced by a partial unique index. Starting again returns it, so questions cannot be redrawn by reloading.
 26. Topics invented by the authors (10 subjects have none in the specification) are marked `PROPOSED` in the database and the API.
 27. ICAO texts were read from the copies published by the Swiss civil aviation office. They are paraphrased and cited by paragraph, never stored in the repository.
-28. Typeface B612, drawn for cockpit displays, served from our own origin. Lessons and subjects look like flight progress strips; yellow is reserved for "you are here" and "to be checked".
+28. Typeface B612, drawn for cockpit displays, served from our own origin (replaced, see 55). Lessons and subjects look like flight progress strips; yellow is reserved for "you are here" and "to be checked".
 29. Routes are in French and hold the state worth sharing (year, search text). Emails depend on `/verification-email` and `/reinitialisation`.
 30. A refused CSRF token means another tab changed the session, maybe to another student: the page reloads its data and asks to retry, and never repeats the request by itself.
 31. Recovery codes stay in one component's memory. The full session is adopted only after the student confirms having saved them.
@@ -54,3 +54,6 @@ Entries 1-10 approved with the Phase 0 plan. Later entries were made during impl
 51. Videos are modelled and rendered with Blender from scripts kept in the repository (`media/blender`): no outside model, and a mistake found by a reviewer is corrected in the script. They add to the interactive 3D modules and replace none.
 52. A video never starts alone and downloads nothing but its poster first. It has no sound, so its written steps carry all the information; they also work as buttons.
 53. Videos, like the 3D code, are ordinary files of the web application: they carry no lesson text and open without an account by whoever knows the address. Lessons stay behind the full login.
+54. The platform is called Tunatis (owner's choice, 26 December 2026). Technical names keep `atc-learning` (repository, database, Docker project, folders, backups): changing them would cut existing installations from their data.
+55. New appearance: Barlow Semi Condensed for headings and Source Sans 3 for text, both from our own origin; a side menu for students; lists on white instead of navy frames. Yellow keeps its two meanings and also marks the main button on navy. The logo is a taxiway location sign with a T, not derived from any authority's emblem.
+56. The picture of the public pages is a still of our own Blender approach scene (`media/blender/hero.py`). It is decorative: nothing is taught by it alone.

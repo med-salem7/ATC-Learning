@@ -40,13 +40,13 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
     lesson.sections.map((section) => section.position),
   );
   const contents = (
-    <ol className="space-y-0.5" lang={language}>
+    <ol lang={language}>
       {sections.map(({ position, title }) => (
         <li key={position}>
           <a
             href={`#${sectionId(position)}`}
             aria-current={position === current ? 'location' : undefined}
-            className="block px-3 py-2 hover:bg-mist-200 current:bg-sign current:font-bold"
+            className="block border-s-4 border-mist-200 px-3 py-2 hover:border-mist-400 hover:bg-aviation-50 current:border-sign current:bg-white current:font-bold"
           >
             {title}
           </a>
@@ -94,17 +94,18 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
         </div>
       </div>
 
-      <div className="gap-12 lg:grid lg:grid-cols-[16rem_1fr]">
-        <nav aria-label={t('lesson.contents')} className="mb-8 text-sm">
-          <details className="bg-white p-3 lg:hidden">
+      <div className="gap-12 xl:grid xl:grid-cols-[minmax(0,1fr)_16rem]">
+        <nav aria-label={t('lesson.contents')} className="mb-8 text-base xl:order-last">
+          <details className="panel p-3 xl:hidden">
             <summary className="cursor-pointer font-bold">{t('lesson.contents')}</summary>
             <div className="mt-2">{contents}</div>
           </details>
-          <div className="sticky top-6 hidden max-h-[calc(100dvh-3rem)] overflow-y-auto lg:block">
+          <div className="sticky top-6 hidden max-h-[calc(100dvh-3rem)] overflow-y-auto xl:block">
+            <p className="mb-3 font-semibold">{t('lesson.contents')}</p>
             {contents}
           </div>
         </nav>
-        <div className="min-w-0 space-y-12">
+        <div className="min-w-0 space-y-14">
           {sections.map((section) => (
             <section
               key={section.position}
@@ -112,12 +113,12 @@ function Lesson({ lesson }: { lesson: LessonResponse }) {
               aria-labelledby={`${sectionId(section.position)}-title`}
               className="scroll-mt-6 space-y-4"
             >
-              <h2 id={`${sectionId(section.position)}-title`} className="text-2xl" lang={language}>
+              <h2 id={`${sectionId(section.position)}-title`} className="text-3xl" lang={language}>
                 {section.title}
               </h2>
               {section.requiresVerification && (
                 <p className="max-w-[72ch] text-sm">
-                  <strong className="me-2 bg-sign px-2 py-0.5">{t('lesson.verify')}</strong>
+                  <strong className="tag">{t('lesson.verify')}</strong>
                   {t('lesson.verifyDetail')}
                 </p>
               )}
@@ -173,7 +174,7 @@ function References({ resources }: Pick<LessonResponse, 'resources'>) {
   const { t } = useTranslation();
   return (
     <section aria-labelledby="references-title" className="max-w-[72ch] space-y-4">
-      <h2 id="references-title" className="text-2xl">
+      <h2 id="references-title" className="text-3xl">
         {t('lesson.references')}
       </h2>
       <ul className="space-y-4">
@@ -208,7 +209,7 @@ function LessonEnd({ lesson }: { lesson: LessonResponse }) {
   const siblings = data?.lessons ?? [];
   const next = siblings[siblings.findIndex(({ slug }) => slug === lesson.slug) + 1];
   return (
-    <div className="space-y-5 border-t-8 border-navy-900 bg-white p-6">
+    <div className="panel space-y-5 p-6">
       <p role="status" className="font-bold">
         {lesson.completed ? t('lesson.completed') : t('lesson.finishPrompt')}
       </p>

@@ -17,13 +17,13 @@ const TEXT = {
     choose: 'Élément de la carte',
     stamp: 'CARTE FICTIVE — EXERCICE',
     notice:
-      'Carte fictive, dessinée par ATC-Learning avec des signes de l’Annexe 4. Ce n’est pas une carte officielle. Le cercle jaune est une annotation du cours.',
+      'Carte fictive, dessinée par Tunatis avec des signes de l’Annexe 4. Ce n’est pas une carte officielle. Le cercle jaune est une annotation du cours.',
   },
   en: {
     choose: 'Chart item',
     stamp: 'FICTIONAL CHART — EXERCISE',
     notice:
-      'Fictional chart, drawn by ATC-Learning with Annex 4 symbols. It is not an official chart. The yellow circle is a teaching note.',
+      'Fictional chart, drawn by Tunatis with Annex 4 symbols. It is not an official chart. The yellow circle is a teaching note.',
   },
 };
 

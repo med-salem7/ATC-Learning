@@ -23,7 +23,7 @@ export function Question({
 
   return (
     <fieldset className="space-y-3">
-      <legend className="mb-3 max-w-[72ch] text-xl font-bold" lang={lang}>
+      <legend className="mb-3 max-w-[72ch] font-display text-2xl font-semibold" lang={lang}>
         {english ? question.textEn : question.text}
       </legend>
       {multiple && <p className="text-navy-700">{t('quiz.multiple')}</p>}
@@ -34,12 +34,12 @@ export function Question({
         return (
           <label
             key={id}
-            className={`flex max-w-[72ch] items-start gap-3 border-2 bg-white px-4 py-3 ${
+            className={`flex max-w-[72ch] items-start gap-3 rounded-md border-2 bg-white px-4 py-3 ${
               mark === 'right'
                 ? 'border-emerald-700'
                 : mark === 'wrong'
                   ? 'border-red-700'
-                  : 'border-mist-400 has-checked:border-aviation-600 has-checked:bg-aviation-100'
+                  : 'border-mist-200 hover:border-mist-400 has-checked:border-aviation-600 has-checked:bg-aviation-100'
             }`}
           >
             <input
@@ -72,7 +72,7 @@ export function Question({
       {correction && (
         <div
           role="status"
-          className={`max-w-[72ch] space-y-2 border-s-8 px-4 py-3 ${correction.isCorrect ? 'border-emerald-700 bg-emerald-50' : 'border-red-700 bg-red-50'}`}
+          className={`max-w-[72ch] space-y-2 rounded-md border-s-4 px-4 py-3 ${correction.isCorrect ? 'border-emerald-700 bg-emerald-50' : 'border-red-700 bg-red-50'}`}
         >
           <p className="font-bold">
             {correction.isCorrect
@@ -84,7 +84,7 @@ export function Question({
           <p lang={lang}>{english ? correction.explanationEn : correction.explanation}</p>
           {question.requiresVerification && (
             <p className="text-sm">
-              <strong className="me-2 bg-sign px-2 py-0.5">{t('lesson.verify')}</strong>
+              <strong className="tag">{t('lesson.verify')}</strong>
               {t('lesson.verifyDetail')}
             </p>
           )}

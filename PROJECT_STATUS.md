@@ -27,6 +27,10 @@
 - **No lesson has been reviewed by a qualified person.** ICAO figures were read in the editions cited; Tunisian rules were not read.
 - Known gaps: Doc 4444 Amendment 14, Annex 2 Amendment 49, PANS-MET has not been read. PANS-AIM was read for the documentation module only.
 
+## Verified after the new appearance and name (Tunatis)
+- Backend tests 202/202, frontend 50/50, Playwright 94/94 (in two parts; the home page test now scrolls to the 3D scene, which moved down, and was run again); build, typecheck and lint pass; `npm audit`: 0. These include the accessibility and width checks of every page.
+- Main pages looked at in Chromium, on desktop and phone sizes. Not seen in other browsers.
+
 ## Verified after Phase 7
 - Backend tests 202/202, frontend 50/50, Playwright 94/94 (47 tests, on desktop and mobile sizes, in two parts); build, typecheck, lint and content check pass; `npm audit`: 0.
 - The first browser run failed on empty table headings in four new lessons; they were corrected.

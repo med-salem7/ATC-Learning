@@ -28,7 +28,7 @@ export function VideoModule({ name }: { name: VideoName }) {
   }
 
   return (
-    <figure className="on-dark bg-navy-900 text-white">
+    <figure className="on-dark overflow-hidden rounded-lg bg-navy-900 text-white">
       <video
         ref={video}
         controls

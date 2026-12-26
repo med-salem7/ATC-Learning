@@ -44,7 +44,7 @@ export function SubjectPage() {
                 })}
               </p>
             </PageHeading>
-            <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
+            <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_19rem]">
               <QueryView query={lessons}>
                 {({ lessons: all }) => (
                   <div className="space-y-8">
@@ -52,7 +52,7 @@ export function SubjectPage() {
                       const own = all.filter((lesson) => lesson.topicSlug === topic.slug);
                       return (
                         <section key={topic.slug} aria-labelledby={topic.slug}>
-                          <h2 id={topic.slug} className="mb-1 text-xl">
+                          <h2 id={topic.slug} className="mb-2 text-2xl">
                             {topic.title}
                           </h2>
                           {!topic.fromSyllabus && (
@@ -70,7 +70,7 @@ export function SubjectPage() {
                 )}
               </QueryView>
               <aside aria-labelledby="quizzes-title" className="space-y-4">
-                <h2 id="quizzes-title" className="text-xl">
+                <h2 id="quizzes-title" className="text-2xl">
                   {t('subject.quizzes')}
                 </h2>
                 <QueryView query={quizzes}>
@@ -96,8 +96,8 @@ function QuizCard({ quiz }: { quiz: QuizzesResponse['quizzes'][number] }) {
   const navigate = useNavigate();
   const start = useStartAttempt();
   return (
-    <div className="space-y-3 border-t-8 border-navy-900 bg-white p-5">
-      <h3>{quiz.title}</h3>
+    <div className="panel space-y-3 p-5">
+      <h3 className="text-xl">{quiz.title}</h3>
       <p>{t('quiz.questionCount', { count: quiz.questionCount })}</p>
       <p className="text-sm text-navy-700">{t(`quiz.mode.${quiz.feedbackMode}`)}</p>
       {quiz.bestPercent !== null && <p>{t('quiz.best', { percent: quiz.bestPercent })}</p>}
