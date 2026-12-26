@@ -15,6 +15,7 @@ export default tseslint.config(
       'no-console': 'error',
     },
   },
+  { files: ['scripts/*.mjs'], languageOptions: { globals: globals.node } },
   {
     files: ['apps/frontend/src/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended],

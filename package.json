@@ -13,6 +13,7 @@
   "scripts": {
     "build": "npm run build -w @atc/shared && npm run build -w @atc/backend && npm run build -w @atc/frontend",
     "dev": "npm run build -w @atc/shared && concurrently -k -n shared,api,web \"npm run dev -w @atc/shared\" \"npm run dev -w @atc/backend\" \"npm run dev -w @atc/frontend\"",
+    "local": "node scripts/local.mjs",
     "db:migrate": "npm run db:migrate -w @atc/backend",
     "db:seed": "npm run db:seed -w @atc/backend",
     "content:check": "npm run content:check -w @atc/backend",

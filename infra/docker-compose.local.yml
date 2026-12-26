@@ -1,0 +1,24 @@
+# Database and mailbox for trying the platform on one computer. Used by `npm run local`.
+name: atc-learning-local
+services:
+  postgres:
+    image: postgres:16
+    ports: ['127.0.0.1:55433:5432']
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      ATC_APP_PASSWORD: ${ATC_APP_PASSWORD:?}
+      ATC_MIGRATOR_PASSWORD: ${ATC_MIGRATOR_PASSWORD:?}
+      ATC_DATABASES: atc_learning
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/bootstrap.sh:/docker-entrypoint-initdb.d/bootstrap.sh:ro
+    healthcheck:
+      # Over TCP: the temporary server of the first start only listens on its socket.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres']
+      interval: 2s
+      retries: 60
+  mail:
+    image: axllent/mailpit:v1.27
+    ports: ['127.0.0.1:1025:1025', '127.0.0.1:8025:8025']
+volumes:
+  pgdata:

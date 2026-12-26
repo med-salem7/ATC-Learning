@@ -9,7 +9,15 @@ Independent, free revision platform for students of the Licence Nationale en Cir
 ## Requirements
 Node.js 22.22 or later, npm 10, PostgreSQL 16 (or Docker).
 
-## Local installation
+## Try it on your computer
+
+1. Install [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22.22 or later and [Docker Desktop](https://www.docker.com/products/docker-desktop/), then open Docker Desktop.
+2. In this folder, run `npm run local`. The first time takes several minutes.
+3. Open http://localhost:5173 and create an account. The confirmation email does not leave your computer: read it at http://localhost:8025.
+
+You need an authenticator app for 2FA, and an internet connection when creating an account: addresses at domains that cannot receive email are refused. Ctrl+C stops the platform; `npm run local` starts it again with the same data. Passwords and keys are generated in `apps/backend/.env`: do not delete or share this file.
+
+## Local installation by hand, for development
 
 1. Install dependencies: `npm ci`
 2. Choose two different passwords and create the database roles and databases.
@@ -37,6 +45,7 @@ Node.js 22.22 or later, npm 10, PostgreSQL 16 (or Docker).
 
 | Command | Purpose |
 |---|---|
+| `npm run local` | Install, prepare and start everything on one computer |
 | `npm run build` | Production build of all packages |
 | `npm run typecheck` / `npm run lint` | Static checks |
 | `npm test` | Unit and integration tests (needs the `_test` database) |
