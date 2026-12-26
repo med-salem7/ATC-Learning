@@ -33,7 +33,7 @@
 - The worked examples of the new lessons were recalculated by script.
 - Five videos, 10 to 14 seconds and 0.3 to 1.1 MB each. Every clip was looked at and compared with the ICAO texts cited in its lesson; the approach clip was rendered twice because its red PAPI lights looked almost white. No expert has reviewed them.
 - The production stack was not run again: the videos add `media-src 'self'` to the shared security headers, tested with the preview server only.
-- `npm run local` was run on Linux from a fresh clone: install, sign-up, email, 2FA, a video, stop and restart. The email domain lookup was simulated, as the test machine has no DNS. Not tried on Windows or macOS.
+- `npm run local` was run on Linux (Node.js 22 and 26) from a fresh clone: install, sign-up, email, 2FA, a video, stop and restart. The email domain lookup was simulated, as the test machine has no DNS. On Windows, starting it did not work yet at the first attempts (reserved port, then an API that did not answer); corrected, result there not yet known.
 
 ## Verified in Phase 7
 - The production stack ran with Docker on `localhost`: installation from nothing, student journey, backup, restore, redeployment, restart after a crash. Details and limits: docs/FINAL_REPORT.md.

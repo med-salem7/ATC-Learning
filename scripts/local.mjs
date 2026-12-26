@@ -1,6 +1,6 @@
 // Installs and starts the platform on one computer: `npm run local`.
 // Needs Node.js and a running Docker. Safe to repeat: settings and data are kept.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -132,10 +132,65 @@ run(
 run('Building', 'npm', ['run', 'build']);
 run('Loading the lessons', 'npm', ['run', 'db:seed']);
 
-console.log(`
-Ready in a few seconds:
+/** Starts one part of the platform, without a shell, and stops everything if it ends. */
+const parts = [];
+let stopping = false;
+function stopAll(message) {
+  if (stopping) return;
+  stopping = true;
+  for (const part of parts) part.kill();
+  if (message) console.error(`\n${message}`);
+  process.exitCode = message ? 1 : 0;
+}
+function start(name, folder, args) {
+  const part = spawn(process.execPath, args, {
+    cwd: join(root, folder),
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  parts.push(part);
+  let recent = '';
+  for (const stream of [part.stdout, part.stderr]) {
+    stream.on('data', (data) => {
+      recent = `${recent}${data}`.slice(-4000);
+      // Routine requests are not shown; warnings and errors are.
+      for (const line of String(data).split('\n')) {
+        if (line.trim() && !line.startsWith('{"level":30')) console.log(`[${name}] ${line}`);
+      }
+    });
+  }
+  part.on('error', (error) => stopAll(`Failed: ${name} could not start. ${error.message}`));
+  part.on('exit', (code) => {
+    stopAll(`Failed: ${name} stopped (code ${code}). Its last messages:\n${recent || '(none)'}`);
+  });
+  return () => recent;
+}
+async function answers(name, url, recent) {
+  for (let second = 0; second < 90 && !stopping; second++) {
+    try {
+      if ((await fetch(url, { signal: AbortSignal.timeout(5000) })).ok) return true;
+    } catch {
+      // Not ready yet.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+  stopAll(`Failed: ${name} does not answer. Its last messages:\n${recent() || '(none)'}`);
+  return false;
+}
+process.on('SIGINT', () => stopAll());
+process.on('SIGTERM', () => stopAll());
+
+console.log(`\n> Starting (Node.js ${process.versions.node}, ${process.platform})`);
+const api = start('api', 'apps/backend', ['--env-file=.env', 'dist/server.js']);
+// This address also checks the connection to the database.
+if (await answers('api', 'http://127.0.0.1:4000/api/v1/health/ready', api)) {
+  const vite = join(root, 'node_modules/vite/bin/vite.js');
+  const web = start('web', 'apps/frontend', [vite, 'preview', '--port', '5173', '--strictPort']);
+  if (await answers('web', 'http://localhost:5173/', web)) {
+    console.log(`
+The platform is ready:
   Platform   http://localhost:5173
   Mailbox    http://localhost:${ports.LOCAL_MAILBOX_PORT}   (sign-up emails arrive here)
-Ctrl+C stops the platform.
+Keep this window open. Ctrl+C stops the platform.
 `);
-run('Starting', 'npm', ['run', 'dev']);
+  }
+}
